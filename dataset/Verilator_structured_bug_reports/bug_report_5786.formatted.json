@@ -1,0 +1,10 @@
+{
+  "Summary": "Overriding a realtime parameter with a time literal that includes units (e.g., 1ns) causes Verilator to crash with an internal assertion in V3Width.",
+  "Description": "1. Observed Behavior: Compilation aborts with an internal assertion at src/V3Width.cpp:1519 when a module parameter of type realtime is overridden using a time literal with units (e.g., 1ns). The issue is reported as an assertion failure; the title also references a “$time import no units” error.\n2. Verilog Feature: SystemVerilog realtime-typed parameter initialized and overridden with time literals that include units (e.g., 10ns, 1ns), relying on timeunit/timeprecision.\n3. Phase Analysis: RTL Optimization (width analysis pass). The failure occurs in Verilator’s V3Width pass, indicating it’s after parsing and elaboration, during width computation/optimization.\n4.",
+  "Testcase (Verilog)": "module vip_snitch_cluster #(\n    parameter realtime ClkPeriod = 10ns\n);\n    timeunit 1ns/1ps;\nendmodule\n\nmodule top;\n    timeunit 1ns/1ps;\n    vip_snitch_cluster #(\n        .ClkPeriod(1ns)\n    ) vip();\nendmodule",
+  "Affected_Files (C/C++)": [
+    "src/V3Width.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

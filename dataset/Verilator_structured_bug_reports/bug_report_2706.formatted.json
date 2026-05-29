@@ -1,0 +1,8 @@
+{
+  "Summary": "The VPI implementation fails to release iterator handles according to the IEEE standard, such as not freeing iterators when vpi_scan() is called.",
+  "Description": "1. Observed Behavior: VPI iterator and object handles are not being released following IEEE rules. Specifically, vpi_scan() should automatically release (free) the iterator handle it scans from, but this is not happening. Other handle release rules may also be incorrectly implemented, potentially causing handle leaks or incorrect lifetime management.\n2. Verilog Feature: VPI (Verilog Procedural Interface) handle and iterator management, particularly vpi_iterate() and vpi_scan().\n3. Phase Analysis: VVP Runtime Execution (simulation runtime via the VPI layer), where VPI callbacks and iteration over design objects occur.",
+  "Testcase (Verilog)": "module child(input clk, input [3:0] d, output reg q);\n    reg r;\n    wire w;\n    assign w = d[0];\n    always @(posedge clk) begin\n        r <= w;\n        q <= r;\n    end\nendmodule\n\nmodule top;\n    reg clk;\n    reg [3:0] d;\n    wire q0;\n    wire [1:0] qg;\n    wire [3:0] netvec;\n\n    assign netvec = {qg, q0, 1'b0};\n\n    child u0(.clk(clk), .d(d), .q(q0));\n\n    genvar i;\n    generate\n        for (i = 0; i < 2; i = i + 1) begin: G\n            child u(.clk(clk), .d({netvec[i+1], d[2:0]}), .q(qg[i]));\n        end\n    endgenerate\n\n    initial begin\n        clk = 0;\n        d = 4'h0;\n        repeat (4) begin\n            #1 clk = ~clk;\n            #1 clk = ~clk;\n            d = d + 1;\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

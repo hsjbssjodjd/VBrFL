@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator generates an incorrect simulation value due to a faulty optimization of a logical-not and shift expression within a conditional assignment.",
+  "Description": "1. Observed Behavior: When compiling and running the provided design with Verilator’s default optimizations, the simulated result for out20 is 1 instead of the expected 0. Icarus Verilog produces the correct result. Disabling specific Verilator DFG/gate optimization flags restores the correct behavior.\n2. Verilog Feature: The issue involves the conditional operator (?:), bit-select indexing, logical NOT (!), right shift (>>), and width truncation/extension semantics of expressions.\n3. Phase Analysis: RTL Optimization. The problem is most likely introduced during Verilator’s IR/DFG optimization passes, as disabling dfg-related and gate optimization flags (-fno-dfg*, -fno-gate) corrects the output.",
+  "Testcase (Verilog)": "module top;\n  reg in0;\n  reg signed [7:0] in4;\n  wire [1:0] w;\n  wire out;\n\n  assign w = in4[0] ? 2'h2 : (!(in0) >> 9'b1111);\n  assign out = w[0];\n\n  initial begin\n    #1;\n    in4 = 16'b1111_1110; // ensures in4[0] == 0 -> select false branch\n    in0 = 7'b0;          // truncated to 1'b0; !0 -> 1; 1 >> 15 -> 0\n    #1;\n    if (out !== 1'b0) begin\n      $write(\"%Error: got=%0d exp=%0d\\n\", out, 1'b0);\n      $stop;\n    end\n    $finish;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

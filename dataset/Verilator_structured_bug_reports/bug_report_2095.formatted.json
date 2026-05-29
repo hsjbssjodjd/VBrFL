@@ -1,0 +1,8 @@
+{
+  "Summary": "The compiler reports a “missing hierarchical signal” error when a module definition is missing, instead of correctly reporting the missing module definition.",
+  "Description": "1. Observed Behavior: When code includes a hierarchical dotted reference to an internal signal of an instantiated module whose definition file is missing, the tool reports that the referenced signal cannot be found. The correct and more informative error should indicate that the referenced module definition is missing. Only after removing the hierarchical dotted references does the tool report the missing module definition, indicating incorrect diagnostic prioritization.\n2. Verilog Feature: Hierarchical (dotted) cross-module reference to an internal signal (e.g., inst.signal) and module instantiation with a missing module definition.\n3. Phase Analysis: Elaboration (instance resolution and hierarchical name binding). The issue arises during module linking and hierarchical name resolution, not during parsing or runtime.",
+  "Testcase (Verilog)": "module issue_2095_tb;\n    child u();\n    wire w;\n    assign w = u.internal_signal;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

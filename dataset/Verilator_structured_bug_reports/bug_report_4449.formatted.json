@@ -1,0 +1,8 @@
+{
+  "Summary": "Regression causes an internal emitter error (\"Unknown node type reached emitter\") when a SystemVerilog function contains a fork...join_none.",
+  "Description": "1. Observed Behavior: Recent changes related to fork handling introduced a regression where compiling a valid test (function_fork_valid) fails with the error \"Unknown node type reached emitter.\" Other previously passing tests still pass.\n2. Verilog Feature: SystemVerilog function containing a fork...join_none construct with parallel statements (e.g., $display calls) and a return value.\n3. Phase Analysis: The failure occurs during code emission/backend handling after parsing and elaboration, best categorized as RTL Optimization.",
+  "Testcase (Verilog)": "module top;\n  function int f(int x);\n    fork\n      $display(\"a\");\n      $display(\"b\");\n    join_none\n    return x + 1;\n  endfunction\n\n  initial begin\n    $display(\"%0d\", f(2));\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

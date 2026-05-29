@@ -1,0 +1,11 @@
+{
+  "Summary": "Verilator crashes with an assertion failure “iterateAndNext node has no back” during inlining when compiling a design that uses recursive generate-if module instantiation with parameter arithmetic.",
+  "Description": "- Observed Behavior: Verilator (4.221 devel) aborts with a SIGSEGV and assertion failure in AstNode::iterateAndNext: “iterateAndNext node has no back,” occurring while running the inlining pass (V3Inline::inlineAll), as shown by the backtrace in V3Ast.cpp and V3Inline.cpp.\n- Verilog Feature: Generate-if conditional generation with recursive instantiation of the same module using parameter arithmetic (N/2 and N-N/2), plus localparam and parameterized module instantiation.\n- Phase Analysis: RTL Optimization phase (specifically the inlining pass after parsing and elaboration).",
+  "Testcase (Verilog)": "module a #(parameter N = 5) ();\n    generate\n        if (N > 1) begin\n            a #(.N(N/2))     foo();\n            a #(.N(N - N/2)) bar();\n        end\n    endgenerate\nendmodule\n\nmodule test();\n    localparam N = 5;\n    a #(.N(N)) foo();\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Ast.cpp",
+    "V3Inline.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

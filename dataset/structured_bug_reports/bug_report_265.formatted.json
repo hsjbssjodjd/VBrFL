@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog 11.0 triggers an internal elaboration error when a SystemVerilog function assigns the result of a bit-vector left shift to a dynamic array and performs arithmetic with it.",
+  "Description": "- Observed Behavior: The compiler emits internal errors like “I do not know how to elaborate (ivl_type_t) this expression.” on expressions such as (bit8_lsb1 << axsize) and ByteCount - unaligned_byte_shift, with reported expression types 8PEBShift and 8PEBinary.\n- Verilog Feature: SystemVerilog constructs including 2-state bit types (bit), dynamic arrays (typedef bit [7:0] byte_da_t[]), and the shift and binary operators used within a function.\n- Phase Analysis: Elaboration. The error message explicitly states a failure to elaborate expressions, indicating the issue occurs during the elaboration phase rather than parsing or runtime.",
+  "Testcase (Verilog)": "module top;\n  typedef bit [7:0] byte_da_t[];\n\n  function automatic byte_da_t ByteCount(input int axsize);\n    byte_da_t ByteCount;\n    bit [7:0] bit8_lsb1 = 8'b00000001;\n    integer unaligned_byte_shift;\n    begin\n      // Left shift of a bit-vector assigned to a dynamic array (triggers internal error)\n      ByteCount = (bit8_lsb1 << axsize);\n      // Binary arithmetic mixing dynamic array and integer (also triggers internal error)\n      unaligned_byte_shift = 3;\n      ByteCount = ByteCount - unaligned_byte_shift;\n    end\n  endfunction\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

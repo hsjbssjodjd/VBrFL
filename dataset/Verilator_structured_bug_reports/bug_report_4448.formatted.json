@@ -1,0 +1,10 @@
+{
+  "Summary": "Calling the SystemVerilog enum .name() method inside a fork/join_any context triggers an internal compilation error reporting an unknown variable lifetime.",
+  "Description": "1. Observed Behavior: Verilator reports an internal error “V3Fork.cpp:194: Variable's lifetime is unknown” when an enumerated type’s .name() method is invoked in a forked thread. Printing the enum as an integer does not cause the error, and making a local copy does not avoid it.\n2. Verilog Feature: SystemVerilog enumerated types and the built-in .name() method, used within a fork/join_any concurrent block.\n3. Phase Analysis: Elaboration (compile-time transformation in Verilator, specifically the V3Fork pass handling fork/join lifetimes).",
+  "Testcase (Verilog)": "module enum_lifetime_bug;\n  typedef enum {A, B} e_t;\n  e_t x = A;\n\n  initial begin\n    fork\n      begin\n        #1;\n      end\n      begin\n        forever begin\n          $error(\"x name: %s\", x.name());  // Using .name() inside forked thread\n          #1;\n        end\n      end\n    join_any\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Fork.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

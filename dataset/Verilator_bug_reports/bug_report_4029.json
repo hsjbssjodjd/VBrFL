@@ -1,0 +1,6 @@
+{
+  "issue_id": "4029",
+  "url": "https://github.com/verilator/verilator/issues/4029",
+  "title": "Signal names with --report-unoptflat",
+  "body": "I'm currently debugging a circular combinational loop reported by Verilator as a `%Warning-UNOPTFLAT` with the `--report-unoptflat` flag. This generates a .dot file which I visualized using the `dot` command. However, this graph only contains a loop of eight nodes n0, ..., n7, all labeled with c1. Sadly, this doesn't really help, as I still don't know where exactly the loop is. Is there a way to include signal names and/or line numbers in the .dot file?"
+}

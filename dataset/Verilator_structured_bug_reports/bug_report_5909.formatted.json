@@ -1,0 +1,8 @@
+{
+  "Summary": "Using \"new this\" inside a SystemVerilog class method incorrectly triggers a type mismatch error during elaboration in Verilator.",
+  "Description": "1. Observed Behavior: Verilator reports an error stating that \"New-as-copier passed different data type 'CLASSREFDTYPE 'test_class'' then expected 'CLASSREFDTYPE 'test_class''\" at the statement \"t1 = new this;\" even though both types are the same. The code works in other simulators, and a workaround using a temporary variable (assigning \"this\" to another handle and then calling \"new\" with that handle) avoids the error.\n2. Verilog Feature: SystemVerilog classes and the copy constructor form of \"new\" that takes an object handle (specifically \"new this\" within a class method).\n3. Phase Analysis: Elaboration/type checking phase. The error is raised by the compiler during semantic analysis rather than during parsing or runtime execution.",
+  "Testcase (Verilog)": "class test_class;\n    integer a;\n    function integer f();\n        test_class t1;\n        t1 = new this;  // Should copy from 'this', but Verilator errors with type mismatch\n        return t1.a + 1;\n    endfunction\nendclass\n\nmodule top;\n    initial begin\n        test_class obj = new;\n        void'(obj.f());\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

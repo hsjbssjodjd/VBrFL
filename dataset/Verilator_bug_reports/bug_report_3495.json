@@ -1,0 +1,6 @@
+{
+  "issue_id": "3495",
+  "url": "https://github.com/verilator/verilator/issues/3495",
+  "title": "--output-split-cfuncs segfaulting or generating bad code with a $dump systemtask",
+  "body": "I've added two tests here -\r\nhttps://github.com/verilator/verilator/compare/master...VarunKoyyalagunta:verilator:bug/trace-split-cfuncs\r\n\r\nWith a `$dump` systemtask and cfuncs being split, verilator segfaults because the file pointer is null.\r\n\r\nIf there is also a DPI export, the output `_traceDump` code is written into the middle of the DPI code, and gcc fails.\r\n\r\nThe tests have `--output-split-cfuncs 1` to simplify them, but in our codebase we are seeing the same errors without `--output-split-cfuncs` specified.\r\n\r\nTried with 4.220 and latest master as of writing (f4efcbde5c1a5f700a7db4cfb4e8ffe5e19bf192)\r\n\r\nI have a naive fix here that causes my tests to pass -\r\nhttps://github.com/VarunKoyyalagunta/verilator/compare/bug/trace-split-cfuncs...VarunKoyyalagunta:verilator:bugfix/trace-split-cfuncs-write-to-base"
+}

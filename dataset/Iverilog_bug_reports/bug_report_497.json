@@ -1,0 +1,6 @@
+{
+  "issue_id": "497",
+  "url": "https://github.com/steveicarus/iverilog/issues/497",
+  "title": "crash when using slice of 2D array",
+  "body": "The below example causes an assertion failure: `` netlist.cc:822: failed assertion indices.size()+1 == packed_dims().size() ``.\r\n```Verilog\r\nmodule top;\r\n    wire [3:0][2:0] arr;\r\n    assign arr[2+:2] = 1;\r\nendmodule\r\n```\r\nHowever, the following equivalent example is accepted cleanly.\r\n```Verilog\r\nmodule top;\r\n    wire [3:0][2:0] arr;\r\n    assign arr[3:2] = 1;\r\nendmodule\r\n```\r\n\r\nRemoving the least significant dimension (`[2:0]`) also allows the original example to be accepted. The crash persists with more dimensions added.\r\n"
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "5851",
+  "url": "https://github.com/verilator/verilator/issues/5851",
+  "title": "Removal of a cbAfterDelay callback from another one being called at the same time does not work",
+  "body": "When using VPI, if two `cbAfterDelay` callbacks are to be called at the same sim time, and the first one to be executed calls `vpi_remove_cb()` on the other one, the latter still gets called.\n\nPR with test_regress shortly.\n\nSome more details here: https://github.com/cocotb/cocotb/issues/4526"
+}

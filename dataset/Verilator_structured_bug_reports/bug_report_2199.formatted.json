@@ -1,0 +1,8 @@
+{
+  "Summary": "Compiling a SystemVerilog unique case statement using “case … inside” with --assert fails with a compile-time error requiring the RHS of ==? or !=? to be constant.",
+  "Description": "1. Observed Behavior: When compiling with --assert, Verilator reports “Unsupported: RHS of ==? or !=? must be constant to be synthesizable” for a unique case statement that uses “inside” with a non-constant (variable) case item.\n2. Verilog Feature: SystemVerilog “unique case … inside” statement, where case items may be variable expressions.\n3. Phase Analysis: Elaboration. The error is emitted during compile-time transformation/instrumentation for assertions (uniqueness checks), not during parsing or runtime.",
+  "Testcase (Verilog)": "module top(input logic [3:0] a, input logic [3:0] b, output logic y);\n    always @* begin\n        unique case (a) inside\n            b:       y = 1'b1;\n            default: y = 1'b0;\n        endcase\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

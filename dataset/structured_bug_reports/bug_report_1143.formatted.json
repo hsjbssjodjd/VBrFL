@@ -1,0 +1,8 @@
+{
+  "Summary": "A for-loop with a missing step expression is accepted without error, but the compiled design produces no simulation output when run.",
+  "Description": "1. Observed Behavior: When the third (step) expression in a for loop is omitted, Icarus Verilog compiles without reporting any errors, but the resulting vvp executable produces no runtime output (e.g., no $display prints), making the simulation appear to do nothing.\n2. Verilog Feature: The issue involves a for statement with an omitted step expression, used within a function (automatic) that is evaluated as a constant expression for a localparam.\n3. Phase Analysis: Elaboration. The parser accepts the construct, but handling of the empty step expression during constant function evaluation/elaboration appears incorrect, leading to a faulty or empty generated design that yields no runtime activity.",
+  "Testcase (Verilog)": "module top;\n    function automatic integer f;\n        input integer value;\n        begin\n            for (f = 0; value > 0; ) begin // missing step expression\n                if (value == 1) begin\n                    f = 0;\n                    value = 0;\n                end\n            end\n        end\n    endfunction\n\n    localparam LP = f(1); // triggers constant evaluation of the function\n\n    initial begin\n        $display(\"simulation start\");\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

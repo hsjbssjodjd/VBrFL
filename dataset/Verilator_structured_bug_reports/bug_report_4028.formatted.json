@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator crashes with a core dump when compiling designs using ibex_core_tracing, triggered by enabling a nonzero -comp-limit-blocks option.",
+  "Description": "- Observed Behavior: Verilator consistently crashes (core dump/segmentation fault) during compilation when the -comp-limit-blocks option is set to a nonzero value. The issue reproduces across versions 4.214, 5.002, 5.006, and 5.008 on Ubuntu 18.04 and Windows 10, and is independent of the selected C++ compiler (MSVC or Clang). The reporter suspects an AST visitation bug where an AstJmpLabel node is freed too early.\n- Verilog Feature: SystemVerilog control-flow within procedural blocks (loops containing break/continue or equivalent named block disable), typical of ibex_core_tracing.\n- Phase Analysis: RTL Optimization (AST transformation/visitation during compile-time), not Parsing or Elaboration, and not runtime execution.",
+  "Testcase (Verilog)": "module top(input logic clk);\n    logic [7:0] sum;\n    int i;\n    always_ff @(posedge clk) begin : blk\n        sum <= 0;\n        for (i = 0; i < 16; i++) begin\n            if (i == 3) continue;\n            if (i == 7) break;\n            sum <= sum + i;\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

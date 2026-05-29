@@ -1,0 +1,8 @@
+{
+  "Summary": "Waiver entries auto-generated for multiline warnings (such as VARHIDDEN) are incorrect, failing to match due to extra location lines in the diagnostic.",
+  "Description": "1. Observed Behavior: When Verilator emits a multiline warning (e.g., VARHIDDEN), the generated waiver file contains an incorrect entry that does not properly match the warning because the diagnostic includes an additional “Location of original declaration” line. Users report that manually truncating the message and adding a wildcard fixes the mismatch, suggesting the generator should account for multiline warnings.\n2. Verilog Feature: SystemVerilog parameter name hiding across scopes (a module-level parameter overshadowing a package-level parameter).\n3. Phase Analysis: Elaboration (symbol resolution and scope checking), where name hiding is detected and the diagnostic is produced.",
+  "Testcase (Verilog)": "package apu_core_package;\n  parameter int WAPUTYPE = 0;\nendpackage\n\nmodule top;\n  import apu_core_package::*;\n  parameter int WAPUTYPE = 0;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

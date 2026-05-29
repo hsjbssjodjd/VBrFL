@@ -1,0 +1,10 @@
+{
+  "Summary": "Removing a seemingly critical scheduling line for dynamic non-blocking assignments causes no test failures, indicating insufficient test coverage rather than an immediate runtime error.",
+  "Description": "1. Observed Behavior: Commenting out a line in the scheduler (V3Sched.cpp:1002) that appears important for handling dynamic non-blocking assignments (NBAs) does not cause any test to fail. This suggests the existing test suite does not cover scenarios that rely on this functionality and may leave critical behavior unverified.\n2. Verilog Feature: Non-blocking assignments (<=) executed in dynamically created processes (e.g., via fork/join_none or tasks), i.e., “dynamic NBAs.”\n3. Phase Analysis: Elaboration. The issue pertains to the scheduling logic generated during compilation (V3Sched pass), not to parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n    reg clk = 0;\n    reg [7:0] q = 8'h00;\n    reg [7:0] d = 8'hA5;\n\n    task automatic spawn_dynamic_nba(input [7:0] v);\n        fork\n            begin\n                @(posedge clk);\n                q <= v;  // dynamic NBA scheduled from a dynamically spawned thread\n            end\n        join_none\n    endtask\n\n    initial begin\n        // Spawn a dynamic process that issues an NBA on next posedge\n        spawn_dynamic_nba(d);\n\n        // Create the posedge and allow NBA region to execute\n        #1 clk = 1;\n        #0;\n\n        if (q !== d) $fatal(1, \"Dynamic NBA scheduling failed: q=%0h expected %0h\", q, d);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "src/V3Sched.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

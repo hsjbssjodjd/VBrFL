@@ -1,0 +1,6 @@
+{
+  "issue_id": "5991",
+  "url": "https://github.com/verilator/verilator/issues/5991",
+  "title": "t_math_signed3 test doesn't work with -O0 option",
+  "body": "Running that test with the `-O0` option results in the following error:\n```\n%Error: t/t_math_signed3.v:44:  got='h0 exp='hf\n%Error: t/t_math_signed3.v:44: Verilog $stop\nAborting...\n```\nIt is not the only check that fails in this test. The others are in lines 47, 69 and 70."
+}

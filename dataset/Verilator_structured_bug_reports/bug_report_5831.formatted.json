@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly rejects calling the SystemVerilog rand_mode() method when its return value is cast to bit, reporting a type error instead of allowing access to the rand_mode value.",
+  "Description": "1. Observed Behavior: Using the property-like access x = variable.rand_mode works, but calling the method x = variable.rand_mode() fails. Specifically, casting the method call result with bit'(y.rand_mode()) produces the error: \"Unsupported: static cast to 'bit' from 'VOIDDTYPE'\", implying the call is incorrectly typed as void.\n2. Verilog Feature: SystemVerilog classes with rand variables and the built-in rand_mode() method for getting the randomization mode, combined with a static cast (bit'(…)).\n3. Phase Analysis: Elaboration/type-checking phase. The code parses, but during semantic analysis of the cast expression, the method call is treated as returning void, causing the cast/type error.\n4. No reproduction steps required.",
+  "Testcase (Verilog)": "class Qux;\n  rand int y;\nendclass\n\nmodule issue_5831_tb;\n  initial begin\n    Qux q = new();\n    bit b;\n    b = bit'(q.y.rand_mode());\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

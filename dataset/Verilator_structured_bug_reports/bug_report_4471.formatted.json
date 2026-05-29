@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator generates invalid C++ for a fork-join block with a local variable, causing a compile-time error due to an undeclared dynamic scope wrapper (previously causing a crash).",
+  "Description": "1. Observed Behavior:\n   - Initially, Verilator crashed when processing a test that declares a variable inside a fork-join block.\n   - After a fix in V3Fork (adding a guard with initsp()), Verilator completes code generation, but the generated C++ fails to compile with an error indicating an undeclared symbol for a dynamic scope wrapper:\n     - error: '_Vwrapped_...__VDynScope_...' was not declared in this scope in Vt_fork_initial_t__DepSet_h667e1af4__0.cpp.\n\n2. Verilog Feature:\n   - A fork-join block within an initial block that declares a local reg inside the fork (block-local variable shared across forked statements).\n\n3. Phase Analysis:\n   - Elaboration: The issue manifests as incorrect code generation (undeclared dynamic scope variable) leading to a compile-time error when compiling the generated C++.",
+  "Testcase (Verilog)": "module t;\n  initial fork\n    reg i;\n    i = 1'b1;\n    if (i != 1'b1) $stop;\n    $write(\"*-* All Finished *-*\\n\");\n    $finish;\n  join\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vt_fork_initial_t__DepSet_h667e1af4__0.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

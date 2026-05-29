@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog fails to report an error for illegal nested generate loops that reuse the same genvar name.",
+  "Description": "- Observed Behavior: The compiler accepts and elaborates code with nested loop generate constructs that reuse the same genvar identifier, without emitting the required error, even though this is illegal due to name shadowing by the implicit localparam inside the generate block.\n- Verilog Feature: genvar and loop generate constructs, including name resolution and the implicit localparam that shadows the genvar within a generate loop block.\n- Phase Analysis: Elaboration (generate construct processing and name binding) — the error should be detected during elaboration, not parsing or runtime.",
+  "Testcase (Verilog)": "module top;\n    genvar i;\n    for (i = 0; i < 1; i = i + 1)\n        for (i = 0; i < 1; i = i + 1)\n            initial $display(\"%0d\", i);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

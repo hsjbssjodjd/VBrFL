@@ -1,0 +1,6 @@
+{
+  "issue_id": "4857",
+  "url": "https://github.com/verilator/verilator/issues/4857",
+  "title": "Fix lost NOT in const-bit-op-tree",
+  "body": "Hi there,\r\n\r\nThank you for all your contributions!\r\n\r\nI stumbled into an occurrence that looks like an optimization bug that is corrected by tracing but by none of the `-fno*` flags.\r\n[Here is a repository to help you reproduce](https://github.com/flaviens/verilator-b14).\r\n\r\nI'm using `Verilator 5.021 devel rev v5.020-47-g6b8531f0a`, which does not show any suspicious warning.\r\n\r\nPlease let me know if you need any more information.\r\n\r\nThanks!\r\nFlavien"
+}

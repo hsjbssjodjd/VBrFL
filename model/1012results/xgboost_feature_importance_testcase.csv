@@ -1,0 +1,9 @@
+feature,importance
+modification_count,0.1653942
+bge_similarity_max_chunk,0.12881027
+tfidf_score,0.12651478
+bge_combo,0.12121166
+bge_testcase_combo,0.11867054
+bge_similarity_file_mean,0.11581693
+bge_similarity_max_testcase,0.111791804
+bge_similarity_file_mean_testcase,0.111789905

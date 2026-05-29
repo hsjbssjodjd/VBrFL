@@ -1,0 +1,10 @@
+{
+  "Summary": "Icarus Verilog 10.2 crashes during elaboration when handling a malformed case statement inside an always block.",
+  "Description": "1. Observed Behavior: Compiling the provided Verilog causes a crash in PCase::elaborate_scope (elab_scope.cc) due to an invalid pointer dereference (variable \"sp\"). The input is syntactically invalid (an unterminated begin/end block within a case item), but instead of reporting an error, the compiler crashes.\n2. Verilog Feature: Procedural always blocks with nested if statements and case statements (including a case item with a begin block that is missing its matching end).\n3. Phase Analysis: Elaboration. The crash is reported in PCase::elaborate_scope, which runs during the elaboration phase after parsing.",
+  "Testcase (Verilog)": "module issue_239_tb;\n    reg x;\n    always @(*) begin\n        if (1'b0) begin\n            case (1'b0)\n                1'b0: begin\n                end\n            endcase\n        end\n    end\n    always @(*) begin\n        if (1'b0) begin\n            case (1'b0)\n                1'b0: begin\n                    if (1'b0) begin\n                        x <= 1'b0;\n                    end\n                end\n                1'b1: begin\n                end\n            endcase\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "elab_scope.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "FST/VCD waveform generation regression causes enum signals to lose their symbolic names and consolidates scopes under a single top-level, breaking GTKWave .gtkw files.",
+  "Description": "- Observed Behavior: \n  - In FST traces, enumerated signals no longer display their enum member names (e.g., show numeric values instead of IDLE/RUN/STOP).\n  - Generated FST/VCD outputs now place all scopes under a single top-level container, which disrupts existing GTKWave .gtkw configurations.\n- Verilog Feature: SystemVerilog enumerated types (typedef enum) and waveform dumping.\n- Phase Analysis: VVP Runtime Execution",
+  "Testcase (Verilog)": "module top;\n    typedef enum logic [1:0] {IDLE, RUN, STOP} state_t;\n    state_t state;\n\n    initial begin\n        $dumpfile(\"wave.fst\");\n        $dumpvars(0, top);\n        state = IDLE;\n        #10 state = RUN;\n        #10 state = STOP;\n        #10 $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

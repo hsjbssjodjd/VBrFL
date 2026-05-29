@@ -1,0 +1,6 @@
+{
+  "issue_id": "3758",
+  "url": "https://github.com/verilator/verilator/issues/3758",
+  "title": "Don't block Make jobserver when calling Verilator from a Makefile",
+  "body": "Hi all!\r\n\r\nI run Verilator in parallel in a Makefile, but unfortunately, I think Verilator is blocking the Make jobserver from working:\r\n```\r\nmake[1]: warning: -jN forced in submake: disabling jobserver mode.\r\n```\r\n\r\nI think this is because Verilator calls `$(MAKE)` with `-j1` in `Makefile.in`. I could be totally wrong, though. I don't fully understand how the Makefiles work.\r\n\r\nIs there any way around this? It definitely slows down my build."
+}

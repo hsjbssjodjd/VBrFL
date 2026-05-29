@@ -1,0 +1,6 @@
+{
+  "issue_id": "5405",
+  "url": "https://github.com/verilator/verilator/issues/5405",
+  "title": "Fix extra events in traces",
+  "body": "When displaying a variable defined with event in GTKWave, the waveform appears incorrectly.\r\nIn the case of:\r\nevent Ev_Test;\r\n\r\nThe timing when using ->Ev_Test; correctly releases the wait with @(Ev_Test).\r\nIs the incorrect waveform due to design intent?\r\nBest regards.\r\n\r\nVerilator 5.029 devel rev v5.028-10-ga9635aaa2"
+}

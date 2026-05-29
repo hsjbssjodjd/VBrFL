@@ -1,0 +1,6 @@
+{
+  "issue_id": "1065",
+  "url": "https://github.com/steveicarus/iverilog/pull/1065",
+  "title": "vvp undriven net initialisation",
+  "body": "This is my proposed fix for #1041. Putting it up for review in case anyone can think of a better way (i.e. not requiring a vvp API change)."
+}

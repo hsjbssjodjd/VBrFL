@@ -1,0 +1,17 @@
+{
+  "Summary": "Verilator generates invalid C++ code when a SystemVerilog case statement contains ++ or -- operators and either --trace or --coverage is enabled, causing a C++ compilation failure.",
+  "Description": "1. Observed Behavior:\n- When compiling with --trace or --coverage, g++ fails to compile the generated C++ with errors like “expected ‘;’ before ‘}’ token” in generated files (e.g., Vt_case_default___024root__DepSet_h0cedbb89__0.cpp).\n- The issue disappears if:\n  - The case statement is refactored into if/else, or\n  - The ++/-- operations are replaced with explicit arithmetic (e.g., n = n + 1’b1), or\n  - --trace/--coverage is not used.\n\n2. Verilog Feature:\n- SystemVerilog procedural increment/decrement operators (count_d++, count_d--) used inside a case statement within always_comb, with a concatenation expression in the case selector ({push, pop}).\n\n3. Phase Analysis:\n- RTL Optimization (code generation/instrumentation): Parsing succeeds and the failure occurs during C++ code generation/instrumentation triggered by --trace/--coverage, leading to invalid C++ that fails to compile.",
+  "Testcase (Verilog)": "module top;\n    logic [3:0] count_d, count_q;\n    logic push, pop;\n\n    always_comb begin\n        count_d = count_q;\n        case ({push, pop})\n            2'b10: count_d++;\n            2'b01: count_d--;\n            default: ;\n        endcase\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vt_case_default.cpp",
+    "Vt_case_default___024root__DepSet_h0cedbb89__0.cpp",
+    "Vt_case_default__Trace__0.cpp",
+    "Vt_case_default___024root__Slow.cpp",
+    "Vt_case_default___024root__DepSet_h0cedbb89__0__Slow.cpp",
+    "Vt_case_default__Syms.cpp",
+    "Vt_case_default__Trace__0__Slow.cpp",
+    "Vt_case_default__ALL.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

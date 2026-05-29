@@ -1,0 +1,6 @@
+{
+  "issue_id": "414",
+  "url": "https://github.com/steveicarus/iverilog/issues/414",
+  "title": "Support for string.atoi()",
+  "body": "Is SystemVerilog's atoi() function supported by Icarus? This example seems to fail, the error signature is:\r\n- \"No function named a.atoi found in this context\"\r\n```\r\nmodule tb;\r\n  string a;\r\n  initial begin\r\n    a = \"123\";\r\n    $display(\"HELLO WORLD\");\r\n    $display(\"%d\", a.atoi());\r\n  end\r\nendmodule\r\n```"
+}

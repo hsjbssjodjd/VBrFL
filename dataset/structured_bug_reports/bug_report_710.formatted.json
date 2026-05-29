@@ -1,0 +1,8 @@
+{
+  "Summary": "With SystemVerilog enabled (-g2012), running a design that calls $dumpvars produces a spurious VCD warning about the $unit package being non-dumpable, even when $unit contains no declarations.",
+  "Description": "1. Observed Behavior: When the compiled simulation is executed, it prints “VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.” despite successfully generating a readable VCD file. The warning does not occur if -g2012 is omitted.\n2. Verilog Feature: SystemVerilog’s implicit $unit package scope and the $dumpvars system task used for VCD waveform dumping.\n3. Phase Analysis: VVP Runtime Execution (the warning is emitted during runtime when $dumpvars initializes VCD dumping).",
+  "Testcase (Verilog)": "module m;\n  logic s;\n  initial begin\n    $dumpfile(\"signals.vcd\");\n    $dumpvars();\n    s = 1;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

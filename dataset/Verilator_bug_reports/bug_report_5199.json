@@ -1,0 +1,6 @@
+{
+  "issue_id": "5199",
+  "url": "https://github.com/verilator/verilator/issues/5199",
+  "title": "missing verilog list in hierMKArgs ",
+  "body": "#5124 removed  all Vfile list recorded in hblockp->vFileIfNecessary().\r\n![image](https://github.com/verilator/verilator/assets/14208527/6a32ab8d-c163-4bbc-b31c-2750d2f25903)\r\n\r\nThis will  only keep all Vfiles listed in verilator call argments, all sv files in -f xxx.f  will ignored  in generated hierXXX.f. \r\n\r\n\r\nsimple use commands and settings in attached to reproduce this issue\r\n[reproduce.zip](https://github.com/user-attachments/files/15956633/rtl.simple.zip)\r\n\r\n"
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "3171",
+  "url": "https://github.com/verilator/verilator/issues/3171",
+  "title": "Fix EOFNEWLINE on files with DOS line endings",
+  "body": "The example in #3170 reported a different issue, but this example had DOS line endings.  These misfired the EOFNEWLINE warning."
+}

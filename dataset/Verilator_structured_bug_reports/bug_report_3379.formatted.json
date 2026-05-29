@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator erroneously reports a BLKANDNBLK error when $readmemh initializes a SystemVerilog associative array that also receives nonblocking assignments, despite similar usage working for normal arrays.",
+  "Description": "- Observed Behavior: Compiling SystemVerilog code that calls $readmemh to load an associative array and later updates the same array using nonblocking assignments (<=) triggers the error: “Unsupported: Blocked and non-blocking assignments to same variable.” The diagnostic points to $readmemh as a “blocking assignment” source and the nonblocking update as the conflicting assignment. Equivalent code using a simple unpacked array compiles without this error.\n- Verilog Feature: SystemVerilog associative arrays, $readmemh system task for memory initialization, and nonblocking assignments (<=) to array elements.\n- Phase Analysis: Elaboration (static analysis/linting during compile), where Verilator checks for mixed blocking/nonblocking assignments and misclassifies $readmemh writes to associative arrays as conflicting with nonblocking assignments.",
+  "Testcase (Verilog)": "module top;\n    parameter DATA_WIDTH = 8;\n    parameter ADDR_WIDTH = 4;\n\n    // Associative array keyed by logic vector\n    logic [DATA_WIDTH-1:0] mem [logic [ADDR_WIDTH-1:0]];\n\n    logic clk;\n    logic [ADDR_WIDTH-1:0] w_addr;\n    logic [DATA_WIDTH-1:0] w_data;\n\n    initial begin\n        string file = \"init.hex\";\n        $readmemh(file, mem);\n    end\n\n    always @(posedge clk) begin\n        mem[w_addr] <= w_data;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

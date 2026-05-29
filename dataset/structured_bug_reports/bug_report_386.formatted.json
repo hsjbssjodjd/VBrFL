@@ -1,0 +1,8 @@
+{
+  "Summary": "The compiler incorrectly reports that an assignment from a packed struct field of enum type to a variable of the same enum type requires an explicit cast.",
+  "Description": "- Observed Behavior: The compiler emits the error \"This assignment requires an explicit cast.\" when assigning a field of a packed struct (typed as a SystemVerilog enum) to a variable of the same enum typedef, even though the types are identical and should be implicitly assignable.\n- Verilog Feature: SystemVerilog typedef enum with an explicit base type, packed struct containing an enum field, and assignment in an always block.\n- Phase Analysis: Elaboration (type checking during compilation), where type compatibility of assignments is checked.",
+  "Testcase (Verilog)": "module top;\n    typedef enum logic [8:0] { ILLEGAL, IA, IB } inst_t;\n    typedef struct packed { inst_t inst; logic iw; } ipb_data_t;\n\n    inst_t    ipb_inst;\n    ipb_data_t ipb_d;\n\n    always\n        ipb_inst = ipb_d.inst;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

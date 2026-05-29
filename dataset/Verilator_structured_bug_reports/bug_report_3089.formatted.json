@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator triggers an internal compiler error when a SystemVerilog class method is declared without an explicit return type and then invoked as a statement, instead of issuing a diagnostic about an unused/non-void function return value.",
+  "Description": "1. Observed Behavior:\n   - Verilator aborts with an internal error at the call site of a class method:\n     - Error: \"Internal Error: ... V3Task.cpp:1272: Function not underneath a statement\" pointing to the statement `c.call_doit(5);`.\n   - This occurs when the class method is declared as `function call_doit(int a);` (no explicit return type), then called as a standalone statement.\n   - Instead of a user-facing warning/error (e.g., about a function’s return value not being used or missing return), Verilator crashes.\n\n2. Verilog Feature:\n   - SystemVerilog classes and class methods.\n   - Functions with implicit return types (no explicit return type specified) and void functions.\n   - Using a function call as a standalone statement (task-like usage), particularly problematic if the function is implicitly non-void.\n\n3. Phase Analysis:\n   - Elaboration/AST transformation phase (post-parsing). The crash references V3Task.cpp, indicating an internal lowering/analysis stage handling tasks/functions and statement contexts, not a parsing or runtime execution issue.\n\n4. Additional Notes:\n   - The code also includes a `function void` in module scope, demonstrating interaction between void-returning functions and class methods, but the core trigger is the method lacking an explicit return type and being used as a statement.",
+  "Testcase (Verilog)": "module issue_3089_tb;\n    function void doit(int a);\n        $display(\"doit: %0d\", a);\n    endfunction\n\n    class proxy_c;\n        function call_doit(int a);\n            doit(a);\n        endfunction\n    endclass\n\n    initial begin\n        proxy_c c = new();\n        c.call_doit(5);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Task.cpp"
+  ],
+  "last_verilog_error": "Begin/End imbalance (1 vs 5).",
+  "testcase_valid": false
+}

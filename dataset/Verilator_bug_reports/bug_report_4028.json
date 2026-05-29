@@ -1,0 +1,6 @@
+{
+  "issue_id": "4028",
+  "url": "https://github.com/verilator/verilator/issues/4028",
+  "title": "ibex_core_tracing is making verilator coredump",
+  "body": "Thanks for taking the time to report this.\r\n\r\nCan you attach an example that shows the issue?  (Must be openly licensed, ideally in test_regress format.)\r\n[ibex_comp_limit_blocks_fail.tar.gz](https://github.com/verilator/verilator/files/10986741/ibex_comp_limit_blocks_fail.tar.gz)\r\nuse 'make.sh' to reproduce\r\nalso failed on '--compiler msvc' or '--compiler clang', so I assume nonzero -comp-limit-blocks is the root cause\r\n\r\nWhat 'verilator --version' are you using?  Did you try it with the git master version?\r\n4.214/ 5.002/ 5.006/ 5.008\r\n\r\nWhat OS and distribution are you using?\r\nubuntu 18.04/ win10\r\n\r\nMay we assist you in trying to fix this in Verilator yourself?\r\nseems like an AST visit bug, with some treeNode(AstJmpLabel) freed too early, that's beyond my ability"
+}

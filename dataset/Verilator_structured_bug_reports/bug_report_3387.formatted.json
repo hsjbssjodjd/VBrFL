@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator triggers an internal compiler error when compiling a SystemVerilog queue sum with a 'with' clause that casts item types (int'(item)).",
+  "Description": "- Observed Behavior: Compilation fails with an internal error: \"Module/etc never assigned a symbol entry?\" originating from V3LinkDot.cpp:397 when using myqueue.sum() with (int'(item)). The failure also occurs without queues, suggesting a broader issue with type casting inside a 'with' clause.\n- Verilog Feature: SystemVerilog array reduction method sum() with a 'with' clause, specifically casting the iteration variable using int'(item) on a queue (byte myqueue[$]).\n- Phase Analysis: Elaboration/semantic analysis phase (name/method resolution), as indicated by the error in V3LinkDot.cpp (link-dot resolution pass), not during parsing or runtime.",
+  "Testcase (Verilog)": "module top;\n    byte myqueue[$] = {2, -1, 127};\n    int total;\n    initial begin\n        total = myqueue.sum() with (int'(item));\n        $display(\"%0d\", total);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3LinkDot.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

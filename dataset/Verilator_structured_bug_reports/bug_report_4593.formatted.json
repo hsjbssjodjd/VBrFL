@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator crashes with an internal fault when compiling a SystemVerilog clocking block that uses input/output skew delays.",
+  "Description": "1. Observed Behavior: Running Verilator on a simple SystemVerilog module triggers an “internal fault” error with no additional diagnostic stack trace, preventing compilation from completing.\n2. Verilog Feature: SystemVerilog clocking block with skewed signals, specifically an output with a time delay (#1ns) and an input with a step delay (#1step) on a posedge clocking event.\n3. Phase Analysis: Elaboration. The syntax is accepted, but Verilator faults internally during processing of the clocking block semantics rather than at parsing or runtime.",
+  "Testcase (Verilog)": "module tb;\n    logic clk = 0;\n    logic x;\n    logic y;\n\n    always #1ns clk = ~clk;\n\n    clocking cb @(posedge clk);\n        output #1ns x;\n        input  #1step y;\n    endclocking\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

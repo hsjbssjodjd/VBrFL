@@ -1,0 +1,11 @@
+{
+  "Summary": "Range direction handling is inverted due to passing an enum value to a boolean parameter, causing incorrect interpretation of array/vector ranges during parsing.",
+  "Description": "- Observed Behavior: The code passes ExpRange::range_dir_t::DOWNTO (an enum) to a function expecting a bool, leading to erroneous range direction interpretation (e.g., swapping \"downto\" vs \"to\" semantics). This likely results in inverted or incorrect array/vector index ordering when constructing subtypes.\n- Verilog Feature: Vector/array range declarations and indexing (e.g., [msb:lsb] vs [lsb:msb]).\n- Phase Analysis: Parsing",
+  "Testcase (Verilog)": "module issue_110_tb;\n    reg [0:7] asc;   // ascending range\n    reg [7:0] desc;  // descending range\n\n    initial begin\n        asc  = 8'hA5; // 1010_0101\n        desc = 8'hA5;\n\n        if (asc[0] !== desc[7] || asc[7] !== desc[0]) begin\n            $display(\"Range direction mismatch: asc[0]=%b desc[7]=%b asc[7]=%b desc[0]=%b\",\n                     asc[0], desc[7], asc[7], desc[0]);\n        end else begin\n            $display(\"Range direction appears consistent.\");\n        end\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "vhdlpp/parse_misc.cc",
+    "vhdlpp/vtype.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,10 @@
+{
+  "Summary": "Compiling a SystemVerilog struct assignment pattern that mixes a numeric field and a string field triggers an internal error in Verilator.",
+  "Description": "1. Observed Behavior:\n   - Verilator aborts with an internal error: “Number operation called with non-string argument” at V3Number.cpp:2392 when compiling an assignment pattern that assigns both a numeric value and a string to a struct. The error caret points at the string member initialization (s: \"test\").\n\n2. Verilog Feature:\n   - SystemVerilog typedef struct with a string member.\n   - Assignment pattern with named members ('{a: ..., s: ...}).\n   - Use of fill literal '1 for a packed logic vector and a string literal for the string field.\n\n3. Phase Analysis:\n   - The failure occurs during Elaboration (front-end AST processing/constant folding/type handling), specifically in the number handling code (V3Number), not during Parsing or Runtime execution.\n\n4. Additional Notes:\n   - Version reported: Verilator 4.225 (master, v4.224-49-ge0b61cea).\n   - Similar to prior issues around string handling but not covered by earlier fixes.",
+  "Testcase (Verilog)": "module top;\n  typedef struct {\n    logic [7:0] a;\n    string s;\n  } test_t;\n\n  test_t x;\n\n  initial begin\n    x = '{a: '1, s: \"test\"};\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Number.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

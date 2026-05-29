@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator hangs in an infinite loop during verilating when the design module has only output ports and the command includes both --sc and --trace.",
+  "Description": "1. Observed Behavior: Verilator does not complete and appears to loop indefinitely (hang) when invoked on a design where the top module declares only outputs, if both SystemC generation (--sc) and waveform tracing (--trace) are requested.\n2. Verilog Feature: A module consisting exclusively of output ports driven by continuous assignments (constants).\n3. Phase Analysis: Elaboration. The hang occurs during the verilator executable’s processing (prior to any compiled simulation), likely in the SystemC/tracing elaboration or netlist scheduling phase, not during parsing or runtime execution.",
+  "Testcase (Verilog)": "module top(\n    output [2:0] id0,\n    output [2:0] id1\n);\nassign id0 = 3;\nassign id1 = 0;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

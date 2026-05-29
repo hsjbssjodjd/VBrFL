@@ -1,0 +1,6 @@
+{
+  "issue_id": "3797",
+  "url": "https://github.com/verilator/verilator/issues/3797",
+  "title": "Spelling fix - patch supplied",
+  "body": "See attached patch.\r\n[0001-Spelling-in-C-comments.patch.txt](https://github.com/verilator/verilator/files/10144681/0001-Spelling-in-C-comments.patch.txt)\r\nPretty obvious spelling fixes in comments of .cpp and .h files in include/ and src/\r\n49 files changed."
+}

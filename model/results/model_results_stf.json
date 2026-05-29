@@ -1,0 +1,91 @@
+{
+  "classification": {
+    "logistic_regression": {
+      "auc": 0.7641289437585733,
+      "ap": 0.5028898599420559
+    },
+    "random_forest": {
+      "auc": 0.7527091906721536,
+      "ap": 0.45177466100175145
+    },
+    "xgboost": {
+      "auc": 0.784567901234568,
+      "ap": 0.4393369933604325
+    },
+    "svm": {
+      "auc": 0.7042181069958848,
+      "ap": 0.3565943267024206
+    }
+  },
+  "ranking": {
+    "logistic_regression": {
+      "hit_at_k": {
+        "1": 0.75,
+        "3": 0.95,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "mrr": 0.8516666666666666,
+      "total_bugs": 20
+    },
+    "random_forest": {
+      "hit_at_k": {
+        "1": 0.6,
+        "3": 0.8,
+        "5": 0.95,
+        "10": 1.0
+      },
+      "mrr": 0.7433333333333333,
+      "total_bugs": 20
+    },
+    "xgboost": {
+      "hit_at_k": {
+        "1": 0.55,
+        "3": 0.7,
+        "5": 0.85,
+        "10": 1.0
+      },
+      "mrr": 0.6766666666666665,
+      "total_bugs": 20
+    },
+    "svm": {
+      "hit_at_k": {
+        "1": 0.65,
+        "3": 0.8,
+        "5": 0.85,
+        "10": 1.0
+      },
+      "mrr": 0.744642857142857,
+      "total_bugs": 20
+    }
+  },
+  "feature_names": [
+    "modification_count",
+    "tfidf_score",
+    "bge_similarity_max_chunk",
+    "bge_similarity_file_mean",
+    "stf_has_unary_op",
+    "stf_has_binary_op",
+    "stf_has_reduction_op",
+    "stf_has_parentheses",
+    "stf_has_nested_expr",
+    "stf_has_bit_select",
+    "stf_has_part_select",
+    "stf_has_zero_width",
+    "stf_has_signed",
+    "stf_has_cast",
+    "stf_has_assign",
+    "stf_has_always",
+    "stf_has_always_comb",
+    "stf_has_initial",
+    "stf_has_generate",
+    "stf_has_param",
+    "stf_has_function",
+    "stf_has_task",
+    "stf_expr_op_count",
+    "stf_testcase_lines"
+  ],
+  "total_features": 24,
+  "basic_features": 4,
+  "stf_features": 20
+}

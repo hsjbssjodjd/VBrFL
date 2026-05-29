@@ -1,0 +1,10 @@
+{
+  "Summary": "Simulating a recursive automatic function that uses a return expression causes a vvp assertion failure and abort.",
+  "Description": "1. Observed Behavior: The simulator aborts with an assertion failure: \"vvp: vthread.cc:3763: void do_join(vthread_t, vthread_t): Assertion `child->parent == thr' failed.\"\n2. Verilog Feature: SystemVerilog automatic recursive function using a return statement with a conditional operator.\n3. Phase Analysis: VVP Runtime Execution.",
+  "Testcase (Verilog)": "module top;\n\nfunction automatic [15:0] factorial;\n  input [15:0] n;\n  return (n > 1) ? factorial(n - 1) * n : n;\nendfunction\n\nwire [15:0] r4;\n\nassign r4 = factorial(6);\n\ninitial begin\n  #1;\n  $display(\"factorial 6 = %0d\", r4);\nend\n\nendmodule",
+  "Affected_Files (C/C++)": [
+    "vthread.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

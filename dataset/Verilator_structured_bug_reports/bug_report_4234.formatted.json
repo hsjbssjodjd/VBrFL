@@ -1,0 +1,12 @@
+{
+  "Summary": "Verilator generates invalid C++ for SystemVerilog unpacked structs by emitting an operator!= comparison on a struct, causing a C++ compilation error when combinational logic uses struct fields.",
+  "Description": "1. Observed Behavior: The generated C++ fails to compile with an error “no match for ‘operator!=’” when comparing two instances of a C++ struct that represents a SystemVerilog unpacked struct. This occurs in trigger evaluation code (__eval_triggers__act/__stl) where Verilator emits “struct != struct” to detect changes.\n2. Verilog Feature: SystemVerilog unpacked struct (typedef struct { logic ...; }) with field-based combinational assignment (always_comb assigning one field based on another) and use of the field in sequential logic (always_ff).\n3. Phase Analysis: RTL Optimization (C++ code generation/compilation stage); the failure occurs during compilation of the generated C++ code, not during parsing or runtime.",
+  "Testcase (Verilog)": "module top(input logic clk, output logic q);\n    typedef struct {\n        logic overflow2;\n        logic next;\n    } comb_t;\n\n    comb_t comb;\n\n    always_comb begin\n        if (comb.overflow2) begin\n            comb.next = 1'b1;\n        end else begin\n            comb.next = 1'b0;\n        end\n    end\n\n    always_ff @(posedge clk) begin\n        q <= comb.next;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vt_unpacked_struct_comb_logic___024root__DepSet_h67077cec__0.cpp",
+    "Vt_unpacked_struct_comb_logic___024root__DepSet_h67077cec__0__Slow.cpp",
+    "Vt_unpacked_struct_comb_logic__ALL.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

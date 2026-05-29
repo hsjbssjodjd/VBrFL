@@ -1,0 +1,6 @@
+{
+  "issue_id": "1047",
+  "url": "https://github.com/steveicarus/iverilog/issues/1047",
+  "title": "Iverilog not initializing the register with initial value",
+  "body": "The DFF has 0 initial value assign as shown below:\r\n![ddd](https://github.com/steveicarus/iverilog/assets/92973755/1ff91065-ef20-4a3c-a407-46150cbe4aca)\r\n\r\nWhen simulation is run on iverilog vs VCS there is a difference of results shown in waveform below. The i1[0] is output of the flop which is triggered at negedge of clock, before that negedge of clock occurs the output should go zero (as initialized). This initial value can be seen in VCS simulation waveform below:\r\n\r\nVCS waveform:\r\n![image](https://github.com/steveicarus/iverilog/assets/92973755/d2584dcd-e733-4252-b253-e2659039ae55)\r\n\r\nWhen iverilog simulation is run it does not get the initial value of 0, instead there is unknown value before first negedge. shown below in waveform below:\r\n\r\nIverilog waveform:\r\n![image](https://github.com/steveicarus/iverilog/assets/92973755/1933851b-c3a5-492a-8ec2-78de46971cd6)\r\n"
+}

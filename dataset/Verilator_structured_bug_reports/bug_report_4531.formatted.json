@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator 5.016 triggers an internal error when using the streaming operator on a packed struct, a regression from prior versions.",
+  "Description": "1. Observed Behavior:\n   - Compilation fails with an internal error: \"Internal Error: ... V3AstNodeDType.h:1133: call isCompound on subdata type, not reference\" when applying a streaming operator to a packed struct value.\n   - The issue is avoided by explicitly casting the struct expression to a bit-vector using $bits(d)'(d) before streaming.\n\n2. Verilog Feature:\n   - SystemVerilog streaming concatenation operator ({<<{...}}) applied to a packed struct (typedef struct packed ...).\n   - Type casting to a bit-vector is used as a workaround.\n\n3. Phase Analysis:\n   - Elaboration/type-checking phase. The code parses correctly, and the error originates from AST datatype handling (V3AstNodeDType.h), indicating a compile-time elaboration/type resolution bug rather than runtime.",
+  "Testcase (Verilog)": "module top;\n  typedef struct packed {\n    logic [63:0] dummy;\n  } data_t;\n\n  function automatic logic [63:0] reverse(data_t d);\n    return {<<{d}};\n  endfunction\n\n  data_t x;\n  logic [63:0] y;\n  assign y = reverse(x);\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3AstNodeDType.h"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

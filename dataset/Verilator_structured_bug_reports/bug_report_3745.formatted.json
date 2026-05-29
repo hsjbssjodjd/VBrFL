@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly issues a CASEINCOMPLETE warning for a unique case statement when the case expression is an enum type and all enum literals are covered.",
+  "Description": "- Observed Behavior: Running Verilator with lint-only reports a CASEINCOMPLETE warning on a unique case over an enum, citing an uncovered example pattern (e.g., 0x6) that is not one of the enum’s declared values. The warning causes Verilator to exit with an error due to the warning.\n- Verilog Feature: SystemVerilog enum types and unique case completeness checking.\n- Phase Analysis: Elaboration (static semantic analysis/linting).",
+  "Testcase (Verilog)": "module top;\n    typedef enum logic [2:0] {S0, S1, S2, S3, S4, S5} state_t;\n    state_t State;\n    always_comb begin\n        unique case (State)\n            S0: ;\n            S1: ;\n            S2: ;\n            S3: ;\n            S4: ;\n            S5: ;\n        endcase\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator 4.100 mis-evaluates SystemVerilog type casts in constant expressions, causing enum values to be computed incorrectly and reported as overlapping.",
+  "Description": "1. Observed Behavior: Compiling the provided code in Verilator 4.100 triggers an \"Overlapping enumeration value\" error for an enum member that should have a distinct value; earlier Verilator versions (e.g., 4.038) compile the same code without error.\n2. Verilog Feature: SystemVerilog type casts (type'(expr)) and enumerations with a fixed-width base type, combined with unsized hex literals and right-shift operations inside constant expressions.\n3. Phase Analysis: Elaboration (constant folding/semantic evaluation of enum values), not parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n  typedef logic [9:0] apb_offset_t;\n  typedef enum apb_offset_t {\n    APB_OFFSET_DEBUG_DBGWVR0_EL1    = apb_offset_t'('h004 >> 2),\n    APB_OFFSET_DEBUG_DBGWVR0_EL1_H1 = apb_offset_t'('h804 >> 2)\n  } apb_offset_debug_enum;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

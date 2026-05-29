@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog allows VPI writes during the read-only callback phase, leading to inconsistent runtime behavior and delayed VCD waveform updates.",
+  "Description": "- Observed Behavior: The simulator permits writing to signals via VPI during the read-only phase. When a value is written in this phase, reading the signal back through VPI within the same timestep reflects the new value, but the VCD waveform does not update until the next simulated event, causing confusion and inconsistent visibility between VPI and VCD outputs.\n- Verilog Feature: VPI interface semantics (vpi_put_value during cbReadOnlySynch), and VCD waveform dumping ($dumpvars).\n- Phase Analysis: VVP Runtime Execution.",
+  "Testcase (Verilog)": "module top;\n    reg clk = 0;\n    reg sig = 0;\n\n    initial begin\n        $dumpfile(\"test.vcd\");\n        $dumpvars(0, top);\n        #1; // At this time, a VPI cbReadOnlySynch callback may write to 'sig'\n        #1; // Next event; VCD may reflect the change only here\n        $finish;\n    end\n\n    always #1 clk = ~clk;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,11 @@
+{
+  "Summary": "Verilator compilation hangs when resolving a hierarchical (XMR) call to a function declared inside a named generate block.",
+  "Description": "1. Observed Behavior: The compiler enters an infinite loop during symbol resolution, repeatedly searching for a hierarchical function (e.g., block__DOT__set) and logging SymFind -> NONE without progressing. The process hangs and never completes.\n2. Verilog Feature: Cross-module hierarchical reference (XMR) to a function declared inside nested named generate blocks (genblk).\n3. Phase Analysis: Elaboration/Name Resolution phase (symbol linking of dotted hierarchical references), specifically within V3LinkDot and symbol table lookup.",
+  "Testcase (Verilog)": "module subtest;\n  generate\n    if (1) begin : block\n      begin : block\n        function integer set;\n          input integer v;\n          set = v + 1;\n        endfunction\n      end\n    end\n  endgenerate\nendmodule\n\nmodule issue_3391_tb;\n  subtest u();\n  integer res;\n  initial begin\n    res = u.block.block.set(42);\n    $display(\"res=%0d\", res);\n    $finish;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3LinkDot.cpp",
+    "V3SymTable.h"
+  ],
+  "last_verilog_error": "Begin/End imbalance (3 vs 7).",
+  "testcase_valid": false
+}

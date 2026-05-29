@@ -1,0 +1,6 @@
+{
+  "issue_id": "5831",
+  "url": "https://github.com/verilator/verilator/issues/5831",
+  "title": "Fix rand_mode value access from cast",
+  "body": "`x = variable.rand_mode` works, however `x=variable.rand_mode()` does not. and gives currently `Unsupported: static cast to 'bit' from 'VOIDDTYPE'`\n\ne.g.\n\n```\nclass Qux extends Bar;\n  rand int y;\n  function bit get_rand_mode();\n     return bit'(y.rand_mode());\n  endfunction\n```\n\n"
+}

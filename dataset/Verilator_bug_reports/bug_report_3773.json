@@ -1,0 +1,6 @@
+{
+  "issue_id": "3773",
+  "url": "https://github.com/verilator/verilator/issues/3773",
+  "title": "Seemingly incorrect terms in condition in V3Tristate",
+  "body": "Not sure what this bit of code is trying to do, but it looks to me the last term in the conjunctions should match the first (e.g. op1p, op2p, op3p, op3p, and not all op1p as is now)\r\nhttps://github.com/verilator/verilator/blob/508e937164ce7388ba76263d97842c7b14c7fd7a/src/V3Tristate.cpp#L602-L605"
+}

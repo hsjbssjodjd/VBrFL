@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator crashes with an internal “Node has no type” error when a non-top module accesses a class field and that module is instantiated by a top-level module.",
+  "Description": "1. Observed Behavior: Compilation fails with an internal error: “Node has no type” originating from V3Width.cpp, pointing at the assignment expression “t = c.t” within the instantiated module (reported as “In instance VTop.foo”). The error disappears if the module containing the class field access is compiled as the top-level (i.e., when the wrapper top module is removed).\n2. Verilog Feature: SystemVerilog class declaration and member access (class variable within a module, dynamic allocation via new, and reading a class field c.t).\n3. Phase Analysis: RTL Optimization (width/type inference in the V3Width pass) during elaboration; not a parsing issue.\n4.",
+  "Testcase (Verilog)": "class C;\n    int t;\nendclass\n\nmodule M;\n    C c;\n    initial begin\n        int t;\n        c = new;\n        t = c.t;\n    end\nendmodule\n\nmodule Top;\n    M u;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Width.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

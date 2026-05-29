@@ -1,0 +1,6 @@
+{
+  "issue_id": "3197",
+  "url": "https://github.com/verilator/verilator/issues/3197",
+  "title": "4.215 gives simulation mismatch",
+  "body": "@wsnyder , \r\n\r\nWe built newest 4.215  version and it gives wrong results  for a FPU instruction in simulation of our CPU core.\r\nI've traced this to that equation:\r\n![Screen Shot 2021-11-10 at 7 07 14 PM](https://user-images.githubusercontent.com/45772531/141218587-b99d57ec-75f1-4910-a6bd-d245b172e36a.png)\r\nthis is a snapshot from xcelium,\r\nverilator sets i2s_round_inc_x1  signal to 0 , all  RHS signals in verilator  match  Xcelium signals ... I don't see anything special in this equation. \r\nBTW, only our FPU tests fail out of our regression tests suite. (they pass with 4.200)\r\n\r\nI'm not sure how to debug this problem further , please, advice.\r\nMeanwhile we will try 4.214 \r\n\r\n"
+}

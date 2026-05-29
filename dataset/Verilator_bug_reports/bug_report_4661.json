@@ -1,0 +1,6 @@
+{
+  "issue_id": "4661",
+  "url": "https://github.com/verilator/verilator/issues/4661",
+  "title": "FST regressions",
+  "body": "Working on an example, but recent observations since the new release:\r\n- Fst enums no longer show the enum name. Not sure if this is for all enums or just specific edge cases\r\n- FST/VCD files are put under one top level now. I don't think this is a huge deal but breaks .gtkw files"
+}

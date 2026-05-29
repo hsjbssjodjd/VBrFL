@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator v5.008 triggers an internal error “Mismatched RHS width” during optimization when compiling an expression that adds two int casts (including $countones) and compares the result before connecting to a 1-bit port.",
+  "Description": "1. Observed Behavior:\n   - Compilation fails with an internal error: “Internal Error: V3DfgPeephole.cpp:1135: Mismatched RHS width” when processing a module instantiation argument.\n   - The same code compiles on v4.210 but fails on v5.008. It also works if the callee port is changed to int or if the “> 2” comparison is removed.\n\n2. Verilog Feature:\n   - SystemVerilog type cast to int (int'(...)).\n   - System function $countones().\n   - Arithmetic addition and relational comparison (>).\n   - Passing the boolean comparison result into a 1-bit logic input port.\n\n3. Phase Analysis:\n   - The failure occurs during RTL Optimization (dataflow graph peephole optimization), not parsing/elaboration/runtime, as indicated by the file V3DfgPeephole.cpp in the error.",
+  "Testcase (Verilog)": "module v(input logic t);\nendmodule\n\nmodule top(input logic [2:0] c);\n  v v1((int'(c) + int'($countones(c))) > 2);\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3DfgPeephole.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

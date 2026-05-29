@@ -1,0 +1,8 @@
+{
+  "Summary": "SystemVerilog queue method pop_back called without using its return value is misclassified as a task enable, causing a compile-time error.",
+  "Description": "- Observed Behavior: When invoking a queue method pop_back() as a standalone statement (without assigning its return value), the compiler reports: \"Enable of unknown task '__current_scopes.pop_back'.\" Assigning the return value (e.g., a = __current_scopes.pop_back();) works correctly.\n- Verilog Feature: SystemVerilog queue methods (pop_back) and function-call-as-statement semantics where the return value may be ignored.\n- Phase Analysis: Elaboration (name resolution/semantic analysis of statements), where the method call is incorrectly treated as a task enable rather than a function call with an ignored return value.",
+  "Testcase (Verilog)": "module top;\n  int q[$];\n  initial begin\n    q.pop_back();\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator’s RTL optimization incorrectly removes a $value$plusargs call in an initial block when its return value is assigned to an unused variable, eliminating the side-effect that writes to a string argument.",
+  "Description": "1. Observed Behavior:\n   - When compiling with Verilator, a call to $value$plusargs(\"netdev=%s\", devname) is removed because its return value is assigned to a variable that is never read.\n   - As a result, the side effect of $value$plusargs (assigning to devname) does not occur, and the plusarg +netdev=... is ignored at runtime.\n   - Changing the code to use the return value (e.g., in an if statement) prevents the optimizer from removing the call, and the side effect occurs correctly.\n\n2. Verilog Feature:\n   - SystemVerilog initial block.\n   - $value$plusargs system function with a side-effecting output argument (%s into a string variable).\n   - SystemVerilog string type.\n\n3. Phase Analysis:\n   - RTL Optimization: Dead code elimination (or similar optimization) treats $value$plusargs as a pure function and removes the call because its return value is assigned to a dead variable, failing to account for the side effect of writing to the output argument.",
+  "Testcase (Verilog)": "module top;\n    string devname = \"\";\n    int dummy;\n    initial begin\n        dummy = $value$plusargs(\"netdev=%s\", devname); // Return value unused -> optimizer may drop call\n        $display(\"devname=%s\", devname);               // Expected to show plusarg, but remains empty if call removed\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

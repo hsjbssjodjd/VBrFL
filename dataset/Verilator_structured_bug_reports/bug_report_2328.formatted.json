@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator fails to handle SystemVerilog struct pattern assignments that use data type keys, leading to a parse/compilation error for code like ms = '{ int:0, int:1 }.",
+  "Description": "1. Observed Behavior: The sv-tests case tests/chapter-5/5.10-structures.sv fails because Verilator does not support pattern members keyed by data types within struct pattern assignments. Code using patterns like '{ int:0, int:1 } is rejected or not interpreted correctly.\n2. Verilog Feature: SystemVerilog struct pattern assignment using type-based keys (e.g., assigning values to all members of a given type within a struct using 'type:value' syntax).\n3. Phase Analysis: Parsing. The issue is indicated by references to grammar (verilog.y) and patternKey rules, suggesting the parser and AST construction do not recognize or correctly build nodes for type-keyed pattern assignments.",
+  "Testcase (Verilog)": "module top;\n    typedef struct {\n        int x;\n        int y;\n    } S;\n\n    S ms;\n\n    initial begin\n        ms = '{ int:0, int:1 };\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

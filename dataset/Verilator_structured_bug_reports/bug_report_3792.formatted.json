@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator crashes with an internal “Unknown node type” error in V3EmitCFunc when compiling a function that contains a fork...join_none (Vfork) block.",
+  "Description": "1. Observed Behavior: The build fails with an internal error during code emission: \"../V3EmitCFunc.h:1292: Unknown node type reached emitter: BEGIN '__Vfork_h464803d5__0__0'\". The error indicates the emitter encountered an unexpected BEGIN node, reportedly inserted by V3Sched.\n2. Verilog Feature: SystemVerilog function containing a fork...join_none block (parallel processes) with $display calls.\n3. Phase Analysis: RTL Optimization — specifically during scheduling/code generation, as indicated by involvement of V3Sched and V3EmitCFunc (code emission).\n4.",
+  "Testcase (Verilog)": "module t;\n  function int func(int val);\n    fork\n      $display(\"1\");\n      $display(\"2\");\n    join_none\n    return val + 2;\n  endfunction\n\n  initial begin\n    $display(\"%0d\", func(2));\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3EmitCFunc.h"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

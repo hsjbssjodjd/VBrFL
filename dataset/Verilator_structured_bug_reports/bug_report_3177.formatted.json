@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator issues a false UNOPTFLAT circular logic warning when a packed struct marked with /*verilator split_var*/ has interdependent field assignments via an intermediate signal.",
+  "Description": "- Observed Behavior: Verilator emits %Warning-UNOPTFLAT \"Signal unoptimizable: Feedback to clock or circular logic\" for a combinational signal when using a packed struct with split_var, where one field feeds an intermediate wire that is used to compute another field. The warning suggests adding split_var to the struct, even though it is already present. The warning disappears if either the intermediate wire is inlined or the struct is replaced by separate signals.\n- Verilog Feature: SystemVerilog packed struct (typedef struct packed), field assignments to struct members, reduction OR on the struct (|err_bits), and the Verilator directive /*verilator split_var*/.\n- Phase Analysis: RTL Optimization (combinational dependency/flattening and variable splitting). The issue appears during dependency analysis and optimization rather than parsing or runtime.",
+  "Testcase (Verilog)": "module test (\n  output any_err_o,\n\n  input  logic loop_err,\n  input  logic imem_addr_err\n);\n  typedef struct packed {\n    logic loop;\n    logic bad_insn_addr;\n  } err_bits_t;\n\n  err_bits_t err_bits /*verilator split_var*/;\n\n  logic non_insn_addr_software_err;\n\n  assign err_bits.loop          = loop_err;\n  assign err_bits.bad_insn_addr = imem_addr_err & ~non_insn_addr_software_err;\n\n  assign non_insn_addr_software_err = err_bits.loop;\n\n  assign any_err_o = |err_bits;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

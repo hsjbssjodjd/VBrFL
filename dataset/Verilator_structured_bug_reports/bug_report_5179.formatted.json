@@ -1,0 +1,8 @@
+{
+  "Summary": "DPI-C importing a function that returns a null C-string causes a crash; the importer should treat NULL as an empty string.",
+  "Description": "- Observed Behavior: When a DPI-C imported function returns a NULL C-string (e.g., from getenv when an environment variable is not set), Verilator crashes due to attempting to convert or use the NULL pointer as a SystemVerilog string without guarding against NULL.\n- Verilog Feature: SystemVerilog DPI-C import of a function returning a string and assignment to a SystemVerilog string.\n- Phase Analysis: VVP Runtime Execution",
+  "Testcase (Verilog)": "import \"DPI-C\" function string getenvval(input string env_name);\n\nmodule top;\n    string s;\n    initial begin\n        s = getenvval(\"RISCV\");  // Returns NULL if RISCV is not set -> crash\n        $display(\"s='%s'\", s);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

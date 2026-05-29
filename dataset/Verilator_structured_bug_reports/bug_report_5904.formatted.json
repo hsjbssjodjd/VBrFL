@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator triggers an internal error (“Malformed LHS in NBA”) when compiling a non-blocking assignment to a bit-select indexed by $size within an event-controlled task.",
+  "Description": "1. Observed Behavior: The compiler aborts with an internal error message “Malformed LHS in NBA” pointing to V3Delayed.cpp:351 when encountering a non-blocking assignment whose left-hand side is a bit-select expression. The error occurs during compilation and references file locations in the source.\n2. Verilog Feature: SystemVerilog non-blocking assignment (<=) to a bit-select of a task output argument, where the index is computed using the $size system function. The assignment is inside a task with an event control (@(posedge tck)) and is invoked through an interface.\n3. Phase Analysis: The failure occurs during RTL optimization/transform passes (specifically in the V3Delayed stage), not during parsing or runtime.",
+  "Testcase (Verilog)": "interface jtag_master;\n    logic tck;\n    logic tdo;\n    task cycle_dr(output logic [31:0] data_o, input logic [31:0] data_i);\n        @(posedge tck) data_o[$size(data_i)-1] <= tdo;\n    endtask\nendinterface\n\nmodule top;\n    jtag_master j();\n    bit [31:0] id;\n    initial j.cycle_dr(id, '0);\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Delayed.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

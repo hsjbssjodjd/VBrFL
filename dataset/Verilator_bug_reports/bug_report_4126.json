@@ -1,0 +1,6 @@
+{
+  "issue_id": "4126",
+  "url": "https://github.com/verilator/verilator/issues/4126",
+  "title": "Using systemc.h causes namespace issues in larger projects",
+  "body": "When using verilator with SystemC in larger projects the use of systemc.h causes issues as it imports by default the namespaces sc_core and sc_dt.\r\nIn larger projects e.g. using SystemC-UVM this can lead to ambiguous symbol resolution."
+}

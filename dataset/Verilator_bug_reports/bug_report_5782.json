@@ -1,0 +1,6 @@
+{
+  "issue_id": "5782",
+  "url": "https://github.com/verilator/verilator/issues/5782",
+  "title": "Fix split_var not enough split variables internal error",
+  "body": "See #5781 "
+}

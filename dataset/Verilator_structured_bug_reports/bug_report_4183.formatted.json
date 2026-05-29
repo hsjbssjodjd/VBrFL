@@ -1,0 +1,8 @@
+{
+  "Summary": "Release statements incorrectly disrupt combinational and continuous assignments during simulation, causing oscillation instead of tracking the source signal.",
+  "Description": "- Observed Behavior: Signals driven by always_comb and a continuous assign (lhs1 and lhs2) oscillate when release is called on them, even though no prior force was applied; they should simply reflect rhs without perturbation.\n- Verilog Feature: SystemVerilog force/release semantics applied to variables/nets, interaction with always_comb procedural assignment and continuous assignment.\n- Phase Analysis: The issue most likely occurs during VVP Runtime Execution (simulation runtime semantics/scheduling of force/release and driver resolution), not during parsing or elaboration.",
+  "Testcase (Verilog)": "module top;\n  logic clk;\n  logic [31:0] lhs1, lhs2, rhs;\n\n  // Combinational and continuous drivers of lhs1/lhs2 from rhs\n  always_comb lhs1 = rhs;\n  assign lhs2 = rhs;\n\n  // Drive rhs on posedge; release targets on negedge\n  always @(posedge clk) rhs = '1;\n  always @(negedge clk) begin\n    release lhs1;\n    release lhs2;\n  end\n\n  // Clock generation\n  initial begin\n    clk = 0;\n    forever #1 clk = ~clk;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

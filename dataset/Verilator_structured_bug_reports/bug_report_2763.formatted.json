@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator reports a compile-time error that a UDP primitive lacks a timescale, even though a `timescale directive is present, leading to a false “Timescale missing” error.",
+  "Description": "1. Observed Behavior: Verilator emits an error stating “Timescale missing on this module as other modules have it” pointing at a UDP primitive declaration, despite a `timescale 1ns/1ns directive being present in the file containing the primitive. The top module also has a timescale, and passing a global --timescale option does not prevent the error.\n\n2. Verilog Feature: The issue involves the `timescale directive and a user-defined primitive (UDP) with a table; the tool appears not to apply or recognize `timescale for UDP primitives.\n\n3. Phase Analysis: Parsing/Semantic checking phase. The error arises during front-end timescale consistency checks (before elaboration or simulation), as indicated by the compile-time diagnostic.\n\n4. Additional Notes: The error references IEEE 1800-2017 3.14.2.2 about consistent timescales across modules, but the primitive should inherit the compilation unit’s timescale; the tool likely fails to attach the timescale to UDP definitions.",
+  "Testcase (Verilog)": "`timescale 1ns/1ns\n\nprimitive my_udp(q, d, clk);\n  output q;\n  input d, clk;\n  reg q;\n  table\n    0   r : ? : 0;\n    1   r : ? : 1;\n    ?   f : ? : -;\n  endtable\nendprimitive\n\nmodule top;\n  wire q;\n  reg d = 0;\n  reg clk = 0;\n  always #1 clk = ~clk;\n  my_udp u0(q, d, clk);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

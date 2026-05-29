@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator fails to resolve access to inherited (non-overridden) member variables in SystemVerilog classes, causing compilation errors when reading or writing base-class fields from a derived-class instance, while inherited methods work.",
+  "Description": "- Observed Behavior: Accessing a variable declared in a base class through a derived class instance fails (read and likely write), resulting in a name resolution/compilation error. In contrast, calling an inherited method from the same base class works correctly.\n- Verilog Feature: SystemVerilog class inheritance and member variable access (name lookup across class hierarchy).\n- Phase Analysis: Elaboration (scope resolution/name binding within class hierarchies handled by V3Scope; parsing succeeds, issue arises during symbol lookup in the AST visitors).",
+  "Testcase (Verilog)": "class Base;\n    int a;\n    function new();\n        a = 42;\n    endfunction\n    function int get_a();\n        return a;\n    endfunction\nendclass\n\nclass Derived extends Base;\nendclass\n\nmodule issue_2654_tb;\n    initial begin\n        Derived d = new();\n        $display(\"a=%0d\", d.a);\n        $display(\"get_a()=%0d\", d.get_a());\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "src/V3Scope.cpp"
+  ],
+  "last_verilog_error": "Begin/End imbalance (1 vs 7).",
+  "testcase_valid": false
+}

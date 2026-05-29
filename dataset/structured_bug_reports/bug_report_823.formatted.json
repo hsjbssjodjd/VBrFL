@@ -1,0 +1,10 @@
+{
+  "Summary": "Icarus Verilog crashes with an assertion when a non-existent field of a SystemVerilog packed struct is referenced, instead of reporting a user-facing error.",
+  "Description": "- Observed Behavior: Compiling the testcase with iverilog -g2012 aborts with an assertion failure: \"assert: elab_net.cc:640: failed assertion member\", rather than producing an error about an undefined struct member.\n- Verilog Feature: SystemVerilog packed struct member access with a continuous assignment targeting a struct field.\n- Phase Analysis: Elaboration phase (net elaboration). Parsing succeeds, but name resolution/elaboration of the continuous assignment to a struct member fails, triggering the assertion in elab_net.cc.",
+  "Testcase (Verilog)": "module top;\n    struct packed {\n        logic a, b;\n    } s;\n    assign s.c = 1;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "elab_net.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

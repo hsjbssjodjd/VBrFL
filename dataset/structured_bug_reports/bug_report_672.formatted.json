@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog incorrectly serializes fork/join_none within an always @(posedge clk), preventing new triggers until the forked process finishes, leading to wrong simulation results.",
+  "Description": "1. Observed Behavior: In a design where an always @(posedge clk) should spawn a new concurrent process on every clock edge using fork/join_none, Icarus Verilog only allows re-triggering after the forked process completes. As a result, far fewer processes are spawned than expected (cnt=9 instead of 90 after 200 time units).\n2. Verilog Feature: SystemVerilog fork/join_none inside an always block, event control @(posedge clk), and # delay semantics.\n3. Phase Analysis: VVP Runtime Execution. The code parses and elaborates successfully; the error is in the runtime scheduling semantics where join_none should not block the parent always process, but it behaves as if serialized.",
+  "Testcase (Verilog)": "module top;\n    reg clk = 0;\n    integer cnt = 0;\n\n    always @(posedge clk) begin\n        fork\n            begin\n                #20;\n                cnt = cnt + 1;\n            end\n        join_none\n    end\n\n    initial begin\n        #200;\n        $display(\"cnt=%0d\", cnt);\n        $finish;\n    end\n\n    always #1 clk = ~clk;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

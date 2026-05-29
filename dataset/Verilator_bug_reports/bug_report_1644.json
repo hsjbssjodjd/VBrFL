@@ -1,0 +1,6 @@
+{
+  "issue_id": "1644",
+  "url": "https://github.com/verilator/verilator/issues/1644",
+  "title": "Performance delta between 4.020 and 4.022 (V3Case case handling)",
+  "body": "---\n\n\nAuthor Name: **Julien Margetts**\nOriginal Redmine Issue: 1644 from https://www.veripool.org\n\n\n\n---\n\nFor my design I am finding a very large runtime delta between Verilator 4.020 and either 4.022 or 4.024\r\n\r\nI am seeing a 30x increase in bytes of C++ emitted, a 10x increase in compiled object size, and a 5x increase in verilator run time\r\n\r\nNot ruling out user error, and I am trying to narrow down the area of the design which is blowing up, but in the meantime, are there any recent changes you can think of which may cause such an issue?\r\n\r\nThanks\n\n\n"
+}

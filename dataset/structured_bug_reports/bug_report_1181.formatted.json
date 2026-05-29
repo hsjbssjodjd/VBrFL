@@ -1,0 +1,10 @@
+{
+  "Summary": "Compiler crash due to assertion failure when generating vlog95 output for a bidirectional inout bus with multiple continuous drivers.",
+  "Description": "1. Observed Behavior: Icarus Verilog aborts with an assertion failure: \"ivl: logic_lpm.c:2284: emit_signal_net_const_as_ca: Assertion `0' failed\" when compiling to the vlog95 target.\n2. Verilog Feature: Bidirectional inout port (wire) with multiple continuous assignments, including driving a constant (1'b1) and high-impedance (1'bz).\n3. Phase Analysis: RTL Optimization/Code Generation in the ivl compiler for the vlog95 backend (not during VVP runtime).",
+  "Testcase (Verilog)": "module top;\n  wire data_bus;\n  module_a u_a (.data(data_bus));\n  module_b u_b (.data(data_bus));\nendmodule\n\nmodule module_a(inout wire data);\n  assign data = 1'b1;\nendmodule\n\nmodule module_b(inout wire data);\n  assign data = 1'bz;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "logic_lpm.c"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

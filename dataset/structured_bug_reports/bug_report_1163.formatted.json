@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog incorrectly treats the $bits system function’s return type as unsigned instead of signed integer, leading to wrong signedness in bitwise operations during simulation.",
+  "Description": "- Observed Behavior: In Icarus Verilog, $bits(x) produces an unsigned value. When used in bitwise operations (e.g., XOR with 1'sb1), this causes zero-extension rather than sign-extension, yielding results like 000...00100001 (33) instead of the expected 111...11011111 (-33). Additionally, $bits(x) and integer'($bits(x)) produce different results, although they should be equivalent per the standard.\n- Verilog Feature: SystemVerilog system function $bits (return type), signedness and type casting (integer’()), bitwise XOR (^), and constant parameters.\n- Phase Analysis: Elaboration. The bug arises from incorrect type propagation and signedness determination of $bits during expression typing and width/sign resolution prior to runtime.",
+  "Testcase (Verilog)": "module top;\n    integer x;\n    initial begin\n        $display(\"%b\", $bits(x) ^ 1'sb1);\n        $display(\"%b\", integer'($bits(x)) ^ 1'sb1);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

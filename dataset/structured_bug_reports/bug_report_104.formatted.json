@@ -1,0 +1,13 @@
+{
+  "Summary": "Icarus Verilog crashes during code generation when a SystemVerilog class task assigns to a hierarchical signal using an absolute path.",
+  "Description": "- Observed Behavior: The compiler aborts with an assertion failure during code generation: “ivl: t-dll.cc:299: static ivl_signal_s* dll_target::find_signal(ivl_design_s&, const NetNet*): Assertion `scope' failed.” This occurs when a class task performs an assignment to a signal referenced by its full hierarchical name; the LHS loses its scope information between elaboration and emission, leading to a failed lookup and a core dump.\n- Verilog Feature: SystemVerilog class task making an assignment to a module signal via an absolute hierarchical reference (e.g., $root.top.dut.signal or similar).\n- Phase Analysis: The failure happens after successful elaboration, during the backend code generation/emission phase (closest category: RTL Optimization), not at VVP runtime.",
+  "Testcase (Verilog)": "class Writer;\n    task write();\n        begin\n            $root.issue_104_tb.u.x = 1'b1;\n        end\n    endtask\nendclass\n\nmodule dut;\n    logic x;\nendmodule\n\nmodule issue_104_tb;\n    dut u();\n    Writer w;\n    initial begin\n        w = new();\n        w.write();\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "elab_lval.cc",
+    "emit.cc",
+    "t-dll-proc.cc",
+    "t-dll.cc"
+  ],
+  "last_verilog_error": "Begin/End imbalance (2 vs 6).",
+  "testcase_valid": false
+}

@@ -1,0 +1,14 @@
+{
+  "Summary": "Verilator crashes with an internal error when elaborating a while loop containing a break followed by an event timing control.",
+  "Description": "1. Observed Behavior: Running Verilator with --debug and --timing on the provided design aborts with an internal error indicating a “Broken link in node” associated with a break statement, showing a JUMPGO/JUMPLABEL/JUMPBLOCK chain and pointing to V3Broken.cpp:172 and V3AstNodes.cpp:1604. The tool dumps AST trees and aborts under --debug.\n2. Verilog Feature: A break statement inside a while loop that also contains an event timing control (@(negedge clk)) in the same loop body.\n3. Phase Analysis: Elaboration. The error arises during Verilator’s AST/control-flow transformation pass (not during parsing or runtime), as indicated by the V3Ast/V3Broken pass messages and the “Option --verilate: Start Verilation” log prior to the crash.",
+  "Testcase (Verilog)": "module top;\n  logic clk = 0;\n  logic out = 1;\n\n  always #5 clk = ~clk;\n\n  initial begin\n    while (1) begin\n      if (out) begin\n        break;\n      end\n      @(negedge clk);\n    end\n    $finish;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Verilator.cpp",
+    "V3Ast.cpp",
+    "V3Broken.cpp",
+    "V3AstNodes.cpp",
+    "V3StatsReport.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

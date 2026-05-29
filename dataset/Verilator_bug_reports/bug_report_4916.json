@@ -1,0 +1,6 @@
+{
+  "issue_id": "4916",
+  "url": "https://github.com/verilator/verilator/issues/4916",
+  "title": "Verilator public_on/off requires at least one individually marked wire",
+  "body": "I realized when testing vpi access that public_on/off only exposed anything if at least one wire was individually marked as verilator public. I'm think this should be an easy fix, but it's only a small inconvenience."
+}

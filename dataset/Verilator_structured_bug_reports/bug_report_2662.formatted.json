@@ -1,0 +1,8 @@
+{
+  "Summary": "Initial randomization of signal values is order-dependent, causing inconsistent and non-reproducible initial values across optimizations or design changes; signals should instead be randomized using a hash of their hierarchical names derived from a single design seed.",
+  "Description": "1. Observed Behavior: The simulator currently determines initial values for signals by repeatedly calling a random number generator. When the signal list changes due to optimization or design modifications (adding, removing, or renaming signals), the sequence of RNG calls shifts, leading to large, non-local changes in the initial values of many signals. This makes random initialization non-reproducible and sensitive to unrelated changes.\n2. Verilog Feature: Random initialization of uninitialized signals/registers at time 0 (simulator option affecting initial values of regs/wires based on hierarchical names).\n3. Phase Analysis: VVP Runtime Execution",
+  "Testcase (Verilog)": "module child;\n    reg [31:0] child_reg;\n    initial $display(\"child_reg=%0h\", child_reg);\nendmodule\n\nmodule top;\n    reg [31:0] top_reg1, top_reg2;\n    child u_child();\n    initial begin\n        $display(\"top_reg1=%0h top_reg2=%0h\", top_reg1, top_reg2);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

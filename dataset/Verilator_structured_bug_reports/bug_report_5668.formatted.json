@@ -1,0 +1,12 @@
+{
+  "Summary": "FST waveform tracing crashes at runtime with an assertion in VerilatedFst::declare when the top-level module is constructed with an empty name, causing hierarchical signal names to lack the expected prefix.",
+  "Description": "- Observed Behavior: During trace initialization, the simulation aborts with an assertion failure in verilated_fst_c.cpp: `Assertion hierarchicalName.rfind(' ') != std::string::npos failed`. The hierarchicalName is just the signal name (e.g., \"fpga_health\") because the top-level scope name is empty, leading to missing space-separated prefix and triggering the assertion.\n- Verilog Feature: Waveform tracing (FST) of top-level signals and hierarchical naming of scopes; specifically, tracing signals at the top-level scope when the module's instance name is empty.\n- Phase Analysis: VVP Runtime Execution (runtime initialization of tracing in the compiled C++ simulation).",
+  "Testcase (Verilog)": "module tb_end_to_end_litex(\n    output wire fpga_health\n);\n    assign fpga_health = 1'b0;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "/storage/home/joshua/work/verilator/include/verilated_fst_c.cpp",
+    "Vtop__Trace__0__Slow.cpp",
+    "Vtop.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

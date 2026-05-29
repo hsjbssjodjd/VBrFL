@@ -1,0 +1,14 @@
+{
+  "Summary": "Verilator generates conflicting C++ method signatures for an overridden virtual task when a derived class in a different package adds a wait, causing a C++ compile-time error.",
+  "Description": "1. Observed Behavior:\n   - Compiling the generated C++ fails with “conflicting return type” for the overridden method: the base class’s task is emitted as returning void, while the derived class’s override returns VlCoroutine due to a wait statement in the override. This mismatch occurs only when the base and derived classes are defined in different packages; placing both in the same package avoids the issue.\n\n2. Verilog Feature:\n   - SystemVerilog classes and packages, virtual task declaration/override, and the wait statement inside a virtual task.\n\n3. Phase Analysis:\n   - Elaboration: The issue arises during code generation/elaboration of class method overrides, resulting in inconsistent C++ signatures between base and derived classes, which then fails during the subsequent C++ compilation step.",
+  "Testcase (Verilog)": "package base_pkg;\n\nclass base;\n  virtual task foo();\n  endtask\nendclass\n\nendpackage\n\npackage drv_pkg;\n  import base_pkg::*;\n  class derived extends base;\n    int field;\n    virtual task foo();\n      wait (field == 0);\n    endtask\n  endclass\nendpackage\n\nmodule issue_4120_tb;\n  import drv_pkg::*;\n  initial begin\n    derived d = new;\n    d.field = 1;\n    fork\n      #1 d.field = 0;\n    join_none\n    d.foo();\n    $finish;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vclass_bug__Syms.h",
+    "Vclass_bug.cpp",
+    "Vclass_bug__ALL.cpp",
+    "Vclass_bug___024unit__03a__03aderived__Vclpkg.h",
+    "Vclass_bug_test_pkg__03a__03abase__Vclpkg.h"
+  ],
+  "last_verilog_error": "Begin/End imbalance (1 vs 9).",
+  "testcase_valid": false
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "5642",
+  "url": "https://github.com/verilator/verilator/issues/5642",
+  "title": "Fix scoped array assignment literals",
+  "body": "See #5641 \r\n\r\nArray assignment literals do not work if the pattern key is scoped.  More discussion in the PR."
+}

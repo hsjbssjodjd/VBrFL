@@ -1,0 +1,11 @@
+{
+  "Summary": "Verilator emits invalid C++ when assigning a null handle to a class-typed field within a struct literal, causing a C++ compile-time error.",
+  "Description": "1. Observed Behavior: When returning a struct literal that assigns null to a class handle field (e.g., return '{null, 42};), Verilator generates C++ code that incorrectly casts VlNull to a CData (bool). This results in a C++ compilation error: “could not convert (CData)VlNull{} to VlClassRef<...>”.\n2. Verilog Feature: SystemVerilog class handles inside a typedef struct, with a struct literal/aggregate assignment using the null handle literal (null).\n3. Phase Analysis: Elaboration (code generation) — the error manifests during host C++ compilation due to incorrect generated code, not during parsing or runtime execution.",
+  "Testcase (Verilog)": "module test;\n  class foo;\n  endclass\n\n  typedef struct {\n    foo obj;\n    int number;\n  } test_s;\n\n  function automatic test_s test_f();\n    return '{null, 42};\n  endfunction\n\n  initial begin\n    test_s result;\n    result = test_f();\n    $display(\"%p\", result);\n    $finish();\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vtest__ALL.cpp",
+    "Vtest_test__DepSet_hf6ea26bd__0__Slow.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

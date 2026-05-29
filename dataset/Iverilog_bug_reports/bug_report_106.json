@@ -1,0 +1,6 @@
+{
+  "issue_id": "106",
+  "url": "https://github.com/steveicarus/iverilog/issues/106",
+  "title": "VPI write during read-only phase is allowed",
+  "body": "As I discovered in https://github.com/potentialventures/cocotb/issues/448 , iverilog allows you to write to signals during the read-only phase over the VPI interface. The signal value persists at the same timestep if you read the signal back over VPI, but the vcd waveform is updated at the next simulated event, which confused me for quite a number of hours ;)\n\nIs it possible to change iverilog so that writing during the read-only phase causes a warning or even an exception? This is a pretty subtle error to make, and I'd hate for someone else to waste as much time as I did on it.\n"
+}

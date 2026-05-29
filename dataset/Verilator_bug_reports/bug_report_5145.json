@@ -1,0 +1,6 @@
+{
+  "issue_id": "5145",
+  "url": "https://github.com/verilator/verilator/issues/5145",
+  "title": "Size of VPI read is statically limited",
+  "body": "From https://github.com/cocotb/cocotb/issues/3904.\r\n\r\nThe offending code...\r\nhttps://github.com/verilator/verilator/blob/d4b35833073199d1d65d6bad7c2baec4a2caab01/include/verilated_vpi.cpp#L2305-L2308\r\n\r\nSolution: Use `t_outDynamicStr` for binary, octal, and hex string returns so the size is not statically limited."
+}

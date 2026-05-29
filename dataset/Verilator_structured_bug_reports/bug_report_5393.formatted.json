@@ -1,0 +1,19 @@
+{
+  "Summary": "Verilator crashes with an internal error in V3DfgPeephole when optimizing a design that includes a generate-for module instantiation and an intentional out-of-range bit select.",
+  "Description": "1. Observed Behavior:\n   - Running Verilator (--lint-only) on the provided design first emits a SELRANGE warning for an out-of-range bit select (c[WIDTH+1] on a [WIDTH:0] vector), then aborts with an internal error:\n     - “Internal Error: … V3DfgPeephole.cpp:753: OOPS”\n   - The internal error disappears if either the generate-for instantiation is removed (leaving only the SELRANGE warning) or the out-of-range index is corrected.\n\n2. Verilog Feature:\n   - Use of a parameterized vector (wire [WIDTH:0] c).\n   - Out-of-range bit select on a packed vector (c[WIDTH+1]).\n   - generate-for loop (genvar) instantiating a submodule and connecting to c[i+1].\n\n3. Phase Analysis:\n   - The crash occurs during RTL Optimization, specifically in the DFG optimization/peephole pass, after constant folding and other mid-end passes (per trace: V3DfgOptimizer.cpp -> V3DfgPeephole.cpp).",
+  "Testcase (Verilog)": "module full_adder (output cout);\nendmodule\n\nmodule serial_adder #(parameter WIDTH = 8) (\n    input  cin,\n    output cout\n);\n    wire [WIDTH:0] c;\n\n    generate\n        genvar i;\n        for (i = 0; i < WIDTH; i = i + 1) begin\n            full_adder fa(c[i+1]);\n        end\n    endgenerate\n\n    assign c[0] = cin;\n    assign cout = c[WIDTH+1]; // intentional out-of-range\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Const.cpp",
+    "V3Ast.cpp",
+    "V3SplitVar.cpp",
+    "V3Inst.cpp",
+    "V3LinkDot.cpp",
+    "V3Begin.cpp",
+    "V3Tristate.cpp",
+    "V3Unknown.cpp",
+    "V3DfgOptimizer.cpp",
+    "V3DfgPeephole.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

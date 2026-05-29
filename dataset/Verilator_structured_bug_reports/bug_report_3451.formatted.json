@@ -1,0 +1,8 @@
+{
+  "Summary": "Reducing the loop bound (N=16) in a testbench for conditional-merge blowup causes Verilator to emit a “Loop unrolling took too long” error during compile-time optimization.",
+  "Description": "1. Observed Behavior:\n   - When the parameter N is reduced to 16 in the test t/t_merge_cond_blowup.v, Verilator fails with the error: “Loop unrolling took too long; probably this is an infinite loop, or set --unroll-count above 1000000000” at the for-loop line.\n   - This is unexpected because decreasing the iteration count should not trigger unrolling failure, especially with a very high unroll limit (1e9).\n\n2. Verilog Feature:\n   - Procedural for loop with a constant bound inside a combinational block (e.g., always_comb), with conditional assignments (ternary operator or if/else) that lead to condition merging during optimization.\n\n3. Phase Analysis:\n   - RTL Optimization: The failure occurs during the static loop unrolling/conditional-expression merging phase of Verilator’s compile-time optimization, not during parsing, elaboration alone, or runtime execution.",
+  "Testcase (Verilog)": "module top #(parameter int N = 16) (\n    input  logic [N-1:0] s,\n    output logic [31:0]  y\n);\n    always_comb begin\n        y = 32'h0;\n        for (int i = 0; i < N; i++) begin\n            y = s[i] ? (y + i) : (y ^ i);\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

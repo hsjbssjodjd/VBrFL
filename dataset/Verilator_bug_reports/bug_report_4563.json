@@ -1,0 +1,6 @@
+{
+  "issue_id": "4563",
+  "url": "https://github.com/verilator/verilator/issues/4563",
+  "title": "Shift breaks with side effects",
+  "body": "Currently the shift operator replicates the right-hand-side of the shift in order to detect shifting that is too wide to match the C shift operator.\r\n\r\ne.g.\r\n\r\n  result = lhs << rhs\r\n\r\nbecomes roughly\r\n\r\n  result = (rhs >= $bits(rhs)) ? 0 : (lhs << rhs)\r\n\r\nIf rhs has side effects this messes up by repeating the rhs operation.\r\n\r\nThis will be fixed shortly"
+}

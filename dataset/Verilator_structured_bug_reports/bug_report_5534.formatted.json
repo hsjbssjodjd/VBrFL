@@ -1,0 +1,8 @@
+{
+  "Summary": "Randomization of SystemVerilog multi-range unpacked arrays fails, resulting in incorrect or non-randomized values compared to single-index unpacked arrays.",
+  "Description": "1. Observed Behavior: When invoking randomization (e.g., class randomize()) on unpacked arrays declared with multi-range indices (e.g., arr[3:1][9:3]), the array elements do not randomize properly, whereas equivalent arrays using single-size indices (e.g., arr[3][8]) randomize as expected. The incorrect behavior likely manifests as unchanged default values or improper mapping of randomized values to the intended indices.\n2. Verilog Feature: SystemVerilog class-based randomization of unpacked arrays declared with non-zero-based, explicit index ranges across multiple dimensions (e.g., [3:1][9:3]).\n3. Phase Analysis: VVP Runtime Execution (runtime randomization logic), not parsing or elaboration.",
+  "Testcase (Verilog)": "module top;\n  class C;\n    rand int ok_arr[3][8];        // Single-index unpacked array (works)\n    rand int bad_arr[3:1][9:3];   // Multi-range unpacked array (fails to randomize)\n  endclass\n\n  C c;\n\n  initial begin\n    c = new;\n    if (!c.randomize()) $error(\"randomize() failed\");\n    // Display a couple of elements from both arrays\n    $display(\"ok_arr[0][0]=%0d ok_arr[2][7]=%0d\", c.ok_arr[0][0], c.ok_arr[2][7]);\n    $display(\"bad_arr[3][9]=%0d bad_arr[1][3]=%0d\", c.bad_arr[3][9], c.bad_arr[1][3]);\n    $finish;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

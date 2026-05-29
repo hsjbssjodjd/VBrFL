@@ -1,0 +1,6 @@
+{
+  "issue_id": "3229",
+  "url": "https://github.com/verilator/verilator/issues/3229",
+  "title": "Support foreach on associative arrays, etc",
+  "body": "```\r\nmodule test;\r\n\r\n   logic [15:0] test [integer];\r\n\r\n   initial begin\r\n      test[18] = 1;\r\n      test[29] = 2;\r\n      foreach(test[i]) begin\r\n         $display(\"%0d\", i);\r\n      end\r\n      $finish;\r\n   end\r\n\r\nendmodule\r\n```\r\n\r\nExpected output:\r\n```\r\n18\r\n29\r\n- test.sv:11: Verilog $finish\r\n```\r\n\r\nActual output:\r\n```\r\n- test.sv:11: Verilog $finish\r\n```\r\n"
+}

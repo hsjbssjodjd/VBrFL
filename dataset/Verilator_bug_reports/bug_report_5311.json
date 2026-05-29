@@ -1,0 +1,6 @@
+{
+  "issue_id": "5311",
+  "url": "https://github.com/verilator/verilator/issues/5311",
+  "title": "Fix SIGSEGV on display with multiple formats",
+  "body": "When running \"verilator --cc --debug --gdbbt\" on this file:\r\n\r\n[31309_ivtest_ivltests_br_gh315.txt](https://github.com/user-attachments/files/16413776/31309_ivtest_ivltests_br_gh315.txt)\r\n\r\nVerilator throws an internal error: \r\n```\r\nProgram received signal SIGSEGV, Segmentation fault.\r\nWidthVisitor::visit (this=0x7fffffffd7a0, nodep=0x55555768f790) at ../V3Width.cpp:5072\r\n5072                        } else if (nodep->missingArgChar() == 'd' && argp->isSigned()) {\r\n```\r\nI'm using this verilator version: \r\n```\r\nVerilator 5.027 devel rev v5.026-29-ge3e7b3f2b\r\n```\r\nI'm running this on WSL2 Ubuntu\r\nThis program works fine when running with Icarus Verilog. "
+}

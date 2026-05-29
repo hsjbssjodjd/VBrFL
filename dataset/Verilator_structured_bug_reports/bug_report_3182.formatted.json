@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator 4.215 performs incorrect constant propagation, producing a constant zero in generated C++ for a combinational expression that should evaluate to true.",
+  "Description": "1. Observed Behavior: With Verilator 4.215, the generated C++ assigns probeack_bit to 0U (constant false), whereas Verilator 4.204 correctly generates a combinational expression. Based on the signal composition, probeack_bit should always evaluate to true, so the 4.215 output is incorrect and indicates a regression in constant propagation.\n2. Verilog Feature: Combinational logic using bit slicing, bitwise negation (~), comparison (<=) on sliced vectors, and bitwise AND (&), where the source signal is constructed via OR’ing conditional constant values.\n3. Phase Analysis: RTL Optimization (constant folding/propagation during elaboration/optimization before code generation).",
+  "Testcase (Verilog)": "module top(\n    input  [10:0] sel,\n    output        probeack_bit\n);\n    wire [7:0] source =\n        ((sel[0] ? 8'h35 : 8'h00) |\n         (sel[1] ? 8'h36 : 8'h00) |\n         (sel[2] ? 8'h37 : 8'h00) |\n         (sel[3] ? 8'h38 : 8'h00) |\n         (sel[4] ? 8'h39 : 8'h00) |\n         (sel[5] ? 8'h3A : 8'h00) |\n         (sel[6] ? 8'h3B : 8'h00) |\n         (sel[7] ? 8'h3C : 8'h00) |\n         (sel[8] ? 8'h3D : 8'h00) |\n         (sel[9] ? 8'h3E : 8'h00) |\n         (sel[10] ? 8'h3F : 8'h00));\n\n    wire _T_742 = ~source[7];\n    wire _T_745 = source[6:0] <= 7'h40;\n    assign probeack_bit = _T_742 & _T_745;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "5655",
+  "url": "https://github.com/verilator/verilator/issues/5655",
+  "title": "Fix foreach issue for mixed-array structures",
+  "body": "After the fixes in #5529 and #5530, foreach support for associative arrays, queues, and dynamic arrays has been improved. However, when dealing with more complex structures, such as the following:\r\n```\r\nrand int queue_1d[$];\r\nrand int queue[$][$];\r\nrand int dyn[][]; \r\nrand int queue_dyn[$][];\r\nrand int dyn_queue[][$];\r\nrand int queue_unp[$][3];\r\nrand int unp_queue[3][$];\r\n```\r\nThere are still unexpected problems.\r\n"
+}

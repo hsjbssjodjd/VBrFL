@@ -1,0 +1,8 @@
+{
+  "Summary": "Calling an argumentless function in a continuous assignment produces malformed VVP IR, causing vvp to fail with a syntax error at runtime.",
+  "Description": "1. Observed Behavior: When a function without arguments is invoked in a continuous assignment (assign or wire initializer), the generated VVP output contains malformed .ufunc lines with a stray closing parenthesis, leading vvp to report “a.out:21: syntax error.” Procedural assignments (always_comb, always_ff) work, indicating the issue is specific to continuous assignment codegen.\n2. Verilog Feature: SystemVerilog/Verilog argumentless functions invoked in continuous assignments (assign statements and wire declarations with initializers).\n3. Phase Analysis: VVP Runtime Execution (the error manifests when vvp parses/executes the generated a.out), due to invalid VVP emitted by iverilog for this case.",
+  "Testcase (Verilog)": "module top;\n    function [7:0] f;\n        f = 8'h1;\n    endfunction\n    wire [7:0] w;\n    assign w = f();\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog incorrectly constant-folds a multiply involving an unknown (x) to zero instead of propagating undefined (x) bits.",
+  "Description": "1. Observed Behavior: When multiplying constant literals 4'b0 and 4'bx in a continuous assignment, Icarus Verilog produces 4'b0000. The expected result is 4'bxxxx (undefined propagation).\n2. Verilog Feature: Constant arithmetic with 4-state literals (continuous assignment using multiplication of 4'b0 and 4'bx).\n3. Phase Analysis: RTL Optimization—specifically constant folding of constant expressions during compilation.",
+  "Testcase (Verilog)": "module top(output [3:0] y);\n  assign y = 4'b0 * 4'bx;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,10 @@
+code_embeddings_bge_m3_cache/ 
+*.npz 
+data_Verilator/code_embeddings_bge_m3_cache/
+*.npz
+data/test_fullrepo_candidates_tfidf.json
+data/train_hardneg_1_5.json
+
+data_Verilator/test_fullrepo_candidates_tfidf.json
+data_Verilator/Verilator_test_fullrepo_candidates_bge.json
+data_Verilator/Verilator_train_hardneg_1_5_bge.json

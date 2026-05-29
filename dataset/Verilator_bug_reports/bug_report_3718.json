@@ -1,0 +1,6 @@
+{
+  "issue_id": "3718",
+  "url": "https://github.com/verilator/verilator/issues/3718",
+  "title": "Segmentation fault with new Verilator versions",
+  "body": "Hi there!\r\n\r\nI encountered a segfault with `Verilator 5.001 devel rev v4.228-185-g7b07cf912` on Ubuntu 22.04.\r\n[To assist you in debugging, I created a repo here to reproduce it](https://github.com/flaviens/verisegf2).\r\nI'm sorry that I could not easily narrow it down further.\r\n\r\nThanks!\r\n\r\n"
+}

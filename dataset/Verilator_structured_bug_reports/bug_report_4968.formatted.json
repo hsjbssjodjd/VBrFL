@@ -1,0 +1,8 @@
+{
+  "Summary": "Compilation type-checking error in the conditional (ternary) operator when combining a parameterized class handle and null.",
+  "Description": "1. Observed Behavior: Verilator reports a type mismatch error for the conditional operator, stating \"Incompatible types of operands of condition operator: REFDTYPE 'VAL_T' and BASICDTYPE 'logic'.\" The issue occurs when the true branch returns a parameterized class handle (VAL_T) and the false branch returns null. Using a non-parameterized class type (hardcoded foo) avoids the error.\n2. Verilog Feature: SystemVerilog parameterized classes, class handles, the null literal, and the conditional (?:) operator.\n3. Phase Analysis: Elaboration (type checking during compilation).",
+  "Testcase (Verilog)": "module issue_4968_tb;\n  class foo;\n  endclass\n\n  class wrapper #(type VAL_T = foo);\n    VAL_T value;\n\n    static function wrapper#(VAL_T) create();\n      wrapper#(VAL_T) w = new();\n      w.value = new();\n      return w;\n    endfunction\n\n    function VAL_T unwrap();\n      return value;\n    endfunction\n  endclass\n\n  function automatic foo test_func(bit sel);\n    return sel ? wrapper#(foo)::create().unwrap() : null;\n  endfunction\n\n  foo obj;\n  initial begin\n    obj = test_func(1'b1);\n    $display(\"begin begin begin begin begin\");\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "5534",
+  "url": "https://github.com/verilator/verilator/issues/5534",
+  "title": "Randomization Issue with Multi-Range Unpacked Arrays",
+  "body": "The randomization logic encounters problems when dealing with arrays defined using multi-range indices, such as `unpacked_arr[3:1][9:3]`. Unlike single-index unpacked arrays like `unp_arr[3][8]`, where randomization works correctly, the multi-range array does not randomize properly.\r\n\r\nI will work on this and give a pull soon.\r\n"
+}

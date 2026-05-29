@@ -1,0 +1,6 @@
+{
+  "issue_id": "3140",
+  "url": "https://github.com/verilator/verilator/issues/3140",
+  "title": "internal error (div 0 arithmetic error) in V3Const.cpp:1340 (v4.212-20-g27c08a65)",
+  "body": "This warning print statement will generate an internal error when nodep->declElWidth() == 0.\r\n\r\n                nodep->v3warn(SELRANGE,\r\n                              \"Selection index out of range: \"\r\n                                  << (nodep->msbConst() / nodep->declElWidth()) << \":\"\r\n                                  << (nodep->lsbConst() / nodep->declElWidth()) << \" outside \"\r\n                                  << nodep->declRange().hiMaxSelect() << \":0\"\r\n                                  << (nodep->declRange().lo() >= 0\r\n                                          ? \"\"\r\n                                          : (\" (adjusted +\" + cvtToStr(-nodep->declRange().lo())\r\n                                             + \" to account for negative lsb)\")));"
+}

@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator 5.035 generates invalid C++ for coroutine/task functions, missing the vlSelf parameter and causing a C++ compile error (“vlSelf was not declared in this scope”).",
+  "Description": "1. Observed Behavior:\n   - The generated C++ fails to compile with errors like “vlSelf was not declared in this scope” inside member functions returning VlCoroutine.\n   - Example errors in VXX_YY_test___024root__DepSet_hc51b8287__0.cpp reference lines where code assigns task context variables and uses VL_RAND_RESET_I(32), but the function signature lacks a vlSelf parameter.\n\n2. Verilog Feature:\n   - SystemVerilog automatic task with timing controls (e.g., # delays) that triggers coroutine generation, combined with hierarchical references to submodule signals and repeat loops/unnamed blocks.\n\n3. Phase Analysis:\n   - Elaboration (C++ code generation): Verilator generates incorrect C++ for coroutine/task methods, leading to downstream C++ compilation failures.",
+  "Testcase (Verilog)": "module dut;\n    reg [31:0] r;\n    initial begin\n        repeat (4) begin\n            r = $urandom;\n        end\n    end\nendmodule\n\nmodule top;\n    dut uDUT();\n\n    int out;\n\n    task automatic UserCsrRead32_TOP(input int addr, output int data);\n        repeat (2) begin\n            #1;  // timing control to force coroutine generation\n            data = uDUT.r;  // hierarchical access\n        end\n    endtask\n\n    initial begin\n        UserCsrRead32_TOP(0, out);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "VXX_YY_test___024root__DepSet_hc51b8287__0.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

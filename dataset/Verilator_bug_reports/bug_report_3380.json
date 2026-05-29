@@ -1,0 +1,6 @@
+{
+  "issue_id": "3380",
+  "url": "https://github.com/verilator/verilator/issues/3380",
+  "title": "nulll pointer access on debugi larger than 8",
+  "body": "> Can you attach an example that shows the issue?  (Must be openly licensed, ideally in test_regress format.)\r\nRun `examples/make_tracing_c`,  enable `--debugi 9`\r\n> The null pointer access happened\r\n> What 'verilator --version' are you using?  Did you try it with the git master version?\r\nVerilator 4.221 devel rev v4.220-21-g5f333be9"
+}

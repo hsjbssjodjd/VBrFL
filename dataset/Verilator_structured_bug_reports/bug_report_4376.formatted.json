@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator generates a C++ varargs call for $display that includes an associative array argument without a corresponding format specifier, causing a C++ compile-time error.",
+  "Description": "1. Observed Behavior: The generated C++ fails to compile with an error stating that a non-trivial type (VlAssocArray<IData, VlWide<8>>) is passed through a variadic function (VL_WRITEF), which is not allowed and will abort at runtime.\n2. Verilog Feature: SystemVerilog $display with a format string, use of the special %m token (which does not consume an argument), and an associative array being provided as an extra argument without a matching % format.\n3. Phase Analysis: Elaboration/code generation phase, where Verilator emits C++ for the Verilog design; the error occurs during C++ compilation of the generated code, not during simulation runtime.",
+  "Testcase (Verilog)": "module top;\n    typedef logic [255:0] wide_t;\n    wide_t mem[int unsigned];  // associative array value is wide to map to VlWide<8>\n\n    string testfile = \"foo\";\n\n    initial begin\n        mem[0] = '0;  // ensure the associative array is instantiated\n        // Extra argument 'mem' has no corresponding '%' in the format string\n        $display(\"[%0t] Loading %s into %m\\n\", $time, testfile, mem);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vtop___024root__DepSet_h84412442__3.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

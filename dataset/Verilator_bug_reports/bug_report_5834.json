@@ -1,0 +1,6 @@
+{
+  "issue_id": "5834",
+  "url": "https://github.com/verilator/verilator/issues/5834",
+  "title": "Invalid memory access in `SenExprBuilder`",
+  "body": "There is what seems like a use-after-free in `SenExprBuilder`.\nIt randomly causes a segfault during verilation, as can be observed [in CI](https://github.com/verilator/verilator/actions/runs/13700809616/job/38314390015?pr=5812) (vs [this run](https://github.com/antmicro/verilator/actions/runs/13700663859)) on a PR that's unrelated to the failing test.\n\nI reproduced it locally on `master` in the `t_mailbox_class` test with `--debug`. I bisected it to [this commit](https://github.com/verilator/verilator/commit/0133bc6b0975d6a6811bc11c41d9b2d826d5fe89) (@gezalore). I haven't looked at it too much though."
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Using the CMake verilate command, the PREFIX option can generate invalid C++ identifiers (e.g., \"..\") causing compilation errors on Windows, and the primary model header name is unintuitively derived from the first source file instead of the actual top module.",
+  "Description": "1. Observed Behavior:\n   - The generated primary model header is named after the first file listed in SOURCES, not the actual top-level module, which is confusing when the top is not first.\n   - On Windows, when the PREFIX option is set to a path like \"..\", the generated C++ class names become invalid (e.g., \"class ..\"), causing C++ compilation failures due to forbidden identifier characters.\n\n2. Verilog Feature:\n   - Top-level module identification and mapping to generated model names (tooling around module hierarchy/top-module selection), not a specific HDL construct.\n\n3. Phase Analysis:\n   - Elaboration: The issue arises during code generation/name derivation based on top-module and prefix, and then surfaces as a host C++ compilation error.\n\n4. No reproduction steps included.",
+  "Testcase (Verilog)": "module helper;\nendmodule\n\nmodule top;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

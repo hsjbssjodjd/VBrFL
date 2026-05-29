@@ -1,0 +1,6 @@
+{
+  "issue_id": "7",
+  "url": "https://github.com/steveicarus/iverilog/issues/7",
+  "title": "Undef propagation in power operator",
+  "body": "icarus verilog (git d1c9dd5) does not correctly propagate undef thru power operator. For example, y should be 4'bx when a is zero in the following test case, but iverilog returns 4'd1:\n\n```\nmodule issue_012(a, y);\n  input [3:0] a;\n  output [3:0] y;\n  assign y = 4'd2 ** (4'd1/a);\nendmodule\n```\n\nPS: In case anyone is wondering: I find this bugs using VlogHammer (http://www.clifford.at/yosys/vloghammer.html).\n"
+}

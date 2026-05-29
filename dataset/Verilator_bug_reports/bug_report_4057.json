@@ -1,0 +1,6 @@
+{
+  "issue_id": "4057",
+  "url": "https://github.com/verilator/verilator/issues/4057",
+  "title": "Verilated code uses variable before declaration",
+  "body": "Hi,\r\n\r\nWhile using Verilator in a large project, the verilated code has a C++ error where a variable is used before declared. I can not provide with the SystemVerilog file to reproduce the error, so I'll try to describe it by posting the generated code, sorry for the inconvenience.\r\n\r\n```c++\r\n__Vilp = 0U; // Varable used without declaration\r\nwhile ((__Vilp <= 0x2fU)) {\r\n    // GENERATED CODE\r\n}\r\n/* GENERATED CODE */\r\n......\r\n......\r\n......\r\n/* GENERATED CODE */\r\nCData/*0:0*/ __VicoContinue;\r\nVlTriggerVec<13> __VpreTriggered;\r\nIData/*31:0*/ __VnbaIterCount;\r\nCData/*0:0*/ __VnbaContinue;\r\nvlSelf->__VicoIterCount = 0U; \r\n__VicoContinue = 1U; \r\nIData/*31:0*/ __Vilp; // This declaration should move up\r\n```\r\nThe verilator version I'm using is: `Verilator 5.008 2023-03-04 rev v5.008`\r\nAnd the OS distro: \r\n```\r\nLSB Version:\t:core-4.1-amd64:core-4.1-noarch\r\nDistributor ID:\tRocky\r\nDescription:\tRocky Linux release 8.7 (Green Obsidian)\r\nRelease:\t8.7\r\nCodename:\tGreenObsidian\r\n```"
+}

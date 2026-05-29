@@ -1,0 +1,6 @@
+{
+  "issue_id": "2199",
+  "url": "https://github.com/verilator/verilator/issues/2199",
+  "title": "Unique inside case with --assert gives Unsupported: RHS of ==? or !=? must be constant to be synthesizable",
+  "body": "Hello，we met a problem with systemverilog‘s \"unique case“ statement，hope your help：\r\n![image](https://user-images.githubusercontent.com/43007864/77410618-1af70480-6df6-11ea-86c8-873dffb73257.png)\r\n\r\nsource code is like below：\r\n![image](https://user-images.githubusercontent.com/43007864/77410693-3eba4a80-6df6-11ea-9c47-f91f29d0b136.png)\r\n\r\nCould you help to solve it？Thanks"
+}

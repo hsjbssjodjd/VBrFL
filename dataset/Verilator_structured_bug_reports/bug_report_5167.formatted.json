@@ -1,0 +1,11 @@
+{
+  "Summary": "Segmentation fault occurs during FST/VCD tracing when rerunning a simulation using the default global VerilatedContext, due to a heap-use-after-free.",
+  "Description": "- Observed Behavior: When a Verilated design is constructed as a local (stack) object and traced (FST/VCD), the first run completes and cleanup occurs (including trace close). On a subsequent run within the same process using the default global VerilatedContext, the program segfaults. AddressSanitizer reports a heap-use-after-free in VerilatedModel::contextp() called from VerilatedTrace::addModel(), indicating the default context or related trace state was freed and later reused.\n- Verilog Feature: Waveform tracing (FST/VCD dumping of signals).\n- Phase Analysis: VVP Runtime Execution (simulation runtime/tracing initialization and model association).",
+  "Testcase (Verilog)": "module top;\n    reg clk;\n    reg [3:0] counter;\n\n    initial begin\n        clk = 0;\n        counter = 0;\n        repeat (8) begin\n            #1 clk = ~clk;\n            if (clk) counter <= counter + 1;\n        end\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "include/verilated.h",
+    "include/verilated_trace_imp.h"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

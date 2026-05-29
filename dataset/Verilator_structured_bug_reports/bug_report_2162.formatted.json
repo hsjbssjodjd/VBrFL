@@ -1,0 +1,8 @@
+{
+  "Summary": "After a recent change, SystemVerilog assertion failures always terminate the simulation and cannot be disabled via runtime or build options.",
+  "Description": "1. Observed Behavior: Following commit 83a1bd0675e09c400267847fa5c9df341f360a28, any failed assert statement causes the simulation to terminate unconditionally. The previous runtime control Verilated::assertOn(false) no longer prevents termination, and the behavior appears independent of whether the build was done with --assert. The switch +verilator+error+limit+50 only delays termination by limiting error reporting, not disabling it.\n2. Verilog Feature: SystemVerilog assertion statements (immediate assertions).\n3. Phase Analysis: VVP Runtime Execution (simulation runtime), as the termination occurs when the assertion fires during execution, not during parsing or elaboration.",
+  "Testcase (Verilog)": "module top;\n    initial begin\n        $display(\"starting\");\n        assert (1'b0);\n        $display(\"this should not execute if assert terminates\");\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

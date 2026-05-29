@@ -1,0 +1,6 @@
+{
+  "issue_id": "3216",
+  "url": "https://github.com/verilator/verilator/issues/3216",
+  "title": "$size returns wrong value for dynamic strings",
+  "body": "Although not clear by my reading of IEEE, $size on a SystemVerilog string should return the length of the string times 8 (e.g. bit count).\r\n"
+}

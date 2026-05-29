@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator crashes with a segmentation fault when a package-defined enum value is referenced without using the enum type, due to the V3Dead pass erroneously removing the package.",
+  "Description": "1. Observed Behavior: The compiler segfaults when compiling code that references an enum enumerator from a package if only the enumerator (not the typedef’d enum type) is used.\n2. Verilog Feature: SystemVerilog packages with typedef enum and external package-scoped reference to an enumerator (pkg::ENUM_VALUE).\n3. Phase Analysis: RTL Optimization — specifically the V3Dead dead-code elimination pass incorrectly removes the package, leading to a null/invalid reference and segfault during optimization.",
+  "Testcase (Verilog)": "package pkg;\n  typedef enum logic [2:0] { TWO = 2, THREE = 3 } enum_t;\nendpackage\n\nmodule top;\n  localparam int L_TWO = pkg::TWO;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

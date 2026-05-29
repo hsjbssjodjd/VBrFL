@@ -1,0 +1,8 @@
+{
+  "Summary": "In multithreaded simulations, coverage counters intermittently fail to increment, causing some coverage events to be lost; this does not occur in single-threaded runs.",
+  "Description": "1. Observed Behavior: When running simulations with multiple threads, coverage events are occasionally not recorded, resulting in missing increments in coverage counters. The same tests run single-threaded do not exhibit lost coverage increments.\n2. Verilog Feature: Tool-generated coverage instrumentation (e.g., SystemVerilog cover statements or automatic statement/branch/toggle coverage).\n3. Phase Analysis: VVP Runtime Execution (simulation runtime), likely due to a race condition in concurrent updates to shared coverage counters.",
+  "Testcase (Verilog)": "module sub(input logic clk, input logic en);\n    cover property (@(posedge clk) en);\nendmodule\n\nmodule top;\n    logic clk = 0;\n    logic en1 = 1;\n    logic en2 = 1;\n\n    always #1 clk = ~clk;\n\n    sub u1(.clk(clk), .en(en1));\n    sub u2(.clk(clk), .en(en2));\n\n    initial begin\n        #100 $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

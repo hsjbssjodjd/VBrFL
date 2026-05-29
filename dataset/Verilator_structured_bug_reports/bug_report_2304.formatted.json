@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly handles interface array slices using indexed part-select ([a +: b] or [a -: b]), connecting the entire interface array to a port instead of only the specified slice.",
+  "Description": "1. Observed Behavior: When connecting a slice of an interface array to a module port using an indexed part-select (e.g., [base +: width]), Verilator ignores the slice bounds and attempts to connect the entire interface array. This can result in dimension mismatches or incorrect connectivity during compilation/elaboration.\n2. Verilog Feature: SystemVerilog interface arrays with unpacked array slicing via indexed part-select syntax [a +: b] or [a -: b], used in module port connections.\n3. Phase Analysis: Elaboration. The issue occurs during port connection and array slice resolution after parsing (i.e., during netlist/elaboration), not at runtime.",
+  "Testcase (Verilog)": "interface ifc;\n  logic a;\nendinterface\n\nmodule child (ifc i[2]);\n  // Use the interfaces to ensure proper elaboration\n  // logic k = i[0].a ^ i[1].a;\nendmodule\n\nmodule top;\n  ifc i[4] ();\n  // Correct intent: connect a slice of 2 interfaces (i[1] and i[2])\n  // Bug: Verilator may attempt to connect all 4 instead of the 2-element slice\n  child u1 (i[1 +: 2]);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

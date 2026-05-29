@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator raises a fatal error during $readmemh when the file ends before the specified final address even if the file includes address directives, and it does not error on out-of-range address directives.",
+  "Description": "1. Observed Behavior:\n   - When invoking $readmemh(\"arr.hex\", arr, 0, 7) with a file that includes address specifications (e.g., @3, @4), Verilator aborts with: \"$readmem file ended before specified final address (IEEE 2017 21.4)\".\n   - Verilator accepts a trailing address directive outside the specified range (e.g., @8 when finish=7) without warning or error, contrary to the spec.\n   - Duplicate writes to the same address are accepted without warnings (spec does not mandate a warning for this).\n\n2. Verilog Feature:\n   - System task $readmemh with start and finish address arguments, and use of address specifications within the memory file.\n\n3. Phase Analysis:\n   - VVP Runtime Execution (runtime/system task execution in the generated simulation).",
+  "Testcase (Verilog)": "module top;\n    reg [7:0] arr [0:7];\n    initial begin\n        $readmemh(\"arr.hex\", arr, 0, 7);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "include/verilated.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

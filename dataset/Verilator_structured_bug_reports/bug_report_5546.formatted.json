@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator simulation crashes (stack smashing/segmentation fault) when modules/instances have very long names, indicating a length-related string handling bug.",
+  "Description": "1. Observed Behavior:\n   - Simulation aborts with \"*** stack smashing detected ***: terminated\" or segfaults when compiled without stack protector.\n   - GDB backtrace points to VL_CVT_PACK_STR_NW (string conversion) during runtime, followed by VlDeleter::deleteAll and Vtop::eval_step.\n   - Reducing module/instance name lengths (e.g., removing a ~20-character prefix from names ~125 characters long) avoids the crash.\n\n2. Verilog Feature:\n   - Long identifiers for module and instance names (hierarchical names).\n\n3. Phase Analysis:\n   - VVP Runtime Execution (Verilator C++ model runtime): The crash occurs during simulation steps in the generated C++ code, not during parsing or elaboration.\n\n4. Additional Notes:\n   - Reproduces on Verilator v5.028 and latest master. The issue is independent of cocotb, attributable to Verilator’s generated model handling of long names.",
+  "Testcase (Verilog)": "module module_with_extremely_long_name_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ();\nendmodule\n\nmodule top;\n    module_with_extremely_long_name_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa inst_with_an_extremely_long_instance_name_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb ();\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

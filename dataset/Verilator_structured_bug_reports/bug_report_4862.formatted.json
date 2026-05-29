@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly ignores $fwrite calls inside a for-loop within an initial block, resulting in an empty output file instead of the expected data.",
+  "Description": "1. Observed Behavior: When opening a file with $fopen and writing within a for-loop using $fwrite in an initial block, Verilator produces a 0-byte file, whereas other simulators (e.g., Icarus Verilog) generate a file with the expected content and size.\n2. Verilog Feature: System tasks and functions ($fopen, $fwrite, $fclose), initial procedural block, and for-loop iteration.\n3. Phase Analysis: RTL Optimization. The behavior suggests side-effecting $fwrite calls are being optimized away or suppressed during code generation/optimization, likely due to incorrect handling of constant arguments or a mistaken assumption about a null/zero file descriptor at compile time.",
+  "Testcase (Verilog)": "module top;\n    integer f, i;\n    initial begin\n        f = $fopen(\"zeros\", \"wb\");\n        for (i = 0; i < 1024; i = i + 4)\n            $fwrite(f, \"%u\", 32'd0);\n        $fclose(f);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

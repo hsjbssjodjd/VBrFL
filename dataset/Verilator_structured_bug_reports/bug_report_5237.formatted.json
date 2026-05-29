@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator misinterprets a SystemVerilog interface task call (with two arguments) as having too many arguments when the interface includes timing/delay constructs, and it can also hit an internal error in trace generation.",
+  "Description": "1. Observed Behavior:\n   - Verilator reports: “Too many arguments in function call to TASK 'cycle_dr_32'” for a call like `jtag.cycle_dr_32(idcode_read, '0);`, even though the task accepts exactly two arguments.\n   - With tracing enabled, Verilator then encounters an internal error: “Expected an interface scope name to have at least one dot” in V3TraceDecl.cpp when an interface instance is present (`jtag_master jtag();`).\n\n2. Verilog Feature:\n   - SystemVerilog interfaces with tasks called via hierarchical interface instance (e.g., `jtag.cycle_dr_32(...)`).\n   - Use of unsized literal `'0` as an argument.\n   - Presence of timing/delay constructs within the interface (e.g., clocking block default delays or delayed assignments) appears to trigger the miscount and trace issue.\n\n3. Phase Analysis:\n   - Primary issue (argument count misdiagnosis) most likely occurs during Elaboration (semantic analysis of task calls).\n   - The secondary internal error occurs later during trace generation, but the explicit phase to flag is Elaboration.",
+  "Testcase (Verilog)": "interface jtag_master (input logic clk);\n  logic [31:0] ir_stored;\n\n  clocking cb @(posedge clk);\n    default input #1 output #1;\n    output ir_stored;\n  endclocking\n\n  task automatic cycle_dr_32(output logic [31:0] data, bit tms_last);\n    cb.ir_stored <= '0;\n    #1;\n    data = 32'h0;\n  endtask\nendinterface\n\nmodule issue_5237_tb;\n  logic clk = 0;\n  always #5 clk = ~clk;\n\n  jtag_master jtag(clk);\n\n  logic [31:0] idcode_read;\n  initial begin\n    jtag.cycle_dr_32(idcode_read, '0);\n    $display(\"begin begin begin begin\");\n    $finish;\n  end\n\nend\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3TraceDecl.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed (fixes: appended 1 'end' to balance inner blocks)",
+  "testcase_valid": true
+}

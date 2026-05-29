@@ -1,0 +1,6 @@
+{
+  "issue_id": "2562",
+  "url": "https://github.com/verilator/verilator/issues/2562",
+  "title": "\"-- threads n\" with \"--hierarchical\" slows down simulation time by order of magnitude for n > 1",
+  "body": "Simulation run time dramatically \"slow\" down by order of magnitude when \"--threads n\", where n > 1.\r\nI've tried this across multiple CPU vendors on AWS cloud and its consistent across all CPU types from Intel Xeons, AMD EPYC, ARM Graviton2 processors.  I've double-checked its not memory bottleneck by using at least 64Gbyte memory machines for simulation which requires < 1Gbyte. I've also double-checked this across two different designs of similar size.\r\n\r\nOne data point is, the designs are big enough that, I need to use \"--hierarchical\" to compile, otherwise it will not compile.  Another data point is, simulation slows down is *not* observed when I cut down the designs so it can compile without \"--hierarchical\", (i.e. flat compile).\r\n\r\nI've kept all other variables constants as I can, and the followings are details :\r\n\r\nUbuntu 20.04 LTS\r\nVerilator 4.101 devel rev v4.100-12-g430238a6\r\nclang version 10.0.0-4ubuntu1 \r\nsystemc-2.3.2\r\n \r\nAny compile switches, tricks that I missed? any pointers much appreciated.\r\n\r\nThanks in advance.\r\n"
+}

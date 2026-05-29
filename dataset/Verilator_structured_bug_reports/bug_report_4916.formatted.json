@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator’s public_on/off pragmas fail to expose signals for VPI access unless at least one wire is individually marked as verilator public.",
+  "Description": "1. Observed Behavior: When using Verilator’s public_on/off pragmas to expose signals for VPI access, no signals are actually exposed unless at least one signal is also explicitly marked with the individual /*verilator public*/ attribute. This makes public_on/off ineffective on its own.\n2. Verilog Feature: Verilator-specific pragmas/comments for signal visibility control: /*verilator public_on*/, /*verilator public_off*/, and /*verilator public*/; and VPI access to internal signals.\n3. Phase Analysis: Elaboration (code generation/attribute processing) is the most likely phase where the bug occurs, as it affects how signals are marked for public exposure rather than parsing or runtime behavior.",
+  "Testcase (Verilog)": "module top;\n    /*verilator public_on*/\n    wire a;\n    reg  b;\n    assign a = b;\n    initial b = 1'b1;\n    /*verilator public_off*/\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

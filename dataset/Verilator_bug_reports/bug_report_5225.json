@@ -1,0 +1,6 @@
+{
+  "issue_id": "5225",
+  "url": "https://github.com/verilator/verilator/issues/5225",
+  "title": "VPI difference between Verilator v4 and v5",
+  "body": "Hello,\r\nin an effort to improve the support of force/release in cocotb, I was surprised to discover that Verilator v4.218 exposes the ``__VforceEn``, ``__VforceVal`` signals in the VPI interface but Verilator 5.012 does not.\r\nI have started looking at the source code (V3Force.cpp, Verilator.cpp) to spot the differences between the two versions but, nothing obvious was visible.\r\nI would like to access the ``__VforceEn``, ``__VforceVal`` signals with the VPI interface in Verilator v5, how can I get this \"feature\" back ?\r\nThank you,\r\nFrédéric\r\n"
+}

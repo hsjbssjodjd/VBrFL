@@ -1,0 +1,8 @@
+{
+  "Summary": "The vvp runtime ignores the non-interactive options (-n, -N) and enters interactive mode when interrupted with SIGINT (Ctrl-C), instead of terminating as expected.",
+  "Description": "1. Observed Behavior:\n   - When running a simulation with vvp using -n or -N, pressing Ctrl-C (SIGINT) causes vvp to enter interactive mode rather than exiting/non-interactive behavior. This forces the user to manually type $finish to terminate the simulation, which is a regression from previous behavior.\n\n2. Verilog Feature:\n   - No specific Verilog construct is directly involved; the issue pertains to vvp runtime option handling and SIGINT behavior during simulation.\n\n3. Phase Analysis:\n   - VVP Runtime Execution",
+  "Testcase (Verilog)": "module top;\n    initial begin\n        $display(\"running\");\n        forever #1;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,19 @@
+{
+  "Summary": "Verilator crashes during the trace generation phase (traceAll) when compiling a large, highly replicated design with --trace enabled, after excessive memory and CPU usage.",
+  "Description": "1. Observed Behavior:\n- Verilator runs for ~90 minutes at 100% CPU and consumes ~200 GB of RAM before failing with a generic “Command Failed” error.\n- The debug log shows the last executed pass as V3Trace.cpp:913: traceAll, following passes like constify, life, dead code elimination, and scheduling.\n- No specific error message is reported beyond the failure; ulimit is already unlimited.\n\n2. Verilog Feature:\n- Waveform tracing via --trace (and typically $dumpvars usage), applied to a very large, replicated hierarchical design (adjustable tile arrays).\n\n3. Phase Analysis:\n- RTL Optimization. The failure occurs in Verilator’s back-end transformation/codegen pipeline during trace metadata generation (traceAll), after elaboration and optimization passes (constify/life/dead).\n\n4. Additional Notes:\n- The issue scales with design size (larger tile counts) and appears to be memory/resource exhaustion or an algorithmic blow-up in trace generation for large hierarchies.",
+  "Testcase (Verilog)": "`timescale 1ns/1ps\n\nmodule tile #(parameter W = 64) (input clk);\n    reg [W-1:0] state = {W{1'b0}};\n    always @(posedge clk) begin\n        state <= state + {{(W-1){1'b0}}, 1'b1};\n    end\nendmodule\n\nmodule fpga_top #(parameter TILES = 1024, W = 64) ();\n    reg clk = 0;\n    always #1 clk = ~clk;\n\n    genvar i;\n    generate\n        for (i = 0; i < TILES; i = i + 1) begin : g\n            tile #(W) u (.clk(clk));\n        end\n    endgenerate\n\n    initial begin\n        $dumpfile(\"wave.vcd\");\n        $dumpvars(0, fpga_top);\n        #100 $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3GraphAlg.cpp",
+    "V3OrderProcessDomains.cpp",
+    "V3OrderSerial.cpp",
+    "V3SchedPartition.cpp",
+    "V3Clock.cpp",
+    "V3Const.cpp",
+    "V3Life.cpp",
+    "V3LifePost.cpp",
+    "V3Dead.cpp",
+    "V3Trace.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

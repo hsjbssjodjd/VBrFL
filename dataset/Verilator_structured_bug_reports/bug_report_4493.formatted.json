@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator triggers an internal error during elaboration when resolving the scope of a local automatic variable declared in a fork..join_none block and referenced within a concurrent block.",
+  "Description": "1. Observed Behavior: Compilation fails with an internal error: \"Can't locate varref scope\" originating from V3Scope.cpp, when referencing a local variable declared inside a fork..join_none construct. The error message indicates failure to resolve the variable reference scope for the variable k.\n2. Verilog Feature: SystemVerilog fork..join_none with an automatic local variable declaration inside the fork block and its use within a concurrent begin..end block.\n3. Phase Analysis: Elaboration (scope/variable resolution). Parsing succeeds, and the failure occurs during scope handling in the compiler prior to simulation/runtime.",
+  "Testcase (Verilog)": "module top;\n    initial begin\n        int i = 1;\n        fork\n            automatic int k = i;\n            begin\n                $display(\"[%0t] start %0d\", $time, k);\n            end\n        join_none\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Scope.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

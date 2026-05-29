@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog incorrectly computes expression width/sign when an unsized constant appears in a conditional operator, leading to an incorrect simulation result.",
+  "Description": "1. Observed Behavior: The design prints \"0000011111111110\" instead of the expected \"1111111111111110\". The false branch constant 0 in the conditional expression does not force the expression width (and implicit signedness) to at least 32 bits, causing a logical right shift outcome instead of the intended arithmetic right shift result.\n2. Verilog Feature: Conditional operator (?:) involving an unsized integer constant (0), expression width/sign rules, bitwise NOT (~), and arithmetic right shift (>>>).\n3. Phase Analysis: Elaboration (expression width and signedness inference). The issue arises from front-end type/width resolution rather than parsing or runtime execution. The -gstrict-expr-width flag does not correct the behavior, indicating a bug in the elaboration/type inference logic.",
+  "Testcase (Verilog)": "module top;\n  wire [5:0] a;\n  wire [15:0] y;\n  assign a = ~0;\n  assign y = 1 ? (~a >>> 5) : 0;\n  initial #1 $display(\"%b\", y);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

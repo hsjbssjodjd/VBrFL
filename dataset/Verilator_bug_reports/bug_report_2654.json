@@ -1,0 +1,6 @@
+{
+  "issue_id": "2654",
+  "url": "https://github.com/verilator/verilator/issues/2654",
+  "title": "Access to non overridden variable on base class",
+  "body": "Hi Wilson,\r\n\r\nIn the attached example one cannot read (and possibly write) to a variable declared in the base class which is not overridden by the derived class. According to [this](http://www.asic-world.com/systemverilog/classes7.html) example it should be possible. A similar method call works.\r\n\r\nI would try it but I am fairly new to ASTs and struggling with the source. Currently I suspect, that i have to extend \r\n[ScopeVisitor::visit(AstVar* nodep)](https://github.com/verilator/verilator/blob/103ba1fb6dd9285d16938f01c7bead5272ac6e3e/src/V3Scope.cpp#L259) or\r\n[ScopeVisitor::visit(AstClass* nodep)](https://github.com/verilator/verilator/blob/103ba1fb6dd9285d16938f01c7bead5272ac6e3e/src/V3Scope.cpp#L150) to check whether a variable with that name exists in the class hierarchy. Any insights?\r\n\r\nI am using verilator compiled from master from a few days ago.\r\n\r\nThanks Tobias\r\n\r\n[bug_variable_access_on_base_class.zip](https://github.com/verilator/verilator/files/5585972/bug_variable_access_on_base_class.zip)\r\n"
+}

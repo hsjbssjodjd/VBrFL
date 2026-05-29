@@ -1,0 +1,6 @@
+{
+  "issue_id": "2198",
+  "url": "https://github.com/verilator/verilator/issues/2198",
+  "title": "VCD dumping no longer working in 4.030",
+  "body": "Something has changed the way VCD dumping is done between 4.028 and 4.030 to make our VCD dumping infrastructure stop working.\r\n\r\nI suspect it's something in this commit which addressed #2126 : https://github.com/verilator/verilator/commit/30a33a6104cd559629fa5cc54d1c0690d2615f20\r\n\r\nI can't quite put my finger on it though.\r\n\r\nI notice in the documentation the `#ifdef VM_TRACE` lines have been removed from the docs, but I don't see how that could completely cease VCD dumping for us.\r\n\r\nHave I missed a post or some documentation elsewhere which addresses this?\r\n\r\nI'm debugging now and I'll probably come to the solution, but it's definitely the case that (on OS X where I'm building my design daily) when I was on 4.028 (installed via homebrew) my VCD dumping was working and upon upgrading to 4.030 it stopped. If I roll back to the 4.028 the exact same toplevel C++ file works to dump VCDs."
+}

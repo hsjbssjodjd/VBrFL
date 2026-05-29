@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator reports a compilation error \"Value too wide for 32-bits expected in this context\" when evaluating an indexed part-select whose base index is formed by a concatenation that widens beyond 32 bits.",
+  "Description": "1. Observed Behavior:\n- Verilator fails compilation with the error: \"%Error: Value too wide for 32-bits expected in this context 35'h100000990\" pointing to the base expression of an indexed part-select.\n- The problematic expression is a concatenation-based index: { (WIDTH-12), 3'b0 } - 1, which evaluates to a 35-bit constant due to a 32-bit parameter concatenated with 3 bits.\n\n2. Verilog Feature:\n- Indexed part-select with downward select syntax [-: width].\n- Concatenation involving a (default 32-bit) untyped parameter expression and a 3-bit literal, producing a >32-bit constant used as the base index.\n\n3. Phase Analysis:\n- Elaboration: The error arises during constant folding and width checking of the part-select index expression, not during parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n    parameter WIDTH = 320;\n    wire [2559:0] pkt_data = {2560{1'b0}};\n    wire [15:0] vlan;\n\n    // Base index is a 35-bit constant due to 32-bit param concatenated with 3 bits\n    assign vlan = pkt_data[{(WIDTH-12), 3'b0} - 1 -: 16];\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

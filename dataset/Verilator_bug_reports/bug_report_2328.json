@@ -1,0 +1,6 @@
+{
+  "issue_id": "2328",
+  "url": "https://github.com/verilator/verilator/issues/2328",
+  "title": "Support pattern member assignment with data type",
+  "body": "Medium starter task that could be straight-forward or could get complicated - not sure ;)\r\n\r\nThis [sv-tests](https://github.com/SymbiFlow/sv-tests) fail:\r\n\r\n* tests/chapter-5/5.10-structures.sv \r\n\r\nBecause Verilator should support pattern members with data types, e.g.\r\n\r\n    ms = '{ int:0, int:1};\r\n\r\nTo fix this, 1. add appropriate tests. 2. Comment in the verilog.y has a patternKey rule for simple_type  to make an appropriate Ast type. 3. the pattern matching rules need to look for appropriate types."
+}

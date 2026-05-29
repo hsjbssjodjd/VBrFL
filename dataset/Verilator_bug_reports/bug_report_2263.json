@@ -1,0 +1,6 @@
+{
+  "issue_id": "2263",
+  "url": "https://github.com/verilator/verilator/issues/2263",
+  "title": "dearrayAll segfault on sliced interface",
+  "body": "Creating new issue after recommendation from #1430 thread.\r\n\r\nThe attached test_regress format files segfault somewhere in dearrayAll on verilator v4.032.\r\n\r\nRunning with --debug --gdb and running `call nodep->fileline()->ascii()` at the fault shows that taking a slice of a 1D array of interfaces and assigning it to a submodule is the faulty line (noted in comments in the test code).\r\n\r\n[t_dearray_segfault.zip](https://github.com/verilator/verilator/files/4494332/t_dearray_segfault.zip)\r\n\r\n\r\n"
+}

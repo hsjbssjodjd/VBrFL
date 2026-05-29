@@ -1,0 +1,8 @@
+{
+  "Summary": "Declaring a SystemVerilog default clocking block causes Verilator to later emit a syntax error in subsequent code that should parse correctly.",
+  "Description": "1. Observed Behavior: After introducing a default clocking block, Verilator 5.009 reports a syntax error in following declarations (e.g., a function), despite the SystemVerilog code being valid. No crash is reported; the issue manifests as a parse-time syntax error.\n2. Verilog Feature: SystemVerilog default clocking block with a named clocking block and labeled endclocking (default clocking dcb @(posedge clk); endclocking : dcb), followed by a function declaration.\n3. Phase Analysis: Parsing.",
+  "Testcase (Verilog)": "module m;\n  bit clk;\n\n  default clocking dcb @(posedge clk);\n  endclocking : dcb\n\n  function void build();\n  endfunction : build\n\nendmodule : m",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

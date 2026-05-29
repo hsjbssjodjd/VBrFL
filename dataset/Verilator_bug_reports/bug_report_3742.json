@@ -1,0 +1,6 @@
+{
+  "issue_id": "3742",
+  "url": "https://github.com/verilator/verilator/issues/3742",
+  "title": "build verilator using msvc",
+  "body": "Thanks for taking the time to report this.\r\n\r\nCan you attach an example that shows the issue?  (Must be openly licensed, ideally in test_regress format.)\r\nhttps://github.com/codelec/verilator/commit/215abaf242836d10b05cd6aa9701f1a6a5c8f78d\r\nhttps://github.com/codelec/verilator/commit/9f4e1b38d4622594a3e665dc134e038ac84bbe92 \r\nInorder to successfully build verilator using msvc on windows i need to make the above changes\r\nWhat 'verilator --version' are you using?  Did you try it with the git master version?\r\nI tried with git master \r\nWhat OS and distribution are you using?\r\nWindows 11\r\nMay we assist you in trying to fix this in Verilator yourself?\r\nI can make a PR if the changes are needed"
+}

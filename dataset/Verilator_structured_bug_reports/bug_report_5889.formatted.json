@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator triggers an internal error by misreporting circular logic during compilation of a conditional continuous assignment in a synthesized-style netlist.",
+  "Description": "- Observed Behavior: Running verilator --lint-only on the provided design produces an internal error: \"Circular logic should have been rejected by okVisitor,\" pointing to the conditional assignment inside the CARRY2 module. This occurs even though the select signals are tied to constant 0s, so no actual combinational loop should exist. The error references V3Gate.cpp, indicating an internal pass inconsistency.\n- Verilog Feature: Continuous assignments with the conditional (ternary) operator and bit-selects of a vector output where one bit can reference another (CO[1] depends on CO[0]), along with constant concatenations and an unconnected output port.\n- Phase Analysis: RTL Optimization / Gate-level transformation (specifically the V3Gate pass during lint-only compilation), after parsing and elaboration.",
+  "Testcase (Verilog)": "module CARRY2(\n  output [1:0] CO,\n  input        CI,\n  input  [1:0] DI, S\n);\n  assign CO[0] = S[0] ? CI    : DI[0];\n  assign CO[1] = S[1] ? CO[0] : DI[1];\nendmodule\n\nmodule A;\n  wire const0;\n  assign const0 = 1'b0;\n\n  wire ci;\n  CARRY2 u (\n    .CO(),\n    .CI(ci),\n    .DI({const0, const0}),\n    .S({const0, const0})\n  );\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Gate.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

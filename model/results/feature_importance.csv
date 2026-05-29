@@ -1,0 +1,13 @@
+model,feature,importance
+logistic_regression,modification_count,0.6167414454799548
+logistic_regression,tfidf_score,1.194036467683876
+logistic_regression,bge_similarity_max_chunk,2.2785396070652792
+logistic_regression,bge_similarity_file_mean,1.1233060355285105
+random_forest,modification_count,0.3474657136972326
+random_forest,tfidf_score,0.23368204791259464
+random_forest,bge_similarity_max_chunk,0.22162150335442024
+random_forest,bge_similarity_file_mean,0.1972307350357525
+xgboost,modification_count,0.3796525299549103
+xgboost,tfidf_score,0.23536834120750427
+xgboost,bge_similarity_max_chunk,0.20784534513950348
+xgboost,bge_similarity_file_mean,0.17713381350040436

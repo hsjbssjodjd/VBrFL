@@ -1,0 +1,6 @@
+{
+  "issue_id": "3723",
+  "url": "https://github.com/verilator/verilator/issues/3723",
+  "title": "Parameters overridden with `-G` are missing from FST waveform",
+  "body": "Using latest Git version.\r\n\r\nIf I override a parameter at compile time with the -G argument, the changed parameter does not appear in the FST waveform file."
+}

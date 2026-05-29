@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator’s implementation of the $random system function does not update the provided seed argument, resulting in the same random value being returned on each call.",
+  "Description": "1. Observed Behavior: When calling $random(seed) repeatedly in Verilator, the seed variable remains unchanged, and $random returns the same value on every call. In contrast, Icarus Verilog and QuestaSim update the seed on each call, producing different values and showing the seed changing.\n2. Verilog Feature: The $random system function with an explicit seed argument.\n3. Phase Analysis: VVP Runtime Execution (simulation runtime behavior).",
+  "Testcase (Verilog)": "module top;\n    integer i;\n    integer seed;\n    integer val;\n    initial begin\n        seed = 32'h00000011;\n        for (i = 0; i < 5; i = i + 1) begin\n            val = $random(seed);\n            $display(\"seed=%08h, val=%08h\", seed, val);\n        end\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

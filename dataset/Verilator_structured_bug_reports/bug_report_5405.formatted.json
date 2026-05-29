@@ -1,0 +1,8 @@
+{
+  "Summary": "Waveform tracing shows extra/incorrect transitions for SystemVerilog event variables, even though event synchronization behaves correctly at runtime.",
+  "Description": "1. Observed Behavior:\n   - When viewing a named event (declared with the event type) in GTKWave, the waveform appears incorrect, showing extra or misleading transitions.\n   - Despite the incorrect trace, runtime behavior is correct: triggering the event with ->Ev_Test correctly releases processes waiting on @(Ev_Test).\n\n2. Verilog Feature:\n   - SystemVerilog named events:\n     - Declaration: event Ev_Test;\n     - Trigger: ->Ev_Test;\n     - Event control: @(Ev_Test)\n\n3. Phase Analysis:\n   - VVP Runtime Execution: The bug most likely occurs during simulation trace generation/output (e.g., VCD/FST), not during parsing or elaboration, since synchronization semantics are correct but the waveform display is wrong.\n\n4. Additional Context:\n   - Reported on Verilator 5.029 devel (rev v5.028-10-ga9635aaa2).",
+  "Testcase (Verilog)": "module top;\n    event Ev_Test;\n\n    initial begin\n        #1  -> Ev_Test;\n        #9  -> Ev_Test;\n        #10 -> Ev_Test;\n        #20 $finish;\n    end\n\n    // Confirms runtime semantics are correct (wait releases at each trigger)\n    initial begin\n        forever begin\n            @(Ev_Test);\n            $display(\"Ev_Test triggered at time %0t\", $time);\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

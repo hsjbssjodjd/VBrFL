@@ -1,0 +1,6 @@
+{
+  "issue_id": "3454",
+  "url": "https://github.com/verilator/verilator/issues/3454",
+  "title": "Move the thread pool into the context",
+  "body": "Currently the thread pool is part of the model. This is unfortunate, as in multiple model simulations, the workers of one model will spin-wait while the other model executes, creating unnecessary contention.\r\n\r\nI think the intention was to move the thread pool into the context, so I suggest we do so, and resize the thread-pool to accomodate the widest model, as models are added to the context (it is not possible to run a wider model on a narrower thread-pool as the worker indices are baked in).\r\n"
+}

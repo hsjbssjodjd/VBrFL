@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator reports a compilation error when a function uses a parameter/localparam initialized with a complex aggregate for an unpacked array, indicating unsupported “parameters in functions with complex assign.”",
+  "Description": "1. Observed Behavior: Verilator fails with the error “Unsupported: Parameters in functions with complex assign,” pointing to the declaration of a localparam that initializes a multidimensional unpacked array using an aggregate literal. Compilation stops with this error.\n2. Verilog Feature: SystemVerilog localparam/parameter representing a multidimensional unpacked array initialized via an aggregate literal ('{ ... }), referenced inside a function (including indexing and comparisons).\n3. Phase Analysis: Elaboration. The syntax is valid and parsed, but the compiler rejects this construct during elaboration due to unsupported handling of parameters within functions when the parameter has a complex aggregate initializer.\n4. Additional Notes: The function iterates over the array and uses its values for range checks, which triggers the unsupported condition in Verilator.",
+  "Testcase (Verilog)": "module top;\n    function automatic int foo(input int x);\n        localparam int MAP [2][3] = '{ '{0, 10, 20}, '{5, 15, 25} };\n        int result = -1;\n        for (int i = 0; i < 3; i++) begin\n            if (x >= MAP[0][i] && x <= MAP[1][i]) result = i;\n        end\n        return result;\n    endfunction\n\n    initial begin\n        int r = foo(12);\n        $display(\"r=%0d\", r);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

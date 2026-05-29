@@ -1,0 +1,6 @@
+{
+  "issue_id": "3863",
+  "url": "https://github.com/verilator/verilator/issues/3863",
+  "title": "Nonexistent id linked to an existing symbol",
+  "body": "References to nonexistent `foo::pkg::bar` (`foo` is an empty package) Verilate without errors if a package `pkg` with a variable `static int bar` exists.\r\n\r\nIf `foo::pkg::bar` does exist, it has priority over `pkg::bar`, as expected.\r\n\r\n[Here](https://github.com/verilator/verilator/files/10401608/t_pkg_identifier.zip) is an example in `test_regress` format.\r\n\r\nTested with the latest commit (5fce23e90d2a721bb712dc9aacde594558489dda) on Fedora, Linux 6.0.14.\r\n"
+}

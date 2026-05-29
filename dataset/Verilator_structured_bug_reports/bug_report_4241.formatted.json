@@ -1,0 +1,11 @@
+{
+  "Summary": "Comparing an unpacked sub-structure in SystemVerilog generates invalid C++ code (bitwise AND with a struct), causing a host compiler error.",
+  "Description": "- Observed Behavior: When compiling a module that compares two identical unpacked sub-structures (s1.sub != s2.sub), Verilator emits C++ code that applies a bitwise AND with 1U to a struct object (e.g., “1U & vlSelf->...__sub”). This results in a C++ compilation error: “no match for ‘operator&’ (operand types are ‘unsigned int’ and ‘Vtest2___struct4’).”\n- Verilog Feature: SystemVerilog unpacked struct with a nested sub-structure, and inequality comparison of the sub-structure.\n- Phase Analysis: Elaboration (code generation). The error arises in the generated C++ during compilation, not during parsing or runtime simulation.",
+  "Testcase (Verilog)": "module top;\n    typedef struct {\n        struct {\n            logic m0;\n            logic [3:0] m1;\n            logic m2;\n        } sub;\n    } struct_t;\n\n    struct_t s1, s2;\n\n    assign {s1.sub.m0, s1.sub.m1, s1.sub.m2} = {1'b0, 4'h5, 1'b1};\n    assign {s2.sub.m0, s2.sub.m1, s2.sub.m2} = {1'b0, 4'h5, 1'b1};\n\n    initial begin\n        if (s1.sub != s2.sub) $fatal();\n        else $finish();\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vtest2___024root__DepSet_hef21559d__0__Slow.cpp",
+    "/tools/work/SoCMake-Ibex/deps/_deps/verisc/open/verilator-106965270/share/verilator/include/verilatedos.h"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

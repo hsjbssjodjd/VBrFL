@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator’s V3Const BitOpTree optimization incorrectly transforms expressions involving array-of-struct selections, causing loss of preceding bitwise and shift operations and resulting in incorrect simulation behavior.",
+  "Description": "1. Observed Behavior:\n   - The ConstBitOpTreeVisitor loses context when descending expression trees containing an array selection (AstArraySel). Because AstArraySel is not handled, its subtree becomes “frozen,” and previously encountered operators (e.g., AstShiftR, AstNot) are dropped. This leads to incorrect optimized expressions and thus wrong simulation results, not a crash.\n\n2. Verilog Feature:\n   - SystemVerilog arrays of structs (packed structs), with array element selection and field access.\n   - Bitwise operations: AND (&), NOT (~), and right shift (>>).\n\n3. Phase Analysis:\n   - RTL Optimization phase (specifically the V3Const BitOpTree optimization pass).\n\n4. Additional Notes:\n   - The issue manifests on expressions with paths such as AstAnd → AstShiftR → AstAnd → AstArraySel and AstAnd → AstNot → AstShiftR → AstAnd → AstArraySel.",
+  "Testcase (Verilog)": "module top;\n    typedef struct packed {\n        logic [7:0] a;\n        logic [7:0] b;\n    } S;\n\n    S arr [2];\n    logic idx;\n\n    logic [7:0] mask1 = 8'hFF;\n    logic [7:0] mask2 = 8'h0F;\n\n    // Path: AstAnd -> AstShiftR -> AstAnd -> AstArraySel\n    logic [7:0] y1 = ((arr[idx].a & mask1) >> 2) & mask2;\n\n    // Path: AstAnd -> AstNot -> AstShiftR -> AstAnd -> AstArraySel\n    logic [7:0] y2 = (~(((arr[idx].a & mask1) >> 2))) & mask2;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

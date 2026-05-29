@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator crashes with a segmentation fault at runtime when executing $fwrite after commit e24197f, likely due to recursive or nested display/formatting behavior.",
+  "Description": "1. Observed Behavior: The simulation intermittently or consistently (depending on OS) crashes with a segmentation fault when executing $fwrite. The issue is a regression introduced after commit e24197f; it does not occur on commit 63db60f and still exists on the latest master. On macOS the crash is deterministic; on Ubuntu it is intermittent (~70% failure rate).\n2. Verilog Feature: System tasks for formatted output, specifically $fwrite (and likely nested/recursive formatting via $sformatf or related display functionality).\n3. Phase Analysis: VVP Runtime Execution (Verilator’s generated C++ model runtime), as the crash occurs during simulation when the $fwrite system task executes.",
+  "Testcase (Verilog)": "module top;\n    integer fd;\n\n    function string inner_fmt(int i);\n        inner_fmt = $sformatf(\"inner=%0d\", i);  // Nested formatting\n    endfunction\n\n    initial begin\n        fd = $fopen(\"out.txt\", \"w\");\n        if (fd == 0) $fatal(1, \"failed to open file\");\n        // Potentially re-entrant/nested display: $fwrite with $sformatf argument\n        for (int i = 0; i < 4; i++) begin\n            $fwrite(fd, \"outer=%0d %s\\n\", i, inner_fmt(i));\n        end\n        $fclose(fd);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

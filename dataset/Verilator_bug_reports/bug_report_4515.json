@@ -1,0 +1,6 @@
+{
+  "issue_id": "4515",
+  "url": "https://github.com/verilator/verilator/issues/4515",
+  "title": "Minor file path parsing bug (.//adc.v).",
+  "body": "$ verilator --version\r\nVerilator 5.006 2023-01-22 rev (Debian 5.006-3)\r\n$ uname -a\r\nLinux oldell 6.1.0-12-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.52-1 (2023-09-07) x86_64 GNU/Linux\r\n$ cat /etc/issue\r\nDebian GNU/Linux 12 \\n \\l\r\n\r\nverilator --Mdir adc_obj_dir --prefix Vlng --CFLAGS -fpic --cc .//adc.v\r\n%Error: File not found: /adc.v\r\n%Error: Exiting due to 1 error(s)\r\n\r\nWith one '/' it is fine.  Such '//' paths may be easily created when scripting.\r\n"
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly inherits a packed range from a previous ANSI-style port to a subsequent port that specifies a data type without a range, causing scalar ports (e.g., clk) to become multi-bit.",
+  "Description": "1. Observed Behavior:\n   - When declaring multiple input ports in an ANSI-style port list where the first has a packed range (e.g., wire [N-1:0] duty) and the next specifies only a data type without a range (e.g., wire clk), Verilator incorrectly assigns the previous range to the subsequent port. This makes clk erroneously multi-bit.\n   - This leads to a WIDTH warning on instance connections (expecting multi-bit clk) and errors about posedge sensitivity on a non-single-bit signal.\n\n2. Verilog Feature:\n   - ANSI-style port list with inheritance rules for direction, port kind, and data type (IEEE 1800-2017, 23.2.2.3). Specifically, a subsequent port that provides a data type (wire) should not inherit the previous port’s packed range; it should default to a 1-bit scalar.\n\n3. Phase Analysis:\n   - Elaboration: The bug arises during port/type resolution for ANSI-style port lists, where the data type and packed range for subsequent ports are incorrectly inherited.\n\n4. You do not need to include reproduction steps.",
+  "Testcase (Verilog)": "module m #(parameter N = 8) (\n    input\n        wire [N-1:0] a,\n        wire         clk\n);\n    always_ff @(posedge clk) ;\nendmodule\n\nmodule top(input wire clk);\n    wire [7:0] a = 8'h00;\n    m #(8) u (.clk(clk), .a(a));\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

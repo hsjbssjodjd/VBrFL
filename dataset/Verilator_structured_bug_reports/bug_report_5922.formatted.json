@@ -1,0 +1,8 @@
+{
+  "Summary": "Elaboration-time severity task formatting mishandles the \"%%\" escape, printing \"%%\" instead of a literal \"%\" during elaboration.",
+  "Description": "1. Observed Behavior: When calling $info with a format string containing \"%%\" at elaboration time (e.g., at module scope), Verilator outputs \"%%\" instead of the expected single \"%\" character. The same call inside an initial block (runtime) correctly outputs a single \"%\".\n2. Verilog Feature: Severity system tasks with format strings ($info, similarly $warning/$error/$fatal) used at elaboration time.\n3. Phase Analysis: Elaboration. The incorrect behavior occurs when processing elaboration-time severity tasks, not during parsing or runtime simulation.",
+  "Testcase (Verilog)": "module top;\n    $info(\"%%\");\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

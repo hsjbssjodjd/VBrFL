@@ -1,0 +1,6 @@
+{
+  "issue_id": "1593",
+  "url": "https://github.com/verilator/verilator/issues/1593",
+  "title": "Parameter-resolved constants from interface components",
+  "body": "---\n\n\nAuthor Name: **Ahmed Qureshi**\nOriginal Redmine Issue: 1593 from https://www.veripool.org\n\n\n\n---\n\nWhen doing something like this:\r\nlocalparam MY_WIDTH = $bits({my_intf.signal1, my_intf.signal2});\r\n\r\nWe get the following error:\r\nParameter-resolved constants must not use dotted references\r\n\r\nI imagine this checking is to avoid cross-module referencing, but for interfaces is this something that can be supported in a future release?\r\n\r\nThanks!\n\n\n"
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Class type parameter override in a parameterized SystemVerilog class is ignored, leading to incorrect simulation results.",
+  "Description": "1. Observed Behavior: Overriding a class parameter type (E) when invoking a static method does not take effect. Despite specifying baz#(bar_e)::print(), the code behaves as if E remained at its default foo_e, printing FOO_0 and FOO_1 instead of BAR_0 and BAR_1.\n2. Verilog Feature: SystemVerilog parameterized classes with parameter type, static class methods, and enum methods (.first(), .next(), .name()).\n3. Phase Analysis: Elaboration. The issue appears to stem from incorrect binding/substitution of the class type parameter during class specialization, not from parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n  typedef enum { FOO_0, FOO_1 } foo_e;\n  typedef enum { BAR_0, BAR_1 } bar_e;\n\n  class baz #(parameter type E = foo_e);\n    static function void print();\n      E enum_item = enum_item.first();\n      do begin\n        $display(\"%s\", enum_item.name());\n        enum_item = enum_item.next();\n      end while (enum_item != enum_item.first());\n    endfunction\n  endclass\n\n  initial begin\n    baz#(bar_e)::print();\n    $finish;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

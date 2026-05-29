@@ -1,0 +1,11 @@
+{
+  "Summary": "Verilator crashes with a SIGSEGV when a SystemVerilog DPI-exported task that performs an event wait is invoked from a C DPI function due to a generated function signature/type mismatch.",
+  "Description": "1. Observed Behavior:\n   - The simulation hits a SIGSEGV when a C function (via DPI-C) calls a SystemVerilog exported task that contains an event control (e.g., @(negedge clk)).\n   - Removing the event wait from the task avoids the crash.\n   - Root cause indicated by the reporter: the generated exported task function uses a coroutine return type (e.g., VlCoroutine) because it suspends, but the corresponding generated callback alias type declares a void return, leading to a signature mismatch and crash when invoked.\n\n2. Verilog Feature:\n   - SystemVerilog DPI (import/export), specifically an exported SV task with event control (suspends/yields) called from a C DPI function.\n   - Task contains repeat(n) @(negedge clk).\n\n3. Phase Analysis:\n   - VVP Runtime Execution",
+  "Testcase (Verilog)": "module TOP;\n    logic clk = 0;\n\n    import \"DPI-C\" context task tb_c_wait();\n    export \"DPI-C\" task tb_sv_wait;\n\n    task automatic tb_sv_wait(input int n);\n        repeat (n) @(negedge clk);  // Suspension triggers coroutine return\n    endtask\n\n    // Clock generator\n    initial begin\n        forever #5 clk = ~clk;\n    end\n\n    // Invoke C function which calls back exported SV task\n    initial begin\n        repeat (10) @(posedge clk);\n        tb_c_wait();\n        repeat (10) @(posedge clk);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "VTOP__Dpi.h",
+    "VTOP__Syms.h"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

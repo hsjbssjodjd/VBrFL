@@ -1,0 +1,8 @@
+{
+  "Summary": "Assigning to a nested field within a packed struct port fails during elaboration with an undefined net error.",
+  "Description": "1. Observed Behavior: When compiling a module that assigns one nested struct field to another (e.g., b2out.b1.b = b2in.b1.b), Icarus Verilog reports “error: Net b2out.b1.b is not defined in this context.” The debug output shows failed symbol resolution for the nested field path during elaboration.\n2. Verilog Feature: SystemVerilog typedef packed structs with nested structs, field selection, and continuous assignment to struct fields.\n3. Phase Analysis: Elaboration. Parsing succeeds, but the elaborator fails to resolve the nested struct field reference on a port signal.",
+  "Testcase (Verilog)": "typedef struct packed {\n    logic b;\n} single_bit;\n\ntypedef struct packed {\n    single_bit b1;\n    single_bit b2;\n} two_bits;\n\nmodule top(input two_bits in, output two_bits out);\n    assign out.b1.b = in.b1.b;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

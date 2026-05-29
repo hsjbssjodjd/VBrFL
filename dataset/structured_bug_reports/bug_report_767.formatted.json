@@ -1,0 +1,8 @@
+{
+  "Summary": "The compiler allows invalid port redeclarations and mismatched port/signal types in (System)Verilog modules and tasks, which should be rejected per the language rules.",
+  "Description": "1. Observed Behavior: The compiler accepts separate signal declarations that illegally redeclare previously defined ports, and it fails to enforce matching packed dimensions between port and signal declarations. This includes:\n   - Non-ANSI task ports being redeclared multiple times if a prior signal of the same name exists.\n   - Non-ANSI module input ports with explicit data types (but no net type) being redeclared as signals.\n   - ANSI-style ports with implicit data types being redeclared as variables.\n   - Scalar task ports being paired with vector signal declarations.\n   These cases should emit errors but are currently allowed or downgraded to warnings in some tests.\n2. Verilog Feature: SystemVerilog port declarations (ANSI and non-ANSI), separation of port direction from signal declaration, explicit vs. implicit net/data types, tasks/functions and modules, and packed dimension consistency between port and signal.\n3. Phase Analysis: Elaboration — symbol/port binding and semantic checks over PWire objects are performed during elaboration, where invalid redeclarations should be detected using port_set_ and net_set_ flags.",
+  "Testcase (Verilog)": "module M(output [1:0] x);\n  reg [1:0] x;  // Invalid: redeclaration of ANSI port with implicit data type\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

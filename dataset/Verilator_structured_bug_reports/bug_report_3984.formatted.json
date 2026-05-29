@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator triggers an internal error when compiling with tracing enabled at -O0 for a design that references a SystemVerilog interface field without inlining.",
+  "Description": "1. Observed Behavior: Compiling the provided SystemVerilog code with Verilator using the options --trace and -O0 results in an internal error (tool crash). The issue appears only when optimization is disabled (-O0), implying non-inlined handling of the interface.\n2. Verilog Feature: SystemVerilog interface with a logic field, accessed via an interface instance inside a module (read and write of interface member).\n3. Phase Analysis: Elaboration. The failure likely occurs during the elaboration/trace instrumentation phase where references to interface members are processed without inlining, rather than during parsing or runtime.",
+  "Testcase (Verilog)": "interface AXI_BUS;\n  logic aw_id;\nendinterface\n\nmodule test(input logic id_i, output logic id_o);\n  AXI_BUS m_axi();\n  assign m_axi.aw_id = id_i;\n  assign id_o = m_axi.aw_id;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

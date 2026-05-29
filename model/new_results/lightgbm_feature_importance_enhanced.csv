@@ -1,0 +1,12 @@
+feature,importance
+modification_count,26
+tfidf_score,14
+bge_similarity_file_mean,10
+bge_combo,6
+is_elab,6
+is_backend_sim,3
+is_ast,2
+is_ir,1
+is_compiler_core,1
+is_vpi,1
+bge_similarity_max_chunk,0

@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator reports an internal compilation error when a foreach loop over an associative array is placed inside a task.",
+  "Description": "1. Observed Behavior: Compilation fails with an internal error \"No scope for var\" originating from V3Task.cpp:127, pointing to the foreach iterator variable inside a task.\n2. Verilog Feature: SystemVerilog associative array and a foreach loop iterator used within a task.\n3. Phase Analysis: Elaboration phase during compilation (task processing), not parsing or runtime.",
+  "Testcase (Verilog)": "module top;\n    int map[int];\n    task disp();\n        foreach (map[key]) $display(\"key: %0d\", key);\n    endtask\n    initial begin\n        map[0] = 1;\n        disp();\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Task.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

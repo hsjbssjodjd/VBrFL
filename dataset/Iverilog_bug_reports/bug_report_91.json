@@ -1,0 +1,6 @@
+{
+  "issue_id": "91",
+  "url": "https://github.com/steveicarus/iverilog/issues/91",
+  "title": "Missing symbols in ivl.def",
+  "body": "Ran into linking issues w/ cocotb.  3 symbols below were missing for libtool\n\nFrom 891d2c0a9e8015d05ff9a40df697cca5333d4077 Mon Sep 17 00:00:00 2001\nFrom: Peter Jakobsen peterojakobsen@yahoo.com\nDate: Sat, 20 Feb 2016 15:39:06 -0700\nSubject: [PATCH] Add missing symbols for dlltool to export\n\n---\n\n ivl.def | 3 +++\n 1 file changed, 3 insertions(+)\n\ndiff --git a/ivl.def b/ivl.def\nindex 5622118..5fee414 100644\n--- a/ivl.def\n+++ b/ivl.def\n@@ -211,6 +211,9 @@ ivl_scope_enumerates\n ivl_scope_event\n ivl_scope_events\n ivl_scope_file\n+ivl_scope_func_type\n+ivl_scope_func_signed\n+ivl_scope_func_width\n ivl_scope_is_auto\n ivl_scope_is_cell\n##  ivl_scope_lineno\n\n2.7.0\n\n[0001-Add-missing-sympols-for-dlltool-to-export.patch.txt](https://github.com/steveicarus/iverilog/files/139383/0001-Add-missing-sympols-for-dlltool-to-export.patch.txt)\n"
+}

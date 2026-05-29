@@ -1,0 +1,6 @@
+{
+  "issue_id": "5453",
+  "url": "https://github.com/verilator/verilator/issues/5453",
+  "title": "Wrong reference to LRM in error message",
+  "body": "https://github.com/verilator/verilator/blob/77fc771ed00ab699d549efb9fac99eb5a4b22254/src/V3Width.cpp#L2786-L2787\r\nI noticed that there is no reference to this in section 7.2.1 but 7.2.2:\r\n\r\n> Members of unpacked structures containing a union as well as members of packed structures shall not be assigned individual default member values.\r\n\r\nIf someone confirms I can PR."
+}

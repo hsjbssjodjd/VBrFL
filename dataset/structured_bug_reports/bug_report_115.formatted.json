@@ -1,0 +1,10 @@
+{
+  "Summary": "Icarus Verilog’s BLIF backend crashes with an assertion failure when synthesizing a case statement that has only a single branch.",
+  "Description": "1. Observed Behavior: Compiling with the BLIF target (-tblif) triggers an assertion failure “failed assertion sel_need >= 2” in synth2.cc, causing the compiler to abort.\n2. Verilog Feature: A combinational always block containing a case statement with only one case item (no default).\n3. Phase Analysis: RTL Optimization / Synthesis phase (BLIF backend generation), not parsing or elaboration.",
+  "Testcase (Verilog)": "module top;\n  reg state;\n  reg next_state;\n\n  always @* begin\n    next_state = 1'b0;\n    case (state)\n      1'b0: next_state = state;\n    endcase\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "synth2.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

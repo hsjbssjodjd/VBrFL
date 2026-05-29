@@ -1,0 +1,8 @@
+{
+  "Summary": "With --assert enabled, Verilator falsely reports a LATCH warning for an always_comb block using a unique if ... else if ... else chain.",
+  "Description": "1. Observed Behavior: When running Verilator with --lint-only --assert on a SystemVerilog always_comb block that uses a unique if followed by an else if and a final else, the linter emits a %Warning-LATCH claiming not all control paths assign the output, and exits due to the warning. This is a false positive; removing --assert or the else if avoids the warning.\n\n2. Verilog Feature: SystemVerilog always_comb procedural block with a unique if/else-if/else conditional chain; interaction with SystemVerilog Assertions instrumentation enabled by --assert.\n\n3. Phase Analysis: Elaboration (static lint/dataflow analysis). The issue appears during Verilator’s assertion instrumentation and subsequent combinational assignment coverage analysis, not during parsing or simulation runtime.",
+  "Testcase (Verilog)": "module top(input logic in, output logic out);\n    always_comb begin\n        unique if (in)\n            out = 1'b1;\n        else if (!in)\n            out = 1'b0;\n        else\n            out = 1'b1;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

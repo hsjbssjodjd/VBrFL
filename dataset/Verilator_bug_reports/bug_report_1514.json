@@ -1,0 +1,6 @@
+{
+  "issue_id": "1514",
+  "url": "https://github.com/verilator/verilator/issues/1514",
+  "title": "Switch for file to read public signals from",
+  "body": "---\n\n\nAuthor Name: **Stefan Wallentowitz** (@wallento)\nOriginal Redmine Issue: 1514 from https://www.veripool.org\n\nOriginal Assignee: Stefan Wallentowitz (@wallento)\n\n---\n\nWe should have a switch that lets the user give a file with names of signals (including whitespaces) that are treated as public-flat-rw (or even beyond that allow to set flat/rw/clk). For example this could be such a file:\r\n\r\n```\r\n*/inst_0/A\r\n*/inst_1/*\r\ntoplevel_inst/** // recursive\r\n\n```\r\n\r\nJust a quick braindump, this is just supposed to kick off the discussion.\n\n\n"
+}

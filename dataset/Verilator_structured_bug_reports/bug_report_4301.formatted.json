@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator generates conflicting C++ declarations when multiple modules export DPI-C tasks with the same name, leading to a host compiler error instead of reporting a proper Verilog-level diagnostic.",
+  "Description": "1. Observed Behavior: When two different modules both export a DPI-C task with the same name but different argument types, Verilator generates C++ code that defines two identical type aliases (using declarations) with different signatures for the same callback name. This results in a C++ compilation error due to conflicting declarations (e.g., duplicate using Vtop__Vcb_write_data_t with different parameter types in Vtop__Syms.h).\n\n2. Verilog Feature: SystemVerilog DPI export of tasks (export \"DPI-C\" task ...), with the same exported name used in multiple modules.\n\n3. Phase Analysis: Elaboration (code generation). The issue arises during DPI export resolution and name mangling in code generation, ultimately surfacing as a C++ compilation failure of the generated files.",
+  "Testcase (Verilog)": "module sub1;\n  export \"DPI-C\" task write_data;\n  task write_data(input [2:0] iA, input [127:0] iD);\n  endtask\nendmodule\n\nmodule sub2;\n  export \"DPI-C\" task write_data;\n  task write_data(input [2:0] iA, input [31:0] iD);\n  endtask\nendmodule\n\nmodule issue_4301_tb;\n  sub1 u1();\n  sub2 u2();\n  initial $finish;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vtop__Syms.h"
+  ],
+  "last_verilog_error": "Begin/End imbalance (0 vs 5).",
+  "testcase_valid": false
+}

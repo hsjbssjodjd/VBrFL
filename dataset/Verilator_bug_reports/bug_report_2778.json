@@ -1,0 +1,6 @@
+{
+  "issue_id": "2778",
+  "url": "https://github.com/verilator/verilator/issues/2778",
+  "title": "VPI: simulation time callbacks should be one-time",
+  "body": "Verilator version: master fadc677\r\n\r\nCurrently, for **simulation time callbacks** (see IEEE 1800-2017 38.36.2) other than `cbAfterDelay`, Verilator ignores the _cb_data_p->time_ field, and they are registered as repeated callbacks rather than one-time callbacks.\r\n\r\nAfter some investigation, I've found that iverilog and aldec simulators both register these as one-time callbacks (e.g.,  `cbReadWriteSynch`), and use the _time_ field to schedule the callback.\r\n\r\nVerilator VPI should match this behavior.\r\n"
+}

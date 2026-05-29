@@ -1,0 +1,6 @@
+{
+  "issue_id": "130",
+  "url": "https://github.com/steveicarus/iverilog/issues/130",
+  "title": "Segmentation Fault with SystemVerilog enums",
+  "body": "It looks like iverilog segfaults when a numerical constant (as in, NOT one of the named enum values) is assigned to an enum instance.  \r\n\r\nI am on Arch Linux x86-64 with Icarus Verilog version 10.1."
+}

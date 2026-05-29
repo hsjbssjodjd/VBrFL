@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator generates invalid SystemC code for port-to-port assignments, using a wide-signal copy macro on sc_out<sc_bv<>> instead of a direct assignment.",
+  "Description": "1. Observed Behavior: The generated SystemC C++ contains a faulty line that uses VL_ASSIGN_SWW with sc_out<sc_bv<>> arguments:\n   VL_ASSIGN_SWW(91, vlSelf->d_rn_req_q_data2_o, vlSelf->d_rn_req_q_data_o);\n   This treats the right-hand side sc_out as an array of words, leading to invalid indexing and incorrect code that should instead use sc_out assignment (operator=) or write/read.\n2. Verilog Feature: Continuous assignment between wide vector output ports (e.g., assign out2 = out1; where both are 91-bit outputs).\n3. Phase Analysis: Elaboration (code generation), where Verilator decides how to emit SystemC assignments for wide signals and incorrectly selects a macro intended for copying from packed word arrays instead of using SystemC port assignment.",
+  "Testcase (Verilog)": "module top (\n    input  [90:0] in,\n    output [90:0] out1,\n    output [90:0] out2\n);\n    assign out1 = in;\n    assign out2 = out1;  // Triggers port-to-port wide assignment in SystemC codegen\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

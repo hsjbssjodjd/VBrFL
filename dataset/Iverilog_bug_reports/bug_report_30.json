@@ -1,0 +1,6 @@
+{
+  "issue_id": "30",
+  "url": "https://github.com/steveicarus/iverilog/issues/30",
+  "title": "failed assertion rval.len() == wid in eval_tree.cc:1029:",
+  "body": "The code below triggers the following assert in iverilog ccce9d9: `test.v:2: assert: eval_tree.cc:1029: failed assertion rval.len() == wid`\n\n```\nmodule demo(output [3:0] y);\nassign y = 1 * (1 ? (1.0 * 0) : 0);\nendmodule\n```\n\n(Notice the real value `1.0` in the middle of the expression.)\n"
+}

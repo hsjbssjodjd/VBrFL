@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly handles little-endian unpacked array indexing within a packed struct, leading to wrong values during simulation.",
+  "Description": "1. Observed Behavior: When using a little-endian array range [0:4] inside a packed struct and assigning a packed constant to the struct, reading element c[0].a returns the value from the last array element (as if the array were big-endian) instead of the first, producing an incorrect simulation result.\n2. Verilog Feature: SystemVerilog packed structs with an unpacked array field declared using a little-endian range (e.g., t1 [0:4] c;), and assignment of a packed literal to the struct followed by field access (t.c[0].a).\n3. Phase Analysis: Elaboration (bit/field layout and index-to-bit mapping during lowering of structs/arrays into packed representations), not parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n    typedef struct packed {\n        logic [9:0] a;\n    } t1;\n\n    typedef struct packed {\n        logic [6:0] b;\n        t1 [0:4] c;  // little-endian array indexing\n        logic d;\n    } t2;\n\n    t2 t;\n\n    initial begin\n        // b = 1111111, c[0..4] = 1000010000,1000011000,1000011100,1000011110,1000011111, d = 0\n        t = 58'b1111111100001000010000110001000011100100001111010000111110;\n        $displayb(t.b);\n        $displayb(t.c[0].a);  // Expected 1000010000, observed 1000011111\n        $displayb(t.d);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

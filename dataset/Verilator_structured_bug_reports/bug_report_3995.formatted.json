@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator fails to resolve a class method referenced in a field initializer when the class inherits from another class, causing a compile-time “function not found” error.",
+  "Description": "1. Observed Behavior: Compilation fails with the error “Can't find definition of task/function: 'get_1'” when a class field initializer calls a method that is declared later in the same class, but only when the class extends another class. Removing inheritance or declaring the method before the field initializer avoids the error.\n2. Verilog Feature: SystemVerilog classes with inheritance (extends), class member initialization, and method lookup within class scope.\n3. Phase Analysis: Elaboration (name resolution/symbol table linkage of class members during processing of field initializers).",
+  "Testcase (Verilog)": "class Foo;\nendclass\n\nclass Bar extends Foo;\n    int m_field = get_1();\n\n    function int get_1();\n        return 1;\n    endfunction\nendclass\n\nmodule issue_3995_tb;\n    initial begin\n        Bar b = new();\n        $display(\"m_field=%0d\", b.m_field);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Begin/End imbalance (1 vs 6).",
+  "testcase_valid": false
+}

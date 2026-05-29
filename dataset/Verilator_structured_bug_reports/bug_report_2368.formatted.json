@@ -1,0 +1,8 @@
+{
+  "Summary": "The generated _eval function is not split according to --output-split, causing excessively large functions and slow C++ compilation on large designs.",
+  "Description": "1. Observed Behavior: For large designs with many sub-blocks, Verilator generates a single monolithic _eval function that becomes very large. This increases downstream C++ compile times and may worsen with additional features (referenced as #2367). The request is to split _eval into multiple parts controlled by --output-split, potentially chaining them via tail calls to minimize runtime impact.\n2. Verilog Feature: Large hierarchical designs with many submodule instances (e.g., via generate loops) and conditional combinational logic contribute to a large _eval.\n3. Phase Analysis: Elaboration (code generation leading to large C++ functions and affecting C++ compilation time).",
+  "Testcase (Verilog)": "module sub(input a, input b, output reg y);\n    always @* y = a ? b : ~b;\nendmodule\n\nmodule top;\n    parameter N = 1024;\n    wire [N-1:0] a, b;\n    wire [N-1:0] y;\n    genvar i;\n    generate\n        for (i = 0; i < N; i = i + 1) begin : g\n            sub u (.a(a[i]), .b(b[i]), .y(y[i]));\n        end\n    endgenerate\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Compilation fails with an internal error in the split_var pass reporting “not enough split variables.”",
+  "Description": "1. Observed Behavior: The compiler terminates with an internal error indicating that the split_var transformation encountered “not enough split variables,” suggesting a mismatch between expected and generated variable splits during lowering.\n2. Verilog Feature: Vector part-selects and LHS concatenation that require splitting a single variable into multiple segments for assignment.\n3. Phase Analysis: RTL Optimization (during internal transformation/lowering of variables into split segments).",
+  "Testcase (Verilog)": "module top;\n    reg [7:0] a;\n    always @* begin\n        // LHS concatenation with multiple slices of the same variable\n        {a[7:4], a[3:0]} = 8'hA5;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

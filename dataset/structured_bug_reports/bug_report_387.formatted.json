@@ -1,0 +1,10 @@
+{
+  "Summary": "The compiler crashes with an assertion failure when compiling a SystemVerilog class constructor that calls super.new() in a derived class.",
+  "Description": "1. Observed Behavior: Compilation aborts with an internal assertion: \"assert: PFunction.cc:47: failed assertion statement_\" pointing to the source line with super.new(). This is a compiler crash rather than a user-facing syntax error.\n2. Verilog Feature: SystemVerilog object-oriented programming with classes, inheritance, and constructor chaining using super.new() inside a derived class constructor.\n3. Phase Analysis: Parsing phase (front-end compilation) likely fails while processing function/constructor bodies within classes, triggering an assertion in PFunction.cc.",
+  "Testcase (Verilog)": "class A;\n  function new();\n  endfunction\nendclass\n\nclass B extends A;\n  function new();\n    super.new();\n  endfunction\nendclass\n\nmodule issue_387_tb;\n  initial begin\n    B b = new();\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "PFunction.cc"
+  ],
+  "last_verilog_error": "Begin/End imbalance (1 vs 7).",
+  "testcase_valid": false
+}

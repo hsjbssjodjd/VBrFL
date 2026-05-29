@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator crashes or generates invalid C++ output when using the $dump system task with --output-split-cfuncs, especially in combination with a DPI export.",
+  "Description": "1. Observed Behavior:\n   - With $dump enabled and output-split-cfuncs, Verilator segfaults due to a null file pointer during code generation.\n   - When a DPI export is also present, Verilator emits `_traceDump` code into the middle of the generated DPI C++ code, causing gcc compilation to fail.\n2. Verilog Feature:\n   - System tasks for dumping (e.g., $dumpfile, $dumpvars).\n   - SystemVerilog DPI export.\n3. Phase Analysis:\n   - Elaboration/code generation phase (the crash occurs during C++ output file handling and misplacement of generated code).",
+  "Testcase (Verilog)": "module top;\n    int a;\n\n    initial begin\n        $dumpfile(\"dump.vcd\");\n        $dumpvars(0, top);\n        a = 0;\n        #1 a = 1;\n    end\n\n    export \"DPI-C\" function sv_func;\n    function void sv_func(input int x);\n        a = x;\n    endfunction\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "4215",
+  "url": "https://github.com/verilator/verilator/issues/4215",
+  "title": "Linting produced error when `-I` is used",
+  "body": "Using `Verilator` in the `OpenLane` flow produces a linting fail, which is documented here: https://github.com/The-OpenROAD-Project/OpenLane/issues/1811\r\n\r\nIt seems like `verilated_std.sv` is auto-included multiple times, triggering an error the 2nd time.\r\n\r\nVerilator version: 947402bc57625106e1387255772fdb5d850a6c65\r\n\r\nAddition info on OpenLane can be provided by @kareefardi"
+}

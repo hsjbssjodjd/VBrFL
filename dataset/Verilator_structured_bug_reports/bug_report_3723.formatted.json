@@ -1,0 +1,8 @@
+{
+  "Summary": "When compiling with Verilator and overriding a parameter via the -G option, the overridden parameter is not present in the generated FST waveform, indicating missing parameter tracing.",
+  "Description": "1. Observed Behavior: Parameters that are overridden at compile time using the -G flag do not appear in the FST waveform output. Non-overridden parameters are expected to appear (with --trace-params), but overridden ones are missing entirely.\n2. Verilog Feature: Module parameters (compile-time constants) and command-line parameter override (-G), specifically their inclusion in FST waveform tracing.\n3. Phase Analysis: Elaboration. The issue likely occurs during parameter propagation and trace symbol generation at compile/elaboration time rather than during parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n    parameter P = 1;  // Will be overridden via -G P=...\n    parameter Q = 2;  // Not overridden\n    reg [31:0] y;\n    initial begin\n        y = P + Q;\n        #1 $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

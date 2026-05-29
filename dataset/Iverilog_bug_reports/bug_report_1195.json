@@ -1,0 +1,6 @@
+{
+  "issue_id": "1195",
+  "url": "https://github.com/steveicarus/iverilog/issues/1195",
+  "title": "Spelling incorrect in warning message",
+  "body": "Okay.. this is not a big issue, but thought I'd point it out just for some future release.\n\nLine 3078 of the netlist.cc file has \"assigning\" spelled \"assinging\". \n\nDoesn't effect the tool, but is kinda funny when looking at the logs.\n\nThanks."
+}

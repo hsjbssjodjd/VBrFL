@@ -1,0 +1,8 @@
+{
+  "Summary": "Coverage counters are not incremented when a combinational case statement is optimized into a ConstPool (table) lookup, resulting in missing coverage updates.",
+  "Description": "1. Observed Behavior: Verilator inserts coverage points for a combinational case block, but the generated C++ does not increment the corresponding coverage counters during execution. The logic for the case block is optimized into a ConstPool (lookup table) access, and no coverage increment statements are emitted when the table is evaluated, leaving coverage counts at zero despite exercising the logic.\n2. Verilog Feature: SystemVerilog always_comb block with a case statement, including conditional operator (?:) and reduction OR (|).\n3. Phase Analysis: RTL Optimization.",
+  "Testcase (Verilog)": "module top;\n    typedef enum logic [1:0] { IDLE=2'd0, START=2'd1, DATA=2'd2, STOP=2'd3 } state_t;\n    logic enterStart;\n    logic [3:0] writeCount;\n    state_t curState, nextState;\n\n    always_comb begin\n        case (curState)\n            IDLE:  nextState = enterStart ? START : curState;\n            START: nextState = DATA;\n            DATA:  nextState = |writeCount ? curState : STOP;\n            STOP:  nextState = enterStart ? START : IDLE;\n        endcase\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

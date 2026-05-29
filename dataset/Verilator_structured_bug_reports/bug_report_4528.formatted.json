@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator crashes during compilation when an integer is passed to $display using the '%e' format specifier intended for real values.",
+  "Description": "1. Observed Behavior:\n- The Verilator invocation fails with a generic “Command Failed” error when compiling code that calls $display(\"error is %e\", err) where err is an int.\n- No detailed stack trace is provided; the compilation terminates with an error status.\n\n2. Verilog Feature:\n- SystemVerilog $display formatting using the '%e' specifier.\n- Type conversion from integer to real for formatted output (expected with '%e').\n\n3. Phase Analysis:\n- Elaboration/Code Generation: The failure most likely occurs while Verilator analyzes and generates code for $display with mismatched format specifier and argument types, rather than at parsing or runtime.\n\n4. Notes:\n- A separate line “rca #(W=4) urca(.a, .b, .s);” also breaks compilation, but this is due to incorrect parameter override syntax in SystemVerilog (should use #(.W(4)) rather than #(W=4)), and is likely unrelated to the crash.",
+  "Testcase (Verilog)": "module top;\n    int err;\n    initial begin\n        err = 0;\n        $display(\"error is %e\", err);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

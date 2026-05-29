@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator crashes with an internal error when initializing nested structs using a 'default' assignment pattern with a typedef'd enum type.",
+  "Description": "1. Observed Behavior: The compiler reports an internal error (crash) during compilation when initializing a complex, nested SystemVerilog struct using a 'default' assignment pattern with an enumerated reset value.\n2. Verilog Feature: SystemVerilog typedef enum within nested typedef struct (packed) and assignment pattern initialization using the 'default' key, including a typed pattern (type' '{...}).\n3. Phase Analysis: Elaboration (frontend AST processing and constant evaluation of aggregate assignment patterns), not runtime execution.",
+  "Testcase (Verilog)": "module top;\n    typedef enum logic [1:0] {RESET = 2'b00, RUN = 2'b01} state_e;\n\n    typedef struct packed {\n        state_e a;\n        state_e b;\n    } inner_t;\n\n    typedef struct packed {\n        inner_t x;\n        inner_t y;\n    } outer_t;\n\n    // Nested struct initialization using 'default' with a custom enum type\n    outer_t o = '{default: inner_t'{default: RESET}};\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

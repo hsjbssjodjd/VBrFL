@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator triggers an internal error during elaboration when resolving a hierarchical reference inside a function that contains a named begin-end block.",
+  "Description": "1. Observed Behavior: Verilator fails with an internal error: \"Couldn't resolve inlined scope 'accessor_block' in: mod_a.u_a_mon.accessor_block\" originating from V3LinkDot.cpp:2304 when compiling code that includes a hierarchical reference inside a function with a named block.\n2. Verilog Feature: SystemVerilog hierarchical references and named begin-end blocks inside functions, with a cross-module reference (mod_a.u_inner.x) from within a function defined in another module.\n3. Phase Analysis: Elaboration (name/link resolution of hierarchical references), indicated by the error in V3LinkDot.cpp, which handles dot-link resolution.",
+  "Testcase (Verilog)": "module mod_inner;\n   logic x;\nendmodule\n\nmodule mod_a_mon;\n   function void accessor();\n      begin : accessor_block\n         bit read_x = mod_a.u_inner.x;\n      end\n   endfunction\n   initial accessor();\nendmodule\n\nmodule mod_a;\n   mod_inner u_inner();\n   mod_a_mon u_a_mon();\nendmodule\n\nmodule issue_2267_tb;\n   mod_a mod_a();\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3LinkDot.cpp"
+  ],
+  "last_verilog_error": "Begin/End imbalance (1 vs 6).",
+  "testcase_valid": false
+}

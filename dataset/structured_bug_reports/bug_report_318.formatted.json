@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog fails to parse Vivado-generated inline attributes when the attribute’s string literal uses a backslash-newline line continuation.",
+  "Description": "1. Observed Behavior: Compilation fails due to a parse/lexing error when encountering a string literal in an inline attribute that is split across lines using a backslash-newline (e.g., \"NUM_WRI\\\\<newline>TE_THREADS\"). The backslash-newline within the quoted string confuses the compiler and causes it to reject the source.\n2. Verilog Feature: SystemVerilog inline attributes using the (* ... *) syntax with a string literal value; the string contains a backslash-newline line continuation inside the quotes.\n3. Phase Analysis: Parsing.",
+  "Testcase (Verilog)": "module top;\n    (* X_INTERFACE_PARAMETER = \"NUM_WRI\\\nTE_THREADS 1\" *)\n    wire a;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

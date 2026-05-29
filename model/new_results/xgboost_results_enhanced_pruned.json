@@ -1,0 +1,7 @@
+{
+  "model_name": "XGBoost",
+  "ndcg_score": 0.770190548476429,
+  "feature_count": 11,
+  "structural_features": 6,
+  "basic_features": 5
+}

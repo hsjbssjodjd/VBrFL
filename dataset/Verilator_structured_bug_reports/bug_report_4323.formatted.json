@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator falsely reports an INFINITELOOP warning for a forever loop that contains a blocking SystemVerilog mailbox.get() call, which should prevent zero-time spinning.",
+  "Description": "- Observed Behavior: Verilator emits a %Warning-INFINITELOOP for a forever loop even though the loop body contains mailbox.get(), a blocking task call that will wait for data and thus does not create a zero-delay infinite loop.\n- Verilog Feature: SystemVerilog class-based testbench constructs, mailbox (mailbox#get/put), blocking task call within a forever loop, task execution, and fork/join_none.\n- Phase Analysis: The issue occurs during Elaboration (static linting/analysis), where Verilator analyzes control flow to detect infinite loops and incorrectly flags this case.",
+  "Testcase (Verilog)": "module issue_4323_tb;\n  mailbox #(int) mbx = new(1);\n  int v;\n\n  task run();\n    forever mbx.get(v);\n  endtask\n\n  initial begin\n    fork\n      run();\n    join_none\n    mbx.put(42);\n    #1 $finish;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

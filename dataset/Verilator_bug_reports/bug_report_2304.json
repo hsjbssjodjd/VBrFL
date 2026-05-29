@@ -1,0 +1,6 @@
+{
+  "issue_id": "2304",
+  "url": "https://github.com/verilator/verilator/issues/2304",
+  "title": "Interface/unpacked slice with +: or -: is miscomputed",
+  "body": "This is a follow-on / possibly related to #2263. \r\n\r\nTaking the t_inst_dearray_slice.v test and making a small modification seems to expose a bug where, if part selects `[a +: b]` are used instead of the normal `[x : y]` connection for the interface slice, then verilator doesn't take the slice correctly and instead tries to connect the entire interface array to the port.\r\n\r\nverilator v4.034\r\n\r\nSee attached test.\r\n[t_inst_slice_part_select.zip](https://github.com/verilator/verilator/files/4576995/t_inst_slice_part_select.zip)"
+}

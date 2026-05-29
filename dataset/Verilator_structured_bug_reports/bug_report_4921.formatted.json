@@ -1,0 +1,11 @@
+{
+  "Summary": "Verilator generates invalid C++ by casting std::string to QData when assigning to string fields in a struct, causing a C++ compile-time error.",
+  "Description": "1. Observed Behavior: During C++ compilation of Verilator-generated code, the compiler errors with “invalid cast from type ‘std::__cxx11::basic_string<char>’ to type ‘QData’” due to generated lines like (QData)(parts.at(0U)) where parts.at(0U) is a std::string. This occurs when constructing a struct with string fields using a SystemVerilog aggregate literal with named members.\n\n2. Verilog Feature: SystemVerilog constructs involved include:\n   - typedef struct with string members\n   - Class method returning that struct\n   - Queue of strings (string parts[$])\n   - Aggregate struct literal assignment with named fields (e.g., '{positive: parts[0], negative: \"\"})\n\n3. Phase Analysis: Elaboration (code generation). The parser succeeds, but the elaboration/code-generation phase produces incorrect C++ types that later fail during C++ compilation.",
+  "Testcase (Verilog)": "package p;\n  typedef struct {\n    string positive;\n    string negative;\n  } parts_t;\n\n  class F;\n    function automatic parts_t get_parts(string raw);\n      string parts[$];\n      parts.push_back(raw);\n      if (parts.size() == 1)\n        return '{positive: parts[0], negative: \"\"};\n      else\n        return '{positive: parts[0], negative: parts[1]};\n    endfunction\n  endclass\nendpackage\n\nmodule issue_4921_tb;\n  import p::*;\n  initial begin\n    F f = new();\n    parts_t r = f.get_parts(\"abc-def\");\n  end\nendmodule\n/* begin begin begin begin */\nend",
+  "Affected_Files (C/C++)": [
+    "Vtestrunner__ALL.cpp",
+    "Vtestrunner_svunit_pkg__03a__03afilter__Vclpkg__DepSet_h2ac5c5c3__0.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed (fixes: appended 1 'end' to balance inner blocks)",
+  "testcase_valid": true
+}

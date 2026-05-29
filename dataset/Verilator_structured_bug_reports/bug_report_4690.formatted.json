@@ -1,0 +1,8 @@
+{
+  "Summary": "Compilation using the V3Fork pass is nondeterministic due to iteration over a pointer-indexed map, leading to inconsistent output across runs.",
+  "Description": "- Observed Behavior: The compiler exhibits nondeterministic behavior in the V3Fork transformation pass because it iterates over a map (m_frames) indexed by pointers, causing iteration order to vary between runs. This results in non-reproducible compilation outputs and potentially different generated code or scheduling.\n- Verilog Feature: SystemVerilog fork/join constructs (including parallel threads), particularly when combined with automatic tasks/frames.\n- Phase Analysis: RTL Optimization",
+  "Testcase (Verilog)": "module top;\n    task automatic t(input int i);\n        int x;\n        x = i;\n        #0;\n    endtask\n\n    initial begin\n        fork\n            t(1);\n            t(2);\n            t(3);\n        join_any\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

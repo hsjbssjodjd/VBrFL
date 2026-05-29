@@ -1,0 +1,8 @@
+{
+  "Summary": "The --lint-only mode runs optimization passes, causing excessive memory usage during compilation instead of limiting work to lint checks.",
+  "Description": "1. Observed Behavior: Compiling a large design with --lint-only consumes approximately 150GB of RAM; adding -O0 reduces memory usage to around 5GB, indicating that optimization is being performed during linting.\n2. Verilog Feature: General large design compilation with standard modules and combinational logic; no specific Verilog construct is implicated.\n3. Phase Analysis: RTL Optimization",
+  "Testcase (Verilog)": "module top;\n    localparam N = 32;\n    wire [N-1:0] y;\n    genvar i;\n    generate\n        for (i = 0; i < N; i = i + 1) begin : g\n            assign y[i] = 1'b1 & ~1'b0;\n        end\n    endgenerate\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

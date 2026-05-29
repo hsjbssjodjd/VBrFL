@@ -1,0 +1,6 @@
+{
+  "issue_id": "2151",
+  "url": "https://github.com/verilator/verilator/issues/2151",
+  "title": "Coverage events lost when running multithreaded",
+  "body": "When running multithreaded simulations, very rarely a coverage event is lost (increment doesn't occur). This does not occur single threaded.\r\n"
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "3373",
+  "url": "https://github.com/verilator/verilator/issues/3373",
+  "title": "Filenames with dots overwrite .vpp files",
+  "body": "When running with --debug, verilator creates obj/*.vpp files with preprocessed contents.\r\n\r\nIf there are two or more files with the same basename, they will conflict, and the resulting vpp file looses part of the design.  This only affects debugging.\r\n\r\n     foo.dota.v -> foo.vpp\r\n     foo.dotb.v -> foo.vpp"
+}

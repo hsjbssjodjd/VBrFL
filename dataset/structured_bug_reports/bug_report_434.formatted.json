@@ -1,0 +1,8 @@
+{
+  "Summary": "SystemVerilog void cast of a function call results in a parser syntax error.",
+  "Description": "- Observed Behavior: The compiler reports a syntax error when encountering the expression void'(a_fn()).\n- Verilog Feature: SystemVerilog type casting using void'(...) to discard a function’s return value.\n- Phase Analysis: Parsing",
+  "Testcase (Verilog)": "module m;\n  function int a_fn();\n    return 1;\n  endfunction\n  initial begin\n    void'(a_fn());\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

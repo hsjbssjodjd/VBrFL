@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator reports an error about mixed blocking and non-blocking assignments to the same variable but does not indicate the source locations of the conflicting assignments, only the declaration.",
+  "Description": "1. Observed Behavior:\n   - Verilator emits the error \"%Error-BLKANDNBLK: Unsupported: Blocked and non-blocking assignments to same variable\" for a specific hierarchical variable but only points to the variable’s declaration line and included file chain.\n   - The diagnostic does not show where the conflicting blocking assignments occur, making it hard to locate them, especially across generate blocks and included files.\n\n2. Verilog Feature:\n   - Procedural assignments: mixing blocking (=) and non-blocking (<=) assignments to the same variable across different procedural blocks.\n\n3. Phase Analysis:\n   - Elaboration: The error arises during analysis of assignment types and drivers after parsing, when the tool determines that a variable is assigned via both blocking and non-blocking procedural assignments.\n\n4. Additional Notes:\n   - The user believes all assignments are non-blocking and requests that Verilator indicate the locations of any blocking assignments.",
+  "Testcase (Verilog)": "module top(input logic clk);\n    logic q;\n    // Non-blocking assignment\n    always_ff @(posedge clk) begin\n        q <= 1'b1;\n    end\n    // Blocking assignment to the same variable\n    always_comb begin\n        q = 1'b0;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

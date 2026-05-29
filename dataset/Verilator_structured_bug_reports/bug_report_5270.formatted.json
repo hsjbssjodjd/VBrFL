@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator encounters an internal error during compilation when assigning an element of an interface array to a virtual interface.",
+  "Description": "1. Observed Behavior: Compiling SystemVerilog code that assigns an interface array element (e.g., a[0]) to a virtual interface, or passes it as a virtual interface parameter to a constructor, triggers an internal error in Verilator.\n2. Verilog Feature: SystemVerilog interfaces, interface arrays, and virtual interface assignment/passing (including class constructor parameters of type virtual interface).\n3. Phase Analysis: Elaboration. The syntax parses correctly, and the failure occurs during the elaboration and binding of virtual interfaces with interface array elements.",
+  "Testcase (Verilog)": "interface A;\nendinterface\n\nmodule top;\n  A a[2]();\n  initial begin\n    virtual A aa = a[0];\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

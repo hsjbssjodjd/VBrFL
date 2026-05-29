@@ -1,0 +1,8 @@
+{
+  "Summary": "Synthesis error message misidentifies the offending register: the async reset coverage check reports 'state' instead of the actual non-reset register 'pos'.",
+  "Description": "1. Observed Behavior: When compiling with synthesis enabled (-S -g2012), Icarus Verilog reports “Not all bits of 'state' are asynchronously set or reset” even though the issue is caused by another register ('pos') that is not assigned in the async reset branch. Uncommenting an async reset assignment for 'pos' eliminates the error, confirming the message references the wrong variable.\n2. Verilog Feature: Edge-sensitive always block with asynchronous reset (always @(posedge clk or posedge rst)) using non-blocking assignments and unsized literals ('0, '1) from SystemVerilog-2012.\n3. Phase Analysis: RTL Optimization (Synthesis) — the error arises from a synthesis-time check for complete async set/reset coverage of registers in the sequential block.",
+  "Testcase (Verilog)": "module top(input clk, input rst, input a, output reg [1:0] state);\n    reg [3:0] pos;\n\n    always @(posedge clk or posedge rst) begin\n        if (rst) begin\n            state <= '1;\n            // pos <= '0;  // Omitted on purpose to trigger the check\n        end else begin\n            state <= a ? '0 : state;\n            pos <= pos + 1;\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

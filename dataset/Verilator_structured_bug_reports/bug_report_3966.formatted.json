@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator’s LITENDIAN lint warning is mislabeled/misdescribed: vectors declared with ascending indices (e.g., [0:N]) are flagged as “little-endian,” but per IEEE semantics they correspond to big-endian bit numbering, making the warning text and documentation backwards.",
+  "Description": "1. Observed Behavior:\n- The LITENDIAN warning is emitted for vectors declared with ascending indices (e.g., reg [0:7] c;), labeling them as “little bit endian” and implying the bits are “backward from what people may expect.”\n- This is misleading: with [0:7], index 0 is the msb and index 7 is the lsb; thus the indexing observes big-endian bit numbering per IEEE 1364/1800 definitions.\n- The issue is not a functional simulation error but a misclassification/misleading warning name/description in lint output and documentation.\n\n2. Verilog Feature:\n- Vector range specification and bit indexing of packed vectors (e.g., reg [msb:lsb] name;), including the semantics of msb/lsb ordering and bit access (name[i]).\n\n3. Phase Analysis:\n- Elaboration (static linting/semantic analysis phase). The problem arises during compile-time warning generation/documentation, not during parsing or runtime simulation.",
+  "Testcase (Verilog)": "module top;\n  reg [0:3] v;  // Triggers LITENDIAN warning; index 0 is msb (big-endian bit numbering)\n  initial v = 4'b10xz;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator crashes with a segmentation fault in dearrayAll when a sliced 1D array of interface instances is connected to a submodule port.",
+  "Description": "- Observed Behavior: Verilator v4.032 segfaults during compilation; debugging indicates the fault occurs in dearrayAll when handling a line that assigns a slice of a one-dimensional array of interfaces to a submodule.\n- Verilog Feature: SystemVerilog interfaces, interface arrays, and array slicing (subarray of a 1D interface array) used in a module port connection.\n- Phase Analysis: Elaboration (internal array/interface lowering in dearrayAll).",
+  "Testcase (Verilog)": "interface ifc;\n    logic a;\n    modport mp (input a);\nendinterface\n\nmodule sub (ifc.mp p[1:0]);\nendmodule\n\nmodule top;\n    ifc arr[3:0]();\n    sub u (.p(arr[2:1])); // Slice of 1D interface array passed to submodule\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

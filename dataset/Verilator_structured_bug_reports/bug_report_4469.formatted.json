@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator reports an unsupported operation when statically casting from a SystemVerilog streaming expression to an enum type.",
+  "Description": "1. Observed Behavior: Compilation fails with “%Error-UNSUPPORTED” when a static cast attempts to convert a streaming expression (using the {<< bit { … }} operator) into a UVM enumeration type. The error indicates “Unsupported: static cast to ENUMDTYPE from STREAMDTYPE.”\n2. Verilog Feature: SystemVerilog static cast to enum types combined with the streaming operator ({<< bit { … }}).\n3. Phase Analysis: Elaboration. The error arises during type checking after parsing, where the compiler determines the source expression is a streaming type and rejects casting it to an enum.",
+  "Testcase (Verilog)": "module top;\n    typedef enum bit [1:0] { RESP_OK = 0, RESP_ERR = 1, RESP_OTHER = 2 } response_e;\n    bit [1:0] __array;\n    response_e m_response_status;\n    initial begin\n        __array = 2'b01;\n        m_response_status = response_e'({ << bit { __array }});\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

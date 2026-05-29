@@ -1,0 +1,10 @@
+{
+  "Summary": "Elaboration fails and asserts when connecting ports that are single-element unpacked arrays (e.g., [0:0]) in SystemVerilog modules.",
+  "Description": "1. Observed Behavior: When a module port is an unpacked array with a single element ([0:0]) and it is connected at instantiation, the compiler reports \"Array ... needs an array index here\" and \"Failed to elaborate port expression,\" followed by an assertion failure in elaborate.cc:1649 (prts[0]->unpacked_dimensions()==0), resulting in an abort.\n2. Verilog Feature: SystemVerilog unpacked array ports, specifically single-element unpacked arrays (dimension [0:0]) with types like logic [7:0] a [0:0].\n3. Phase Analysis: Elaboration. The errors explicitly indicate a failure during port expression elaboration and the assertion is in elaborate.cc, which handles elaboration.",
+  "Testcase (Verilog)": "module m(\n    input  logic [7:0] a [0:0],\n    output logic [7:0] b [0:0]\n);\nendmodule\n\nmodule top;\n    logic [7:0] a [0:0];\n    logic [7:0] b [0:0];\n    m u(.a(a), .b(b));\nendmodule",
+  "Affected_Files (C/C++)": [
+    "elaborate.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

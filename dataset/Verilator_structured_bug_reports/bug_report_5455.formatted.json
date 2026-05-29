@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly randomizes arrays of structs: during unconstrained randomization, only the last field in each struct element is assigned non-zero values while earlier fields remain at default (e.g., 0).",
+  "Description": "- Observed Behavior: When performing unconstrained randomization on an array of structs with multiple rand fields, only the final field in each struct element is randomized; preceding fields remain unassigned (e.g., always 0). This behavior persists with more than two fields—only the last one is randomized. Examination of the dumped JSON IR suggests that within a foreach node, only the last assignment statement is retained, causing earlier assignments to be dropped.\n- Verilog Feature: SystemVerilog unconstrained randomization involving:\n  - typedef struct with rand fields\n  - array of structs\n  - std::randomize over a struct array\n- Phase Analysis: Elaboration. The issue likely occurs during the lowering/generation of randomization logic (foreach over struct array elements), where only the last assignment within the foreach node is emitted, indicating an elaboration/code-generation bug rather than parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n  typedef struct {\n    rand int field_a;\n    rand int field_b;\n  } simple_struct_t;\n\n  simple_struct_t struct_array[3];\n\n  initial begin\n    if (!std::randomize(struct_array)) $fatal(1, \"randomize failed\");\n    foreach (struct_array[i]) $display(\"i=%0d a=%0d b=%0d\", i, struct_array[i].field_a, struct_array[i].field_b);\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

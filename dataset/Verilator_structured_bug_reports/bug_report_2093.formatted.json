@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly formats $fwrite outputs: $time printed with %t is always 0, and the %6s string field width is ignored.",
+  "Description": "1. Observed Behavior:\n   - When using $fwrite with the format string \"%10t : %6s ...\", Verilator prints 0 for the %t field (i.e., $time is always reported as 0), even as simulation time advances.\n   - The %6s format specifier is not honored for strings; the string is printed without the expected width padding.\n2. Verilog Feature:\n   - System tasks and functions: $fwrite, $time (with %t formatting), and $sformatf.\n   - Format specifiers in $fwrite: %t for time and %s with a field width (e.g., %6s).\n3. Phase Analysis:\n   - VVP Runtime Execution: The issue arises during simulation runtime formatting/execution of system tasks, not during parsing or elaboration.",
+  "Testcase (Verilog)": "`timescale 1ns/1ns\nmodule top;\n    integer el;\n    integer i;\n    initial begin\n        el = $fopen(\"out.log\", \"w\");\n        for (i = 1; i <= 3; i = i + 1) begin\n            #10;\n            $fwrite(el, \"%10t : %6s\\n\", $time(), $sformatf(\"#%0d\", i));\n        end\n        $fclose(el);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

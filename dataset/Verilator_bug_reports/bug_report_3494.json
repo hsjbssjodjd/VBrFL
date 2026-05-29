@@ -1,0 +1,6 @@
+{
+  "issue_id": "3494",
+  "url": "https://github.com/verilator/verilator/issues/3494",
+  "title": "Race condition in `VL_ASSIGN_WSB`/`VL_ASSIGN_SBW` methods",
+  "body": "Multi-threaded System-C models compiled with verilator 4.224 crash due to a race condition originating from System-C.\r\n\r\nThe helper methods assigning to `sc_biguint` ports create temporary values on the stack for `VlWide` conversion. The `_butemp`/`sc_unsigned_subref` structures used by System-C to represent bit ranges are allocated on the stack through a `sc_vpool` memory pool which is not thread safe (and generally unsafe as it can only allocate a finite number of ranges before wrapping around).\r\n\r\nThe assignment methods should perform the operation without such temporaries.\r\n\r\n- https://github.com/verilator/verilator/blob/master/include/verilated_funcs.h#L519\r\n- https://github.com/accellera-official/systemc/blob/master/src/sysc/utils/sc_temporary.h"
+}

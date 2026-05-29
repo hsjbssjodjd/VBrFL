@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog miscalculates the bit-width of a packed struct containing an enum when defined in a package, treating it as 0 bits and causing a packed union width mismatch during elaboration.",
+  "Description": "- Observed Behavior: When a packed union contains a packed struct with an enum field (typedef enum logic [3:0]) and a packed struct with a logic [3:0] field, the tool reports an elaboration error: \"Member el2 of packed union is 4 bits, expecting 0 bits.\" The struct with the enum is incorrectly sized to 0 bits. The issue only appears when the types are declared inside a package; declaring them at the global scope or using the enum directly in the union avoids the error.\n- Verilog Feature: SystemVerilog packages, typedef enum with explicit base type (logic [3:0]), packed struct, packed union, and type sizing of packed aggregates.\n- Phase Analysis: Elaboration (type sizing and consistency checking of packed aggregates within unions occurs during elaboration; the error is emitted in the “ELABORATING DESIGN” phase).",
+  "Testcase (Verilog)": "package pkg;\n\ntypedef enum logic [3:0] {\n    ABC = 4'h0\n} enum_t;\n\ntypedef struct packed {\n    enum_t item;\n} w_enum;\n\ntypedef struct packed {\n    logic [3:0] item;\n} w_logic;\n\ntypedef union packed {\n    w_enum el1;\n    w_logic el2;\n} foo_t;\n\nendpackage\n\nimport pkg::*;\n\nmodule main;\n    foo_t val;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

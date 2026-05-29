@@ -1,0 +1,6 @@
+{
+  "issue_id": "3230",
+  "url": "https://github.com/verilator/verilator/issues/3230",
+  "title": "Inconsistent break in foreach",
+  "body": "This is to note an inconsistency in break used in a foreach loop.\r\n\r\n```\r\nmodule t;\r\n  int a[3][2];\r\n  initial begin\r\n    // Correct is 0,0 then ends\r\n    // Some simulators print do 0,0 1,0 2,0\r\n    foreach(a[i,j]) begin $display(i,j); break; end\r\n    $finish;\r\n  end\r\nendmodule\r\n```\r\n\r\nThe majority of simulators will print \"0,0\", but Verilator and another prints \"0,0 1,0 2,0\", that is it breaks only the outermost loop index. \r\n\r\nTherefore Verilator behavior might change at some point."
+}

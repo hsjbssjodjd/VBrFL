@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog crashes with an assertion failure when constant-evaluating a function that performs out-of-bounds bit/part-selects.",
+  "Description": "1. Observed Behavior: Running iverilog with default options on a module that forces constant evaluation of a function containing out-of-bounds bit/part-selects results in an assertion failure (compiler crash). Other simulators only warn and continue simulation correctly.\n2. Verilog Feature: Function definition with bit-select and part-select assignments, and constant evaluation via a localparam initialized from a function call.\n3. Phase Analysis: Elaboration (constant evaluation of a localparam during compilation).",
+  "Testcase (Verilog)": "module top;\n    function automatic [2:0] f;\n        input [2:0] i;\n        begin\n            f[0] = i[0];\n            f[3] = i[3];\n            f[3:2] = i[3:2];\n        end\n    endfunction\n    localparam [2:0] C = f(3'b110);\n    initial $display(\"C %b\", C);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

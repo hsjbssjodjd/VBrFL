@@ -1,0 +1,8 @@
+{
+  "Summary": "Compilation error occurs when a class member is a typedef of a packed struct with an unpacked array and the element width parameter WDT is 5 or greater.",
+  "Description": "- Observed Behavior: The compiler fails during compilation when WDT is set to 5 or higher; the same construct compiles successfully when WDT is 4 or lower. A log file was referenced but not included in the report.\n- Verilog Feature: SystemVerilog typedef of a packed struct with an unpacked array dimension, used as a class member (class property).\n- Phase Analysis: Elaboration phase. Parsing is unlikely the cause because the syntax is accepted for smaller widths; the failure appears related to type sizing or width computation during elaboration.",
+  "Testcase (Verilog)": "module t;\n\n    localparam WDT = 5; // WDT >= 5 fails; WDT <= 4 passes\n\n    typedef struct packed {\n        logic [WDT-1:0] data;\n    } [15:0] w_t;\n\n    class WrReqQ;\n        w_t w;\n    endclass\n\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

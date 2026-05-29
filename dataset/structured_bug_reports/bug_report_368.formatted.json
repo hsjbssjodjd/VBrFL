@@ -1,0 +1,10 @@
+{
+  "Summary": "Running a SystemVerilog design with fork...join_any inside a task followed by disable fork causes a VVP runtime assertion failure in vthread.cc, crashing the simulator.",
+  "Description": "1. Observed Behavior:\n   - The simulation compiles but crashes at runtime with an assertion failure:\n     vvp: vthread.cc:3795: bool of_JOIN_DETACH(vthread_t, vvp_code_t): assertion 'thr->task_func_children.empty()' failed\n   - This abort occurs when executing a task that uses fork...join_any and then disable fork to terminate remaining child processes.\n\n2. Verilog Feature:\n   - SystemVerilog concurrent process control:\n     - fork...join_any within a task\n     - disable fork to terminate remaining forked threads\n     - Delays (#) and $display are present but not essential to the trigger.\n\n3. Phase Analysis:\n   - VVP Runtime Execution\n   - The code parses and elaborates successfully; the crash occurs during execution of the generated VVP code.",
+  "Testcase (Verilog)": "module top;\n  task test_task;\n    fork\n      begin #1; end\n      begin #10; end\n    join_any\n    disable fork;\n  endtask\n\n  initial test_task;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "vthread.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

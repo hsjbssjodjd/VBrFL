@@ -1,0 +1,6 @@
+{
+  "issue_id": "1138",
+  "url": "https://github.com/steveicarus/iverilog/issues/1138",
+  "title": "Non-interactive mode of vvp (-n, -N) seems to be broken",
+  "body": "Since commit 95810b2 vvp always enters interactive mode when the simulation gets interrupted by CTRL-C (SIGINT), even if it was given the -n or -N option on command line.\r\n\r\nI usually call vvp with -N, so I can quickly stop it, make some changes to my Verilog code, and start it again. Now I have to enter $finish again and again, which is annoying.\r\n\r\nWas this behavioral change intended? I don't understand which change in this commit causes that."
+}

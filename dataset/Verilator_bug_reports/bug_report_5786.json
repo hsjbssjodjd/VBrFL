@@ -1,0 +1,6 @@
+{
+  "issue_id": "5786",
+  "url": "https://github.com/verilator/verilator/issues/5786",
+  "title": "`$time import no units` error on realtime parameter override with unit",
+  "body": "The following code:\n```systemverilog\nvip_snitch_cluster #(\n  .ClkPeriod(1ns)\n) vip (.*);\n```\nWhere `ClkPeriod` is a parameter defined as:\n```systemverilog\nmodule vip_snitch_cluster #(\n  parameter realtime ClkPeriod = 10ns\n)\n```\nFails on the following assertion:\nhttps://github.com/verilator/verilator/blob/8ff77e9d47351b0a59114929880687839a51840b/src/V3Width.cpp#L1519\n\n\nWe are using Verilator v5.032 in the official Docker container `verilator/verilator:v5.032`. A full log is available at the following link:\nhttps://github.com/pulp-platform/snitch_cluster/actions/runs/13393597517/job/37407291158?pr=204"
+}

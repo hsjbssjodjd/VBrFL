@@ -1,0 +1,10 @@
+{
+  "Summary": "Compiling SystemVerilog void functions called as statements triggers an assertion failure during elaboration.",
+  "Description": "1. Observed Behavior: When a SystemVerilog function is declared with a void return type and called as a statement, Icarus Verilog emits a warning that the function is being called as a task and then aborts with an assertion failure: \"assert: elab_expr.cc:1272: failed assertion 0\".\n2. Verilog Feature: SystemVerilog void function declarations and calls (function void ...; ...; endfunction), with use via package/import.\n3. Phase Analysis: Elaboration. The failure occurs in the ivl elaboration phase (elab_expr.cc) after preprocessing (ivlpp) and before VVP runtime.",
+  "Testcase (Verilog)": "package p;\n  int c;\n  function void inc();\n    c++;\n  endfunction\nendpackage\n\nmodule top;\n  import p::*;\n  initial begin\n    inc();\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "elab_expr.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

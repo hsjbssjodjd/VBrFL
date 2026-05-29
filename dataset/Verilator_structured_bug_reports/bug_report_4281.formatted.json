@@ -1,0 +1,20 @@
+{
+  "Summary": "Verilator crashes with a segmentation fault during AST processing when handling class-scoped typedefs in a parameterized SystemVerilog class inside a package, triggered by class scope resolution (e.g., C::a_ch_t and C#()::Get).",
+  "Description": "- Observed Behavior: Verilator terminates with SIGSEGV at AstNode::privateAs<AstNodeDType, AstNode*> (nodep=0x1) in V3Ast.h:2073, called via AstTypedef::childDTypep during AST dump/check. The backtrace shows the crash occurs inside BrokenCheckVisitor::processEnter while dumping/checking the AST in the “param” stage (V3Param::param), indicating an internal AST inconsistency (a dtype pointer set to an invalid sentinel 0x1).\n- Verilog Feature: SystemVerilog packages and parameterized classes with class-scoped typedefs (enums and packed structs), cross-package parameter references (param_pkg::AW), and external class scope resolution including parameterless specialization (C::a_ch_t, C#()::Get) and enum type casts (C::d_op_t'(...)).\n- Phase Analysis: Elaboration/Parameterization phase (post-parsing AST processing). The crash occurs during V3Param::param combined with BrokenCheckVisitor in V3Broken.cpp while dumpCheckGlobalTree is active, not at parsing or runtime.",
+  "Testcase (Verilog)": "package param_pkg;\n  localparam int AW = 16;\nendpackage\n\npackage pkg;\n  class C #(int AW = param_pkg::AW);\n    typedef enum logic [2:0] { Get = 3'h4 } a_op_t;\n    typedef struct packed {\n      logic          valid;\n      a_op_t         opcode;\n      logic [AW-1:0] address;\n    } a_ch_t;\n  endclass\nendpackage\n\nmodule issue_4281_tb;\n  import param_pkg::*;\n  import pkg::*;\n\n  C#()::a_ch_t a_channel;\n  logic        a_read;\n\n  assign a_read = (a_channel.opcode == C#()::Get);\nendmodule",
+  "Affected_Files (C/C++)": [
+    "../V3Ast.h",
+    "../V3AstNodeOther.h",
+    "../V3AstNodes.cpp",
+    "../V3Ast.cpp",
+    "../V3Error.h",
+    "../V3Broken.cpp",
+    "./V3Ast__gen_visitor_defns.h",
+    "../V3AstNodeDType.h",
+    "../V3Global.h",
+    "/usr/include/c++/8/bits/basic_string.h",
+    "../Verilator.cpp"
+  ],
+  "last_verilog_error": "Begin/End imbalance (0 vs 4).",
+  "testcase_valid": false
+}

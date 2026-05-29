@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator 5.001 (development revision v4.228-185-g7b07cf912) crashes with a segmentation fault on Ubuntu 22.04.",
+  "Description": "- Observed Behavior: Running Verilator on the provided project causes a segmentation fault with the specified devel revision; no diagnostic message or specific construct is detailed in the report.\n- Verilog Feature: Unspecified; the failing project likely uses SystemVerilog constructs, but the report does not identify a particular feature.\n- Phase Analysis: The failure most likely occurs during the compilation/elaboration phase rather than during simulation runtime.",
+  "Testcase (Verilog)": "module top;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Using the -f filelist option causes the -j parallel build flag to be ignored, resulting in sequential compilation during Verilator’s build.",
+  "Description": "- Observed Behavior: When command-line arguments (including +incdir+, +define+, and file paths) are supplied via the -f filelist, specifying -j 128 does not enable parallel compilation; the build runs sequentially one compilation unit at a time. Supplying the same arguments directly on the command line honors -j 128 and uses multiple threads.\n- Verilog Feature: Preprocessor-related usage via +incdir+ and +define+, affecting `include and `ifdef handling; however, the core issue is with command-line filelist processing rather than Verilog semantics.\n- Phase Analysis: Elaboration (build/code generation and compilation scheduling). The issue manifests during the generated C++ build step triggered by --cc/--exe/--build, where parallel job scheduling should occur.",
+  "Testcase (Verilog)": "`ifdef SOMEDEF\n`define MSG \"SOMEDEF enabled\"\n`else\n`define MSG \"SOMEDEF disabled\"\n`endif\n\n`include \"defs.vh\"\n\nmodule issue_5749_tb;\n    initial $display(`MSG);\n/* begin */\n/* begin */\n\nend\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed (fixes: appended 1 'end' to balance inner blocks)",
+  "testcase_valid": true
+}

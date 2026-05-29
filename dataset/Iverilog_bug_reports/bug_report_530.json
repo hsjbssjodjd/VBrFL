@@ -1,0 +1,6 @@
+{
+  "issue_id": "530",
+  "url": "https://github.com/steveicarus/iverilog/issues/530",
+  "title": "Segmentation fault. for 11.0, two lines of code",
+  "body": "See details here:\r\nhttps://github.com/armleo/iverilog_seg_fault_0\r\n\r\nOS: Ubuntu 21.04 on x86-64 PC.\r\n\r\nDo I need to build and run a newer version Iverilog to verify this issue?"
+}

@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator reports an internal error when compiling a design where a module with inout ports is prevented from being inlined.",
+  "Description": "1. Observed Behavior:\n   - Verilator aborts with an internal error: \"Consumer doesn't match lhs of assign\" originating from V3Gate.cpp:1103 when a module containing an inout port is marked with the no_inline_module metacomment.\n   - Compiling with -Od (disabling dedupe optimization) avoids the internal error, but the resulting simulation behavior is incorrect.\n\n2. Verilog Feature:\n   - Involves modules with inout ports and tri-state behavior using 'z in continuous assignments.\n   - Triggered specifically when the module is not inlined via the metacomment /*verilator no_inline_module*/.\n\n3. Phase Analysis:\n   - RTL Optimization phase. The error originates from V3Gate (V3Gate.cpp) and is influenced by the dedupe optimization pass; parsing and elaboration complete successfully prior to this failure.",
+  "Testcase (Verilog)": "module io /*verilator no_inline_module*/ (input wire A, input wire OE, inout wire Z, output wire Y);\n    assign Z = OE ? A : 1'bz;\n    assign Y = Z;\nendmodule\n\nmodule top;\n    wire A   = 1'b0;\n    wire B   = 1'b1;\n    wire SEL1 = 1'b1;\n    wire SEL2 = 1'b0;\n    wire Z;\n    wire Y1, Y2;\n\n    io io1(.A(A), .OE(SEL1), .Z(Z), .Y(Y1));\n    io io2(.A(B), .OE(SEL2), .Z(Z), .Y(Y2));\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Gate.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

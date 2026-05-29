@@ -1,0 +1,6 @@
+{
+  "issue_id": "2834",
+  "url": "https://github.com/verilator/verilator/issues/2834",
+  "title": "Make fails when the filelist is too long",
+  "body": "When I tried to compile a large project `XSSimSoC` (the soc has two out-of-order superscalar cores), Verilator produces `VXSSimSoC__[0-1857].cpp`, `VXSSimSoC__[0-1648]__Slow`, `VXSSimSoC__Trace__[0-496]`, `VXSSimSoC__Trace__[0-750]__Slow`. In the `ar -cr` step, the make command raises an error `make: execvp: /bin/sh: Argument list too long`. Mannually changing the command to `ar -cr VXSSimSoC__ALL.a VXSSimSoC*.o` works fine. \r\n\r\nVerilator version is `Verilator 4.199 devel rev v4.110-37-g29ed8660`. The files are too large to be attatched (it seems Github only allows files smaller than 10MB). \r\n\r\nTo solve this issue, possibly change `$^` in `verilated.mk` line 211 to `$(VM_PREFIX)*.o` (not tested)?"
+}

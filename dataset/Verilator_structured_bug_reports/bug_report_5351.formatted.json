@@ -1,0 +1,8 @@
+{
+  "Summary": "Using verilator_config lint_off -match suppresses error diagnostics (not just warnings), leading to an internal crash during lint-only analysis.",
+  "Description": "1. Observed Behavior:\n- When a verilator_config file uses `lint_off -match \"*\"`, Verilator suppresses errors such as undefined identifiers that should remain fatal. With the error suppressed, Verilator subsequently reports an internal fault instead of a proper diagnostic.\n- Expected: a clear error like \"Can't find definition of variable: 'ENUMITEM'\".\n- Actual: \"Verilator internal fault, sorry. Suggest trying --debug --gdbbt\".\n\n2. Verilog Feature:\n- System task $readmemh used with an undefined identifier as the target memory variable.\n- Identifier/name resolution for variables in an initial block.\n\n3. Phase Analysis:\n- Elaboration (semantic analysis/lint checking). The failure occurs during lint-only analysis after parsing, when name resolution detects an undefined symbol; suppression of error diagnostics leads to an inconsistent state and an internal fault.",
+  "Testcase (Verilog)": "module top;\n    initial $readmemh(\"file.memh\", ENUMITEM);  // ENUMITEM is undefined\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

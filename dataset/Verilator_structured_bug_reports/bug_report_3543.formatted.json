@@ -1,0 +1,20 @@
+{
+  "Summary": "Verilator crashes with a SIGSEGV during compilation when processing procedural while loops in always blocks.",
+  "Description": "1. Observed Behavior: The Verilator compile run terminates with a segmentation fault (SIGSEGV). Prior to the crash, multiple messages indicate “Unknown node type in SimulateVisitor: WHILE,” suggesting the compiler encounters unsupported AST nodes during a simulation-related transformation.\n2. Verilog Feature: Procedural while loops inside always blocks (IEEE 1364-2001).\n3. Phase Analysis: RTL Optimization. The crash occurs during Verilator’s internal transformation/optimization passes (e.g., Simulate/Table/Gate), not during runtime execution.",
+  "Testcase (Verilog)": "module top(input clk);\n    reg [3:0] cnt;\n    integer i;\n    always @(posedge clk) begin\n        i = 0;\n        while (i < 4) begin\n            cnt <= cnt + 1;\n            i = i + 1;\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Ast.cpp",
+    "V3Table.cpp",
+    "V3Simulate.h",
+    "V3Const.cpp",
+    "V3Dead.cpp",
+    "V3Active.cpp",
+    "V3Split.cpp",
+    "V3SplitAs.cpp",
+    "V3TraceDecl.cpp",
+    "V3Force.cpp",
+    "V3Gate.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

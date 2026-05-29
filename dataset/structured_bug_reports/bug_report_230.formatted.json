@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog vvp crashes with a VPI error when $dumpvars is called on a hierarchical element of a multidimensional array with a bit-select, resulting in a null vpiHandle and segmentation fault.",
+  "Description": "1. Observed Behavior:\n- Running the compiled simulation (vvp) prints “VCD info: dumpfile … opened,” then reports “vpi error: vpi_get_str(vpiFullName, 0) called with null vpiHandle.” followed by a segmentation fault and core dump.\n\n2. Verilog Feature:\n- Use of $dumpvars with hierarchical references into a multidimensional reg array element that includes a bit-select (e.g., instance.mem[i][j][k]) inside nested generate loops.\n\n3. Phase Analysis:\n- VVP Runtime Execution: Compilation succeeds, and the crash occurs during simulation runtime when processing $dumpvars via VPI/VCD handling.",
+  "Testcase (Verilog)": "module dut;\n    // 2D array of vectors\n    reg [3:0] mem[0:1][0:1];\nendmodule\n\nmodule top;\n    dut u();\n\n    initial begin\n        $dumpfile(\"x.vcd\");\n        $dumpvars(0, top);\n    end\n\n    genvar i, j, k;\n    generate\n        for (i = 0; i < 2; i = i + 1) begin\n            for (j = 0; j < 2; j = j + 1) begin\n                for (k = 0; k < 4; k = k + 1) begin\n                    initial $dumpvars(0, top.u.mem[i][j][k]);\n                end\n            end\n        end\n    endgenerate\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

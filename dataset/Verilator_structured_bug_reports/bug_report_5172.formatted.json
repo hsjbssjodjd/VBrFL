@@ -1,0 +1,10 @@
+{
+  "Summary": "Enabling Verilator’s table optimization causes generated C++ code to fail compilation when the optimized variable is of real type due to a narrowing conversion in the const pool.",
+  "Description": "- Observed Behavior: The generated C++ file (e.g., Vtest__ConstPool_0.cpp) contains const pool initializers with type QData (unsigned 64-bit) but values are emitted as double literals (e.g., 1.0), leading to a compiler error about narrowing conversion from double to unsigned long ([-Wnarrowing]). This prevents building the Verilated executable with default arguments.\n- Verilog Feature: Case statement assigning real constants to a real-typed variable.\n- Phase Analysis: RTL Optimization (code generation). The bug arises during Verilator’s table optimization and const pool emission in the generated C++ code, not during parsing, elaboration, or runtime execution.",
+  "Testcase (Verilog)": "module top;\n    reg [1:0] sel;\n    real r;\n    always @(sel) begin\n        case (sel)\n            2'd0: r = 0.0;\n            2'd1: r = 1.0;\n            2'd2: r = 2.0;\n            2'd3: r = 3.0;\n        endcase\n    end\n    initial begin\n        sel = 0;\n        $write(\"\", r); // ensure 'r' is used\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vtest__ConstPool_0.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

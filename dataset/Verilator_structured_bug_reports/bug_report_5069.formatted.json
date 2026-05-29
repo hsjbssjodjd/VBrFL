@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly raises Error-ASSIGNIN when a SystemVerilog function is called using explicit named argument mapping with an output argument.",
+  "Description": "1. Observed Behavior: Compiling a SystemVerilog design that calls a function with explicit named arguments results in an Error-ASSIGNIN. The error appears when binding the function’s output argument to a variable via named mapping (e.g., .w_out(b)), despite the code being legal SystemVerilog.\n2. Verilog Feature: SystemVerilog functions with void return type and output/input arguments, invoked using explicit named argument mapping inside an always_comb block.\n3. Phase Analysis: Elaboration/semantic checking phase. The syntax is valid, and the error arises from argument direction/binding semantics rather than parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n    logic a, b;\n\n    function automatic void inv(\n        input  logic w_in,\n        output logic w_out\n    );\n        w_out = ~w_in;\n    endfunction\n\n    always_comb begin\n        inv(.w_out(b), .w_in(a));\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

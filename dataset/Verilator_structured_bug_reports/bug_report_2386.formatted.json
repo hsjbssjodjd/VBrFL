@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator-generated C++ triggers a false GCC array-bounds error due to a conditional-guarded dynamic index appearing out of range.",
+  "Description": "1. Observed Behavior: GCC reports an array bounds error (-Werror=array-bounds) when compiling the generated C++ (Vtb_top__16.cpp), claiming an out-of-range access (subscript 3 on WData[3]). The reported index arithmetic includes a constant base (3U) plus a masked dynamic term, which GCC flags even though a conditional operator guards the access so that the out-of-range index is never evaluated at runtime. This causes the build to fail under -Werror despite being a false positive.\n\n2. Verilog Feature: Conditional operator (?:) combined with a dynamic indexed part-select on a wide packed vector (dynamic slice [base +: width]).\n\n3. Phase Analysis: RTL Optimization (code generation) stage; the issue manifests during compilation of the emitted C++ by GCC.",
+  "Testcase (Verilog)": "module top(input [7:0] idx, input [95:0] a, output [31:0] y);\n    // Guarded dynamic part-select; when idx has both 0x40 and 0x20 set, choose 0,\n    // otherwise select a 32-bit slice from a. GCC may still flag generated code.\n    assign y = ((idx & 8'h60) == 8'h60) ? 32'h0\n                                        : a[((idx & 8'h60) + (idx & 8'h1F)) +: 32];\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vtb_top__16.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

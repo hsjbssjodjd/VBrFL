@@ -1,0 +1,6 @@
+{
+  "issue_id": "4887",
+  "url": "https://github.com/verilator/verilator/issues/4887",
+  "title": "verilated_vcd_c.cpp:304:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int'",
+  "body": "Another easy fix for this warning is to use unsigned int instead of int in line verilated_vcd_c.cpp:304, since m_indent is defines as unsigned within verilated_vcd_c.h:53"
+}

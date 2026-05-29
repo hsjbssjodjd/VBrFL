@@ -1,0 +1,10 @@
+{
+  "Summary": "In --hierarchical hier_block mode, Verilator assigns module ports in the wrong order, causing positional connections to be swapped (e.g., clock and reset).",
+  "Description": "- Observed Behavior: The debug output shows the instance PIN order for a hier_block-marked module does not follow the module’s port declaration order, resulting in reset3 and clock3 being connected in reverse. Specifically, PINs are ordered as reset3 then clock3, while the module declares clock3 then reset3; this leads to reset being wired to clock and clock to reset.\n- Verilog Feature: Module port list with positional port connections, and the Verilator-specific hier_block annotation (/*verilator hier_block*/).\n- Phase Analysis: Elaboration. The issue arises during hierarchical elaboration/netlist construction when determining port order and mapping, not during parsing or runtime.",
+  "Testcase (Verilog)": "module mod3(out3, in3, clock3, reset3);\n    output out3;\n    input in3, reset3, clock3;\n    reg out3;\n\n    /*verilator hier_block*/\n\n    always @(posedge clock3)\n        out3 <= in3;\nendmodule\n\nmodule top;\n    wire out, in, clock, reset;\n    mod3 u_mod3(out, in, clock, reset);\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3VariableOrder.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

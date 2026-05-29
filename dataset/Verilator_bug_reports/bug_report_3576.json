@@ -1,0 +1,6 @@
+{
+  "issue_id": "3576",
+  "url": "https://github.com/verilator/verilator/issues/3576",
+  "title": "Fix Timing support wrong VCD/FST traces ",
+  "body": "\r\nThis version of dynamic scheduler as still a few problems with the VCD or FST dump for waveform display.\r\n\r\nWith the attached verilog and main CC files\r\n[test_dynamic.zip](https://github.com/verilator/verilator/files/9424106/test_dynamic.zip)\r\n\r\nThe generated vcd file seems good, timings have exactly the expected values but:\r\n\r\n- the main \"clk\" signal is stuck at 0, while the several copies (either by an explicit delay or an event) have the good shape.\r\n\r\n- the VCD file contains a lot of \"empty\" time stamps linked (i presume) to the way the scheduling if done. It should be preferable to generate time stamps only when there is real activity on signals.\r\n\r\n\r\n"
+}

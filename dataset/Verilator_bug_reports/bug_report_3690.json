@@ -1,0 +1,6 @@
+{
+  "issue_id": "3690",
+  "url": "https://github.com/verilator/verilator/issues/3690",
+  "title": "Using VPI occasionally produces scope name with extra `__PVT__` in the middle",
+  "body": "When running the verilator (git master) with `--vpi` switch on (on ArchLinux), some of the scopes get extra erroneous `__PVT__` in their names. For our cases the signal name in VCD file and its corresponding VPI handle name is:\r\n\r\n```\r\nV/laneVec_7/vrf/write_valid -> TOP.V.__PVT__laneVec_7.vrf.write_valid\r\n```\r\n\r\nIt seems that the AST visitor for inlined nodes (https://github.com/verilator/verilator/blob/master/src/V3EmitCSyms.cpp#L298) is incorrect. Compare that with Line 313: one uses `scopep()->name()`, the other uses `nodep->shortName()`.\r\n\r\n**Changing that to `scopep()->shortName()` seems to fix this problem.** But we are not sure if this modification have any other implications, or do we need to change the other `name()` invocation to `shortName()` as well.\r\n\r\nSorry, I'm currently still trying to produce a minimal reproducible case, as the code we first experienced this bug with is not openly available."
+}

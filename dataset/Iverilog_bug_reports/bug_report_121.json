@@ -1,0 +1,6 @@
+{
+  "issue_id": "121",
+  "url": "https://github.com/steveicarus/iverilog/issues/121",
+  "title": "executable not found ",
+  "body": "i just update now and compiled and when i try execute this appear to me : \n\nsh: /usr/local/lib/ivl/ivlpp: File or directorie not found\nsh: /usr/local/lib/ivl/ivl: File or directorie not found\n"
+}

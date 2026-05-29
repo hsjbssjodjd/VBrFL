@@ -1,0 +1,6 @@
+{
+  "issue_id": "108",
+  "url": "https://github.com/steveicarus/iverilog/issues/108",
+  "title": "Debian package (apt-get) is 9.7 and contain bugs. Need to release new version of it.",
+  "body": "I had a strange bug : assign A = (B == C);   return always X.\nThis bug is not present in 10.0.\n\n(uut drived by cocotb)\n"
+}

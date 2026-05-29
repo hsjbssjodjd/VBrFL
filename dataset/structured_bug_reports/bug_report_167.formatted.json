@@ -1,0 +1,10 @@
+{
+  "Summary": "Compiling SystemVerilog code with a derived class (class inheritance) triggers an internal assertion failure in Icarus Verilog during elaboration.",
+  "Description": "1. Observed Behavior: When compiling a SystemVerilog class that extends another class, the compiler aborts with an internal assertion: \"../ref/inherit_base.sv:51: assert: elab_scope.cc:503: failed assertion scope__\". Simple (non-inherited) classes compile successfully; introducing inheritance causes the failure.\n2. Verilog Feature: SystemVerilog class inheritance (extends), with virtual functions present in the base class.\n3. Phase Analysis: Elaboration. The error originates from elab_scope.cc, indicating a failure in the elaboration phase rather than parsing or runtime execution.",
+  "Testcase (Verilog)": "class s2p_pkt;\n  bit [15:0] hdr = 16'd10;\n  bit [15:0] pkt_pld = 16'd30;\n\n  int beginbal1;\n  int beginbal2;\n  int beginbal3;\n  int beginbal4;\n  int beginbal5;\n\n  virtual function bit [31:0] bit_pack();\n    bit_pack = {hdr, pkt_pld};\n  endfunction\n\n  function void display();\n    $display(\"base display: hdr=%0h pkt_pld=%0h\", hdr, pkt_pld);\n  endfunction\nendclass\n\nclass s2p_err_pkt extends s2p_pkt;\nendclass\n\nmodule issue_167_tb;\n  initial begin\n    s2p_err_pkt p = new;\n    p.display();\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "elab_scope.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

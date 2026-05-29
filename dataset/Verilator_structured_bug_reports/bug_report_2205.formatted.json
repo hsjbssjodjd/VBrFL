@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly reports a duplicate typedef declaration when a typedef is declared inside a generate-for loop; moving the typedef outside the loop avoids the error.",
+  "Description": "1. Observed Behavior: Declaring a typedef inside a generate-for loop triggers a “Duplicate declaration of TYPEDEF” error in Verilator. The same code compiles with other tools (e.g., VCS), and moving the typedef outside the loop eliminates the error.\n2. Verilog Feature: SystemVerilog typedef declared within a generate-for block (with genvar and a named generate block), potentially involving a packed struct.\n3. Phase Analysis: Elaboration. The issue arises during generate unrolling and scope handling, where typedef symbols from different generate iterations are incorrectly treated as duplicates in the same scope.",
+  "Testcase (Verilog)": "module top;\n    parameter N = 2;\n    genvar i;\n    for (i = 0; i < N; i++) begin : genblk\n        typedef struct packed { logic [7:0] a; } t_t;\n        t_t s;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

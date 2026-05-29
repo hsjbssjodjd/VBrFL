@@ -1,0 +1,10 @@
+{
+  "Summary": "In Verilator 5 (develop-v5), the DPI export trigger never fires in the NBA region due to using the active-region trigger vector instead of the NBA trigger vector in generated scheduling code, causing incorrect simulation ordering.",
+  "Description": "1. Observed Behavior: The generated eval_nba code guards an ico/combinational sequence with __VactTriggered instead of __VnbaTriggered. Since __VactTriggered is zero during the NBA phase, the condition is never true, so combinational/sequent work that should be triggered by a DPI export in the NBA region does not run. This results in missed updates and incorrect scheduling/ordering when DPI-exported tasks/functions perform NBA updates.\n2. Verilog Feature: SystemVerilog DPI export (export \"DPI-C\") combined with non-blocking assignments (<=) and event-region scheduling (active vs NBA).\n3. Phase Analysis: VVP Runtime Execution. The issue manifests at simulation runtime due to incorrect trigger vector checks in the generated code (originating from scheduling code generation).",
+  "Testcase (Verilog)": "module top;\n    logic a;\n    logic y;\n\n    export \"DPI-C\" task set_a;\n    task set_a(input bit v);\n        a <= v; // NBA update via DPI-exported task\n    endtask\n\n    // Combinational logic that should re-evaluate when 'a' changes due to NBA\n    always_comb y = a;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "src/V3Sched.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

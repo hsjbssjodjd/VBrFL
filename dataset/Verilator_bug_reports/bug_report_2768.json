@@ -1,0 +1,6 @@
+{
+  "issue_id": "2768",
+  "url": "https://github.com/verilator/verilator/issues/2768",
+  "title": "Dollar signs in file name are not escaped in generated cpp model and makefile",
+  "body": "\r\nVerilator works well even though a module file name contains a dollar sign; However, the generated Cpp model and makefile also contain the dollar sign, so model build process fails.\r\n\r\n![image](https://user-images.githubusercontent.com/17945273/105795010-7a521200-5fcf-11eb-8b82-b30e6ba1c829.png)\r\n\r\n![image](https://user-images.githubusercontent.com/17945273/105795433-2d227000-5fd0-11eb-98fa-82e0bfe52d79.png)\r\n\r\n![image](https://user-images.githubusercontent.com/17945273/105795492-49261180-5fd0-11eb-8f2f-f425c6aaa03d.png)\r\n"
+}

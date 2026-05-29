@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog fails to resolve a function from a SystemVerilog package when using wildcard import, causing a name lookup error during elaboration.",
+  "Description": "1. Observed Behavior: Compilation fails with the error \"No function named `add` found in this context (test)\" and reports \"1 error(s) during elaboration,\" despite the package being wildcard-imported.\n2. Verilog Feature: SystemVerilog package declarations and wildcard import (import pkg::*), specifically name resolution of functions defined within a package.\n3. Phase Analysis: Elaboration. Parsing succeeds, but name binding for the function call from the imported package fails during elaboration, as indicated by the error message.",
+  "Testcase (Verilog)": "package test_pkt;\n    function [3:0] add(input [3:0] a, input [3:0] b);\n        add = a + b;\n    endfunction\nendpackage\n\nimport test_pkt::*;\n\nmodule test;\n    reg [3:0] to;\n    initial begin\n        to = add(4'd1, 4'd2);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

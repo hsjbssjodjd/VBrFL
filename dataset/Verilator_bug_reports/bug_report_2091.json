@@ -1,0 +1,6 @@
+{
+  "issue_id": "2091",
+  "url": "https://github.com/verilator/verilator/issues/2091",
+  "title": "--lint-only does too much work",
+  "body": "\r\nI'm compiling a large design with --lint-only, it consumes ~150GB of RAM while doing so.\r\nIf I add -O0 to the command line it uses ~5GB.\r\n\r\nI suggest that --lint-only could turn of optimisation, without the user having to think about it?\r\n"
+}

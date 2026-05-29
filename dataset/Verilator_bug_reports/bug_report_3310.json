@@ -1,0 +1,6 @@
+{
+  "issue_id": "3310",
+  "url": "https://github.com/verilator/verilator/issues/3310",
+  "title": "Error on missing $readmem file",
+  "body": "Cadence tools tolerate missing file of $readmem task, but verilator does not:\r\n\r\n`%Error: syncaddrs.image:0: $readmem file not found`\r\n\r\nto avoid the error additional code is required ..\r\nCould this error be replaced by warning ?\r\n\r\n"
+}

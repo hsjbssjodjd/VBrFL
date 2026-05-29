@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly reports an error when a non-abstract subclass constructor calls its abstract base class constructor via super.new.",
+  "Description": "1. Observed Behavior: The compiler emits the error \"Illegal to call 'new' using an abstract virtual class (IEEE 1800-2017 8.21)\" when a subclass constructor calls super.new where the base class is abstract. According to the standard, this indirect call is legal when originating from a non-abstract subclass constructor.\n2. Verilog Feature: SystemVerilog class inheritance using an abstract virtual class and constructor chaining via super.new in a non-abstract subclass.\n3. Phase Analysis: Elaboration (semantic checking during compilation).",
+  "Testcase (Verilog)": "virtual class foo;\n    function new(); endfunction\nendclass\n\nclass bar extends foo;\n    function new();\n        super.new();\n    endfunction\nendclass\n\nmodule issue_3868_tb;\n    initial begin\n        bar b = new();\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Begin/End imbalance (1 vs 7).",
+  "testcase_valid": false
+}

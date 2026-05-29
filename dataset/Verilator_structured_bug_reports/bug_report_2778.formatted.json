@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator’s VPI simulation-time callbacks (except cbAfterDelay) are incorrectly treated as repeating and ignore the cb_data time field, instead of being one-time callbacks scheduled at the specified time.",
+  "Description": "1. Observed Behavior: When registering VPI simulation-time callbacks such as cbReadWriteSynch, Verilator ignores the cb_data_p->time field and invokes the callback repeatedly on subsequent time steps, rather than executing it once at the specified simulation time.\n2. Verilog Feature: VPI callback mechanism per IEEE 1800-2017 section 38.36.2, specifically simulation time callbacks like cbReadWriteSynch (excluding cbAfterDelay).\n3. Phase Analysis: VVP Runtime Execution",
+  "Testcase (Verilog)": "module top;\n    reg a;\n    initial begin\n        a = 0;\n        repeat (10) begin\n            #1 a = ~a;\n            #0; // create scheduling regions within the same time slot\n        end\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

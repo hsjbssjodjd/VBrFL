@@ -1,0 +1,8 @@
+{
+  "Summary": "Using an enum's num() method in a constant array dimension fails when the array identifier is a substring of the enum variable name, causing a misresolved method call and elaboration error.",
+  "Description": "1. Observed Behavior: The compiler reports “No function named `<enum_var>.num` found in this context” followed by “Dimensions must be constant” when declaring an array sized by `enum_var.num()`. This occurs specifically when the array variable name matches part of the enum variable’s identifier; otherwise, the same construct works.\n2. Verilog Feature: SystemVerilog enum type built-in method `num()` used in a constant array dimension expression.\n3. Phase Analysis: Elaboration. The error messages and final summary explicitly indicate the failure occurs during elaboration rather than parsing or runtime.",
+  "Testcase (Verilog)": "module top;\n    typedef enum logic [1:0] {E0, E1} t_e;\n    t_e x_addr_e;\n    logic x [x_addr_e.num()];\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

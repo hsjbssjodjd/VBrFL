@@ -1,0 +1,8 @@
+{
+  "Summary": "The EOFNEWLINE warning is incorrectly triggered on Verilog source files that use DOS/Windows (CRLF) line endings.",
+  "Description": "1. Observed Behavior: Verilator emits an EOFNEWLINE warning erroneously when processing files with DOS (CRLF) line endings, reporting a missing newline at end-of-file even though a proper CRLF newline is present.\n2. Verilog Feature: General source file handling and end-of-line detection; not tied to a specific Verilog construct.\n3. Phase Analysis: Parsing (lexical/file input handling).",
+  "Testcase (Verilog)": "module top;\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

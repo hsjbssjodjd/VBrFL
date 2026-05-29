@@ -1,0 +1,8 @@
+{
+  "Summary": "In the Debian-packaged Icarus Verilog 9.7, a continuous assignment using the equality operator (==) produces an incorrect unknown (X) result during simulation, an issue not present in version 10.0.",
+  "Description": "1. Observed Behavior: A simple equality comparison in a continuous assignment, assign A = (B == C);, evaluates to X (unknown) regardless of driven values on B and C.\n2. Verilog Feature: Continuous assignment with the logical equality operator (==) over scalar/vector signals.\n3. Phase Analysis: VVP Runtime Execution (likely related to runtime evaluation and/or VPI interaction when driven by cocotb).",
+  "Testcase (Verilog)": "module top;\n    reg  [3:0] B, C;\n    wire       A;\n\n    assign A = (B == C);\n\n    initial begin\n        B = 4'h0; C = 4'h0;\n        #1 $display(\"A=%b (expect 1)\", A);\n        C = 4'h1;\n        #1 $display(\"A=%b (expect 0)\", A);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "In Verilator 5, enabling --protect-lib causes the debug build of the generated library to leak source file names and signal/event identifiers, defeating the intended protection.",
+  "Description": "- Observed Behavior: When compiling with --protect-lib in Verilator 5, the generated C++ debug library contains cleartext strings revealing Verilog source file names, line numbers, and event/signal names (e.g., \"@([event] t.ping)\", \"t_timing_pong.v\", line numbers), which should be obscured under protection.\n- Verilog Feature: Event controls (event declarations, trigger \"->\", and waits \"@(event)\"), and timed delays using \"#\" (e.g., #1, #2, #3) within initial blocks.\n- Phase Analysis: RTL Optimization (code generation) — the leak occurs during C++ code emission and debug instrumentation, not during parsing or runtime execution.",
+  "Testcase (Verilog)": "module t;\n    event ping, pong;\n\n    initial begin\n        -> ping;\n        #1 -> pong;\n        #2 -> ping;\n        #3 -> pong;\n    end\n\n    initial begin\n        @(ping);\n        @(pong);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

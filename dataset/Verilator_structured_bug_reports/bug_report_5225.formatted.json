@@ -1,0 +1,11 @@
+{
+  "Summary": "Verilator v5 no longer exposes the internal VPI signals __VforceEn and __VforceVal that were available in Verilator v4, breaking access needed for force/release via VPI.",
+  "Description": "1. Observed Behavior: In Verilator v4.218, the internal signals __VforceEn and __VforceVal were visible through the VPI interface, enabling external tools (e.g., cocotb) to perform force/release operations. In Verilator v5.012, these signals are no longer exposed via VPI, removing this capability.\n2. Verilog Feature: VPI (PLI 2.0) interface support for force/release semantics on signals.\n3. Phase Analysis: Elaboration. The issue arises in how internal signals/handles are generated and exposed to the VPI layer during model generation/elaboration, not during parsing or runtime execution.",
+  "Testcase (Verilog)": "module dut(input clk, output reg q);\n    always @(posedge clk) begin\n        q <= ~q;  // Intended target for VPI force/release\n    end\nendmodule\n\nmodule top;\n    reg clk = 0;\n    wire q;\n    dut u_dut(.clk(clk), .q(q));\n    always #1 clk = ~clk;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Force.cpp",
+    "Verilator.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

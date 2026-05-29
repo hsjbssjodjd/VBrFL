@@ -1,0 +1,8 @@
+{
+  "Summary": "Running vvp on an iverilog-compiled design that uses a SystemVerilog packed+unpacked (2D) array port causes a runtime syntax error.",
+  "Description": "1. Observed Behavior: After successful compilation with iverilog (-g2012), executing the generated a.out with vvp reports a \"syntax error\" at runtime.\n2. Verilog Feature: SystemVerilog packed+unpacked arrays (a packed vector with an unpacked dimension) passed through module ports (e.g., output logic [15:0] arr[0:5]).\n3. Phase Analysis: The issue occurs during VVP Runtime Execution, indicating that iverilog emits invalid vvp IR for this construct, which vvp then fails to parse.",
+  "Testcase (Verilog)": "module tb;\n    logic clk = 0;\n    logic rstb = 0;\n    logic [15:0] errorSumsFull[0:5];\n\n    sub u_sub(clk, rstb, errorSumsFull);\n\n    always #5 clk = ~clk;\n\n    initial begin\n        #10 rstb = 1;\n        #20 $finish;\n    end\nendmodule\n\nmodule sub(\n    input  logic clk,\n    input  logic rstb,\n    output logic [15:0] sums[0:5]\n);\n    always @(negedge clk or negedge rstb) begin\n        if (!rstb) begin\n            sums[0] <= 0;\n            sums[1] <= 0;\n            sums[2] <= 0;\n            sums[3] <= 0;\n            sums[4] <= 0;\n            sums[5] <= 0;\n        end else begin\n            sums[0] <= 1;\n            sums[1] <= 2;\n            sums[2] <= 3;\n            sums[3] <= 4;\n            sums[4] <= 5;\n            sums[5] <= 6;\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

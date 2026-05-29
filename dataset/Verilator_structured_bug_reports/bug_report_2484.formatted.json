@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly merges module instances that differ only by the bit-width of a parameter value, leading to incorrect specialization and $bits results during simulation.",
+  "Description": "1. Observed Behavior:\n   - Two instances of the same module that supply parameter values with the same numeric value but different bit-widths (e.g., 3'b010 vs 2'b10) are treated as identical. As a result, they share the same specialization, and the reported $bits(param) and displayed parameter value are incorrect for at least one instance.\n\n2. Verilog Feature:\n   - SystemVerilog module parameterization with sized numeric literals, untyped parameters, and use of $bits on a parameter.\n\n3. Phase Analysis:\n   - Elaboration: The issue most likely arises from the module-parameter specialization/caching key during elaboration that ignores the width of sized literals, conflating instances based on bit-agnostic values.",
+  "Testcase (Verilog)": "module top;\n  socket #(3'b000) s0();\n  socket #(3'b010) s1();\n  socket #(2'b10)  s2();\n  socket #(2'b11)  s3();\n  initial $finish;\nendmodule\n\nmodule socket #(addr) ();\n  initial $display(\"bits %0d, addr %b\", $bits(addr), addr);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

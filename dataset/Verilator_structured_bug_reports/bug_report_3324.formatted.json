@@ -1,0 +1,15 @@
+{
+  "Summary": "Verilator crashes with an assertion “iterateAndNext node has no back” during the inlining pass after a regression introduced by commit 8c58612.",
+  "Description": "- Observed Behavior: Verilator hits an internal assertion and segfaults in AstNode::iterateAndNext with the message “iterateAndNext node has no back,” as shown in a stack trace pointing to V3Ast.cpp and V3Inline.cpp. The crash occurs while visiting cells during inlining (InlineIntfRefVisitor) and iterating AST children, indicating a malformed AST node lacking a back pointer.\n- Verilog Feature: SystemVerilog interfaces (with modports) passed through module ports and used across module boundaries, which are then subject to module inlining.\n- Phase Analysis: RTL Optimization. The failure occurs in the V3Inline pass (InlineIntfRefVisitor during V3Inline::inlineAll), which runs after parsing and elaboration.",
+  "Testcase (Verilog)": "interface Bus;\n    logic [3:0] data;\n    modport master (output data);\n    modport slave  (input  data);\nendinterface\n\nmodule Bridge(Bus.master m, Bus.slave s);\n    // Access interface signals across modports to force interface ref handling during inlining\n    assign s.data = m.data;\nendmodule\n\nmodule top;\n    Bus b0();\n    Bus b1();\n    Bridge u_bridge(.m(b0), .s(b1));\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Ast.cpp",
+    "V3Ast.h",
+    "V3Inline.cpp",
+    "V3AstNodes.h",
+    "V3Global.h",
+    "Verilator.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

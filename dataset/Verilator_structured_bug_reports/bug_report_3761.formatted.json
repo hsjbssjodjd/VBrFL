@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly flags an explicit cast of an integer literal to an enum type inside a localparam as an illegal implicit conversion.",
+  "Description": "1. Observed Behavior: Compiling a module with a localparam declared as an enum and initialized using an explicit type cast from an integer literal (e_t'(0)) triggers an error: “Illegal implicit conversion to enum 't.e_t' from 'logic[31:0]',” despite the cast being explicit and valid.\n2. Verilog Feature: Enum typedef, localparam constant, and explicit type casting using the type cast operator (type'(expression)).\n3. Phase Analysis: Elaboration (type checking during constant evaluation/parameter binding).",
+  "Testcase (Verilog)": "module t;\n    typedef enum {ZERO, ONE, TWO} e_t;\n    localparam e_t param_enum = e_t'(0);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

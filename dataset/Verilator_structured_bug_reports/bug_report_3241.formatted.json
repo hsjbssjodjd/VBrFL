@@ -1,0 +1,8 @@
+{
+  "Summary": "The -G command-line parameter override fails to update a module’s parameter when a package imported into the module defines a parameter with the same name, leading to incorrect simulation output.",
+  "Description": "- Observed Behavior: When running with -GPARAM_A=1, the simulation prints 0 instead of 1, indicating the module’s parameter was not overridden; the presence of an imported package parameter with the same name appears to block or misdirect the override.\n- Verilog Feature: SystemVerilog package import (import pack_a::*), parameter declarations in both a package and a module, and command-line parameter overrides (-G).\n- Phase Analysis: Elaboration. The issue likely occurs during elaboration when resolving parameter values and applying command-line overrides in the presence of name collisions between imported package symbols and module-local parameters.",
+  "Testcase (Verilog)": "package pack_a;\n    parameter PARAM_A = 0;\nendpackage\n\nimport pack_a::*;\n\nmodule test;\n    parameter PARAM_A = 0;\n    initial begin\n        $display(PARAM_A);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator performs unsigned multiplication where signed multiplication is required due to incorrect signedness propagation in a mixed-signed arithmetic expression.",
+  "Description": "1. Observed Behavior: In a design that multiplies a $signed-cast concatenation with a signed operand, the generated C++ code performs an unsigned multiplication ((IData) casts), ignoring the signedness. This yields incorrect results for negative operands (e.g., when the signed input is negative), as the multiplication behaves as unsigned instead of signed.\n\n2. Verilog Feature: Signed arithmetic and type propagation involving:\n   - $signed cast\n   - Concatenation in expressions ({1'b0, in0})\n   - Mixed signed/unsigned operands in multiplication\n   - Signed nets and inputs\n\n3. Phase Analysis: Elaboration. The issue most likely stems from incorrect elaboration/type inference of expression signedness and width, leading to wrong signedness in the lowered operation and subsequently incorrect code generation.",
+  "Testcase (Verilog)": "module top(\n    input  [7:0] a,\n    input  signed [7:0] b,\n    output [7:0] y\n);\n    wire signed [15:0] m = $signed({1'b0, a}) * b;  // should be signed multiply\n    assign y = m[7:0];\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "666",
+  "url": "https://github.com/verilator/verilator/issues/666",
+  "title": "verilator cashes with structure verilog unless --debug is on",
+  "body": "---\n\n\nAuthor Name: **Mark Jackson Pulver**\nOriginal Redmine Issue: 666 from https://www.veripool.org\nOriginal Date: 2013-07-26\nOriginal Assignee: Wilson Snyder (@wsnyder)\n\n---\n\nI've attached a simple test case.  dut.v instances counter.v and limit.v, and main dut_tb.cp.\r\n\r\n'make core' will show the crash just doing the compile of dut.v\r\n\r\nYou find lint-only for dut.v will also crash, but limit of the submodules works.\r\n\r\n'make do' runs 'make core' but set --debug, and it works to completion.\r\n\r\nThis fails on 3_848 & 3_850, and works on 3_847  all running on ubunto 12.04  i686\n\n\n"
+}

@@ -1,0 +1,10 @@
+{
+  "Summary": "$display with format \"%s\" prints a space when given an empty string argument, instead of printing nothing.",
+  "Description": "1. Observed Behavior: When executing $display(\">%s<\", \"\"), Verilator prints \"> <\" (with a space) instead of \"><\" (no space). This indicates incorrect handling of empty string formatting for %s, likely due to constant folding or code emission producing a literal with an inserted space, as evidenced by generated C++ VL_WRITEF(\"> <\\n\").\n2. Verilog Feature: System task $display with %s string format specifier and a constant empty string argument (\"\").\n3. Phase Analysis: Elaboration. The issue arises during compile-time constant folding or code emission of the formatted display string, not at parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n    initial begin\n        $display(\">%s<\", \"\");\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3EmitCFunc.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

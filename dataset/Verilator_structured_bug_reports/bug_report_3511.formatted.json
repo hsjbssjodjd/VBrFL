@@ -1,0 +1,8 @@
+{
+  "Summary": "Pattern assignment using the SystemVerilog default keyword fails to propagate values to all nested struct members, causing incorrect simulation results.",
+  "Description": "- Observed Behavior: Assigning a struct with '{default: 10} sets some nested members to 10 but leaves others (specifically certain B fields) at 0. In the example, DEF.A=10 and DEF.BC1.C/DEF.BC2.C=10, but DEF.BC1.B and DEF.BC2.B are 0 instead of 10.\n- Verilog Feature: SystemVerilog aggregate (pattern) assignment to structs using the default keyword, including nested structs (IEEE 1800-2017, Section 10.9.2).\n- Phase Analysis: Elaboration. The issue arises from how the compiler elaborates and maps default values in pattern assignments across nested struct fields, not from parsing or runtime execution.",
+  "Testcase (Verilog)": "module top;\n    typedef struct {\n        int A;\n        struct {\n            int B, C;\n        } BC1, BC2;\n    } T;\n\n    T DEF;\n\n    initial begin\n        DEF = '{default:10};\n        $display(\"DEF.A=%0d, DEF.BC1.B=%0d, DEF.BC1.C=%0d, DEF.BC2.B=%0d, DEF.BC2.C=%0d\",\n                 DEF.A, DEF.BC1.B, DEF.BC1.C, DEF.BC2.B, DEF.BC2.C);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

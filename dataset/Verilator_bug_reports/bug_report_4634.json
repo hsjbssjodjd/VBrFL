@@ -1,0 +1,6 @@
+{
+  "issue_id": "4634",
+  "url": "https://github.com/verilator/verilator/issues/4634",
+  "title": "Dynamic NBAs have insufficient tests",
+  "body": "Commenting out this line, which looks important, yields no test failure:\r\nhttps://github.com/verilator/verilator/blob/2cba167634c23bacc97e0be566859bc2d64e02cb/src/V3Sched.cpp#L1002\r\n\r\n@kbieganski Could you add more tests, or remove if this is not actually necessary please?"
+}

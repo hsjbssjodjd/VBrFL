@@ -1,0 +1,6 @@
+{
+  "issue_id": "4615",
+  "url": "https://github.com/verilator/verilator/issues/4615",
+  "title": "V3Fork creates non-deterministic variable names",
+  "body": "V3Fork uses `cvtToHex` on node pointers to create identifier names, which produces unstable C++ output. Please see the usage of `V3UniqueNames::get` on how to get stable unique identifiers from nodes based on tree hashes.\r\n\r\n@kboronski-ant could you please take a look?"
+}

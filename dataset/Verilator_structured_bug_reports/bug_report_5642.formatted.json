@@ -1,0 +1,8 @@
+{
+  "Summary": "Array assignment patterns fail to compile when their keys use scoped (package-qualified) names.",
+  "Description": "1. Observed Behavior: When using an array assignment pattern with keyed elements, the compiler rejects or mishandles cases where the pattern keys are scoped identifiers (e.g., package-qualified constants), causing the assignment literal to not work.\n2. Verilog Feature: SystemVerilog array assignment pattern with keyed elements using scoped (package-qualified) names.\n3. Phase Analysis: Parsing",
+  "Testcase (Verilog)": "package P;\n  localparam int IDX0 = 0;\n  localparam int IDX1 = 1;\nendpackage\n\nmodule top;\n  int arr[2];\n  initial begin\n    arr = '{P::IDX0: 5, P::IDX1: 7, default: -1};\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,11 @@
+{
+  "Summary": "Verilator generates duplicate C++ symbols for the same eval_initial function with differing return types, causing a link-time multiple definition error.",
+  "Description": "- Observed Behavior: The linker reports a multiple definition error for the generated function VTestbench___024root___eval_initial__TOP__0 across two translation units: one in VTestbench___024root__DepSet_h17da5287__0__Slow.cpp as a cold void function, and one in VTestbench___024root__DepSet_h17da5287__0.cpp as an inline VlCoroutine function. This results in ld failing with a multiple definition of the same symbol.\n- Verilog Feature: Verilog preprocessor conditionals (`ifdef/`define) used to conditionally define signals and alter initial block behavior; specifically, timing controls (e.g., # delays or event controls) inside initial blocks that can force coroutine generation.\n- Phase Analysis: Elaboration (post-elaboration code generation and C++ linking).",
+  "Testcase (Verilog)": "`define USE_DELAY\n\nmodule Testbench;\n    reg r;\n`ifdef USE_DELAY\n    // Initial block that requires timing control (coroutine)\n    initial begin\n        r = 0;\n        #1 r = 1;\n    end\n`else\n    // Initial block without timing control (non-coroutine)\n    initial r = 0;\n`endif\nendmodule",
+  "Affected_Files (C/C++)": [
+    "VTestbench___024root__DepSet_h17da5287__0__Slow.cpp",
+    "VTestbench___024root__DepSet_h17da5287__0.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

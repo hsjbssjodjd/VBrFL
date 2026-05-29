@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly handles the SystemVerilog size cast operator applied to an expression, issuing a width mismatch warning instead of sizing the expression’s result.",
+  "Description": "- Observed Behavior: When compiling an assignment using the SystemVerilog size (tick) operator with an arithmetic expression (e.g., 10'(b2 - b1)), Verilator emits a warning: \"Operator SUB expects 10 bits on the LHS but LHS's VARREF b2 generates 6 bits.\" This suggests it expects the SUB result to already match the cast width, rather than casting the result after the operation.\n- Verilog Feature: SystemVerilog size cast operator: <const>'(expression), which should resize the result of the expression (including sign extension for signed expressions).\n- Phase Analysis: Elaboration (width inference/type checking during expression sizing), not parsing or runtime execution.",
+  "Testcase (Verilog)": "module top(input  [5:0] b1,\n           input  [5:0] b2,\n           output [9:0] y);\n    assign y = 10'(b2 - b1);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

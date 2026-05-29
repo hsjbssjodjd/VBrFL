@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator triggers an internal error when overriding an unpacked integer array parameter with an assignment-pattern array literal.",
+  "Description": "1. Observed Behavior: Compiling a module that overrides an unpacked int array parameter using an assignment-pattern literal ('{1, 2}) causes an internal error: \"InitArray type not assigned by AstPattern/Var visitor\" at V3Width.cpp:2239.\n2. Verilog Feature: SystemVerilog unpacked array parameter of type int (or int unsigned) with assignment-pattern array literal used in a parameter override.\n3. Phase Analysis: RTL Optimization (width/type inference pass in V3Width after parsing and elaboration).",
+  "Testcase (Verilog)": "module mymod\n  #(parameter int unsigned VAL[2] = '{1, 2})\n  ();\nendmodule\n\nmodule top ();\n  mymod #(\n    .VAL('{1, 2})\n  ) myinst ();\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Width.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

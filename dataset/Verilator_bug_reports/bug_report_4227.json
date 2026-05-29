@@ -1,0 +1,6 @@
+{
+  "issue_id": "4227",
+  "url": "https://github.com/verilator/verilator/issues/4227",
+  "title": "Fix non-standard of 'struct' in VCD traces",
+  "body": "Verilator version: 4.110\r\nOS: Ubuntu-20.04\r\nI performed RTL simulation using verilator and generated a VCD of that RTL [ https://github.com/openhwgroup/cva6 ]  simulations without any error. While using that VCD in cadence tools, the tool saying there is syntax error at line 114 in VCD file.\r\n\r\nThe VCD file snapshot: \r\n![vcd_snapshot](https://github.com/verilator/verilator/assets/96606368/ad7cb2cf-ee63-4ed2-8aed-cc26c3882bd7)\r\n\r\nCan anyone help what's wrong here? \r\nThanks!"
+}

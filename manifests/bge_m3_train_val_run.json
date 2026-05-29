@@ -1,0 +1,9 @@
+{
+  "model": "/media/oscar6/bigdisk/wkb/code/bge-m3",
+  "dimension": 1024,
+  "chunk_size": 4000,
+  "chunk_overlap": 400,
+  "emb_base_dir": "embeddings/bge_m3",
+  "bug_emb_dir": "embeddings/bge_m3/bugs",
+  "created_at": "2025-09-27T13:54:23Z"
+}

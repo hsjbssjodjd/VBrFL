@@ -1,0 +1,6 @@
+{
+  "issue_id": "434",
+  "url": "https://github.com/steveicarus/iverilog/issues/434",
+  "title": "SV: void'(fn) call is not supported",
+  "body": "I get syntax error on the void'() function call below.\r\n\r\n```verilog\r\n module m;\r\n\r\n  function int a_fn();\r\n    return 1;\r\n  endfunction : a_fn\r\n   initial begin\r\n     void'( a_fn() );\r\n   end\r\nendmodule : m \r\n\r\n```\r\n"
+}

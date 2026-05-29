@@ -1,0 +1,13 @@
+{
+  "Summary": "Verilator crashes with a segmentation fault in TraceDeclVisitor::removeRedundantPrefixPushPop() during the trace declaration pass.",
+  "Description": "1. Observed Behavior: The compiler terminates with a SIGSEGV (segmentation fault) while executing TraceDeclVisitor::removeRedundantPrefixPushPop at V3TraceDecl.cpp:317, invoked from V3TraceDecl::traceDeclAll. The stack trace shows the failure occurring during trace-related processing with debug/trace flags enabled.\n2. Verilog Feature: SystemVerilog interfaces with modports, where one interface takes a modport of another interface as a port and tasks within the interface write through that modport (nested interfaces with modport passing and task assignments).\n3. Phase Analysis: Elaboration (specifically, the trace declaration generation/optimization phase within compilation).",
+  "Testcase (Verilog)": "interface counter_if;\n   logic       valid;\n   logic [3:0] value;\n   logic       reset;\n   modport counter_mp (input reset, output valid, output value);\n   modport core_mp    (output reset, input  valid, input  value);\nendinterface\n\ninterface counter_if2 (counter_if.counter_mp c_mp);\n   task automatic reset();\n      begin\n         c_mp.valid = '0;\n         c_mp.value = '0;\n      end\n   endtask\n   task automatic init();\n      begin\n         c_mp.valid = '0;\n         c_mp.value = '1;\n      end\n   endtask\nendinterface\n\ninterface counter_if3 (counter_if.counter_mp c_mp);\n   task automatic reset();\n      begin\n         c_mp.valid = '0;\n         c_mp.value = '0;\n      end\n   endtask\n   task automatic init();\n      begin\n         c_mp.valid = '1;\n         c_mp.value = 4'ha;\n      end\n   endtask\nendinterface\n\nmodule issue_5108_tb;\n   counter_if c5_data();\n   counter_if c6_data();\n\n   counter_if2 cif2 (c5_data.counter_mp);\n   counter_if3 cif3 (c6_data.counter_mp);\n\n   initial cif2.reset();\n   initial cif3.reset();\n   initial cif2.init();\n   initial cif3.init();\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3TraceDecl.cpp",
+    "V3Ast.cpp",
+    "V3Global.h",
+    "Verilator.cpp"
+  ],
+  "last_verilog_error": "Begin/End imbalance (4 vs 12).",
+  "testcase_valid": false
+}

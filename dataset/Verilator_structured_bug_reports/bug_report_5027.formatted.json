@@ -1,0 +1,10 @@
+{
+  "Summary": "VCD tracing only shows internal signals for the first instance of a hier_block-marked module; internal signals of subsequent instances are missing.",
+  "Description": "- Observed Behavior: When using Verilator with --hierarchical, --trace, and a .vlt configuration marking modules as hier_block, the generated VCD contains internal signals for only the first instance of a repeated submodule. Internal signals for other instances of that submodule are missing under different parents and sibling instances.\n- Verilog Feature: Multiple instantiation of a submodule within a parent module, hierarchical naming/tracing of internal signals, and Verilator-specific hier_block configuration via a .vlt file.\n- Phase Analysis: Elaboration. The issue most likely arises during hierarchy preservation and trace instrumentation generation, where only the first instance’s internals are retained for VCD tracing while others are dropped or not instrumented.",
+  "Testcase (Verilog)": "module detail_code(\n    input clk,\n    input reset\n);\n    reg [3:0] cnt;\n    always @(posedge clk) begin\n        if (reset) cnt <= 4'd0;\n        else cnt <= cnt + 4'd1;\n    end\nendmodule\n\nmodule sub_top(\n    input clk,\n    input reset\n);\n    detail_code u0(.clk(clk), .reset(reset));\n    detail_code u1(.clk(clk), .reset(reset));\n    detail_code u2(.clk(clk), .reset(reset));\n    detail_code u3(.clk(clk), .reset(reset));\n    detail_code u4(.clk(clk), .reset(reset));\n    detail_code u5(.clk(clk), .reset(reset));\n    detail_code u6(.clk(clk), .reset(reset));\n    detail_code u7(.clk(clk), .reset(reset));\nendmodule\n\nmodule top(\n    input clk,\n    input reset\n);\n    sub_top u0_sub_top(.clk(clk), .reset(reset));\n    sub_top u1_sub_top(.clk(clk), .reset(reset));\nendmodule",
+  "Affected_Files (C/C++)": [
+    "main.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

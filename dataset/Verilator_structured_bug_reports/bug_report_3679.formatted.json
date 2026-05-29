@@ -1,0 +1,8 @@
+{
+  "Summary": "The DFG peephole optimization incorrectly merges continuous assignments, leading to wrong computed wire values unless the optimization is disabled.",
+  "Description": "1. Observed Behavior: The simulation produces incorrect results for wires driven by continuous assignments (dly1, dly2, dly3). The expected values (56, 57, 56 hex) are not achieved unless the DFG peephole optimization is disabled with -fno-dfg-peephole, indicating a misoptimization that alters the data-flow computation.\n2. Verilog Feature: Continuous assignments to wires with arithmetic operations (addition), combined with a clocked always block using nonblocking assignments to a source register and cycle-based value checks.\n3. Phase Analysis: RTL Optimization. The issue is caused by the DFG peephole pass during optimization, which mismerges assignments/data-flow nodes, not a parsing or runtime execution issue.",
+  "Testcase (Verilog)": "module top;\n  reg clk = 0;\n  integer cyc = 0;\n\n  reg  [31:0] dly0;\n  wire [31:0] dly1 = dly0 + 32'h1;\n  wire [31:0] dly2 = dly1 + 32'h1;\n  wire [31:0] dly3 = dly0 + 32'h1;\n\n  initial dly0 = 0;\n  always #1 clk = ~clk;\n\n  always @(posedge clk) begin\n    cyc <= cyc + 1;\n    if (cyc == 0) begin\n      dly0 <= 32'h55;\n    end else if (cyc == 2) begin\n      if (dly1 !== 32'h56) $stop;\n      if (dly2 !== 32'h57) $stop;\n      if (dly3 !== 32'h56) $stop;\n      $finish;\n    end\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

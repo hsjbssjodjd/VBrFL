@@ -1,0 +1,8 @@
+{
+  "Summary": "During simulation, Verilator incorrectly prefixes SystemVerilog $info messages with \"Assertion failed,\" mislabeling the message severity.",
+  "Description": "1. Observed Behavior: When executing the SystemVerilog $info system task, the simulator prints a log line that includes \"Assertion failed,\" which is misleading because $info should be an informational message, not an assertion failure.\n2. Verilog Feature: SystemVerilog system task $info (severity/info reporting).\n3. Phase Analysis: VVP Runtime Execution",
+  "Testcase (Verilog)": "module m;\n  initial begin\n    #1;\n    $info(\"Info print\");\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

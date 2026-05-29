@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator’s hier_block mode incorrectly reorders positional port connections in a submodule, leading to wrong pin mapping and an ASSIGNIN error.",
+  "Description": "- Observed Behavior:\n  - Compiling the provided design with Verilator in hier_block mode triggers an ASSIGNIN error: “Assigning to input/const variable: 'd'.”\n  - Debug output shows the instantiated submodule’s pins are connected in a different order than declared, causing the module’s output to drive the parent’s input port (illegal), and mapping the clock to the wrong pin.\n  - The pin order appears influenced by the signal used in the always block sensitivity list (e.g., switching posedge from iclk to d changes which pin is first).\n\n- Verilog Feature:\n  - Positional port connections in module instantiation.\n  - Verilator-specific directive “/*verilator hier_block*/” within the submodule.\n  - Always block sensitivity list (posedge).\n\n- Phase Analysis:\n  - Elaboration: The bug arises during module instantiation and port binding, where the positional port order is misinterpreted/reordered under hier_block mode, leading to incorrect net connections and the subsequent compile-time ASSIGNIN error.",
+  "Testcase (Verilog)": "module mod2 (\n    output reg q,\n    input wire d,\n    input wire iclk\n);\n    /*verilator hier_block*/\n    always @(posedge iclk) q = d;\nendmodule\n\nmodule dut (\n    output wire q,\n    input wire d,\n    input wire clk\n);\n    mod2 u_mod (q, d, clk);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

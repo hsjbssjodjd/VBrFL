@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator generates incorrect C++ scheduling for nonblocking assignments, causing wrong simulated values for a register array element.",
+  "Description": "1. Observed Behavior: The simulated value of addr[0] is incorrect. With specific input sequences, the expected progression is 0x00000000 → 0x44444444 → 0x22222222, but Verilator produces 0x00000000 → 0x33333333 → 0x22222222. Inspection of generated C++ shows that assignments associated with len updates are emitted after other addr assignments, so an earlier addr assignment (0x44444444) is incorrectly overwritten by a later one (0x33333333), violating Verilog nonblocking assignment ordering semantics.\n2. Verilog Feature: Nonblocking assignments (<=) within a single always @(posedge clk) block to the same array element (addr[0]) under multiple conditional branches, including nested if statements; indexed reg arrays.\n3. Phase Analysis: RTL Optimization (scheduling/code generation of nonblocking assignments is reordered across variables/conditions, leading to incorrect final assignment ordering).",
+  "Testcase (Verilog)": "module SRAMAXI4(\n    input  wire clk,\n    input  wire reset,\n    input  wire axi__0__aw__valid,\n    input  wire axi__0__w__valid,\n    output wire [31:0] addr_out\n);\n    reg [31:0] addr [1:0];\n    reg [7:0]  len  [1:0];\n\n    assign addr_out = addr[0];\n\n    always @(posedge clk) begin\n        if (reset) begin\n            addr[0] <= 32'h00000000;\n            len[0]  <= 8'h00;\n        end else begin\n            if (axi__0__w__valid) begin\n                addr[0] <= 32'h22222222;\n            end\n            if (axi__0__aw__valid) begin\n                addr[0] <= 32'h33333333;\n                len[0]  <= 8'hff;\n                if (axi__0__w__valid) begin\n                    addr[0] <= 32'h44444444;\n                end\n            end\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "tb.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

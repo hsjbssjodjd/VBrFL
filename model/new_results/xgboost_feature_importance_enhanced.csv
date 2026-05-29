@@ -1,0 +1,12 @@
+feature,importance
+is_backend_sim,0.15470329
+is_elab,0.12905248
+is_vpi,0.11740954
+is_ir,0.09990751
+modification_count,0.089551136
+is_compiler_core,0.07643536
+bge_similarity_max_chunk,0.07486126
+tfidf_score,0.0698567
+bge_combo,0.0671344
+bge_similarity_file_mean,0.06215507
+is_ast,0.058933333

@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly compiles a string literal passed to a SystemVerilog function as an unsigned long long constant instead of as a std::string, leading to wrong C++ code generation.",
+  "Description": "1. Observed Behavior: When a string literal is passed as an argument to a SystemVerilog class method that expects a string, the generated C++ call uses a numeric constant (e.g., 0x666f6fU for \"foo\") rather than constructing a std::string. In contrast, passing a string variable generates the correct std::string argument. This indicates incorrect type handling for string literals during code generation.\n\n2. Verilog Feature: SystemVerilog string type, string literals, class methods within a package, and function arguments of type string.\n\n3. Phase Analysis: Elaboration. The issue arises in the type resolution and code generation phase where a string literal is misinterpreted as an integral constant instead of a dynamic string, resulting in incorrect emitted C++.",
+  "Testcase (Verilog)": "package tjo_p;\n    class Tjo;\n        function automatic string broken_str_arg(input string some_string);\n            return some_string;\n        endfunction\n    endclass\nendpackage\n\nmodule issue_3547_tb;\n    initial begin\n        tjo_p::Tjo tc;\n        tc = new();\n        string bar = \"baar\";\n        $display(tc.broken_str_arg(\"foo\"));\n        $display(tc.broken_str_arg(bar));\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Begin/End imbalance (1 vs 5).",
+  "testcase_valid": false
+}

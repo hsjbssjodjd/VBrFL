@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator crashes with a segmentation fault when a SystemVerilog enum’s .next method is used inside a function that is evaluated in a localparam (constant expression).",
+  "Description": "1. Observed Behavior:\n- Compiling the code causes a segmentation fault. Under gdb, the crash occurs at V3LinkDot.cpp:1256 due to a null dereference: nodep->getChildDTypep() is null in a path involving a node named \"__Venumtab_enum_next0\".\n- The failure is triggered when a function returning enm.next is used to initialize a localparam.\n\n2. Verilog Feature:\n- SystemVerilog enumerated types and the enum iterator method .next.\n- Use of functions in constant expressions (localparam initialization), i.e., constant/const-evaluable functions.\n\n3. Phase Analysis:\n- Elaboration/linking/constant folding stage during compilation (not parsing or runtime). Specifically, the LinkDot visitor handling the dotted enum method (.next) on a value being const-evaluated for a parameter.",
+  "Testcase (Verilog)": "module t;\n  typedef enum logic {E0, E1} enm_t;\n\n  function automatic enm_t get2();\n    enm_t enm = E0;\n    return enm.next;\n  endfunction\n\n  localparam enm_t ENUM_SECOND = get2();\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3LinkDot.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

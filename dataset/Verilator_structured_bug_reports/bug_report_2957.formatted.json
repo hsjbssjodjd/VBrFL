@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator fails to compile a recursive automatic function, incorrectly classifying the function identifier as a variable and emitting a misleading error.",
+  "Description": "1. Observed Behavior: Verilator emits the error “Found definition of 'log2_f' as a VAR but expected a task/function” when compiling code that contains a recursive function calling itself, and aborts compilation.\n2. Verilog Feature: SystemVerilog automatic recursive function (self-call within a function body).\n3. Phase Analysis: Parsing (symbol resolution/name classification during parsing).",
+  "Testcase (Verilog)": "module fred;\n    function automatic int log2_f(int a);\n        if (a == 1)\n            return 0;\n        else\n            return log2_f(a/2) + 1;\n    endfunction\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

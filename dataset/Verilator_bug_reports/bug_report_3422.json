@@ -1,0 +1,6 @@
+{
+  "issue_id": "3422",
+  "url": "https://github.com/verilator/verilator/issues/3422",
+  "title": "Check develop-v5 code coverage",
+  "body": "Please look through this report and see if any new code that is uncovered (red/yellow on left) that you feel needs additional testing or otherwise to get covered.  \r\n\r\n    https://codecov.io/github/verilator/verilator/commit/599d23697dabe2da7dcd6e2cd863c1f9adec8e41\r\n\r\nNote you can run this manually locally with\r\n\r\nnodist/code_coverage\r\n\r\nthen look at the HTML files generated.  It doesn't post to codecov automatically but rather prints the command to do it.\r\n\r\nIt in general the coverage seems extremely clean (much better than I usually get first run) so perhaps you already did this.  No need to get to 100%, the src is at about 88% FWIW.\r\n"
+}

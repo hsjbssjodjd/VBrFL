@@ -1,0 +1,10 @@
+{
+  "Summary": "A continuous assignment that uses a variable (dynamic) delay with a two-tuple delay list causes an assertion failure during compilation.",
+  "Description": "1. Observed Behavior:\n   - Compiling the provided Verilog triggers an assertion failure and aborts:\n     ivl: vvp_scope.c:753: draw_delay: Assertion `ivl_expr_type(fall_exp) == IVL_EX_SIGNAL' failed.\n   - The compiler crashes (core dumped) instead of reporting a proper diagnostic.\n\n2. Verilog Feature:\n   - Continuous assignment with delay control using a two-tuple delay list, where the first delay is a variable of type time (dynamic delay) and the second is a constant (e.g., assign #(time_var, 0) o = i;).\n\n3. Phase Analysis:\n   - The failure occurs during the Icarus Verilog compilation/code generation phase (Elaboration), specifically while generating VVP code, not during VVP runtime execution.\n\n4. Additional Notes:\n   - The assertion indicates the code generator expects the fall delay expression to be a signal (dynamic) but receives a constant, leading to the crash.",
+  "Testcase (Verilog)": "module top(input i, output o);\n    time d;\n    assign #(d, 0) o = i;\n    always @* d <= 0;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "vvp_scope.c"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

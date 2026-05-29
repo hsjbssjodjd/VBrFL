@@ -1,0 +1,9 @@
+{
+  "model": "/media/oscar6/6F682A90B86D8F9F1/wkb/code/bge-m3",
+  "dimension": 1024,
+  "chunk_size": 4000,
+  "chunk_overlap": 400,
+  "emb_base_dir": "embeddings/bge_m3",
+  "bug_emb_dir": "embeddings/bge_m3/bugs",
+  "created_at": "2025-09-16T14:28:52Z"
+}

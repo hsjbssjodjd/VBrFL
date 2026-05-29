@@ -1,0 +1,8 @@
+{
+  "Summary": "The V3Fork pass generates non-deterministic C++ identifier names by hashing pointer values, leading to unstable code output across runs.",
+  "Description": "1. Observed Behavior: The generated C++ output is non-deterministic because V3Fork derives variable/identifier names from node pointer addresses using cvtToHex, which vary between runs. This causes unstable, non-reproducible builds. The suggested fix is to use V3UniqueNames::get with tree-hash-based stable identifiers.\n2. Verilog Feature: fork/join parallel blocks (Verilog concurrency constructs).\n3. Phase Analysis: RTL Optimization",
+  "Testcase (Verilog)": "module top;\n    integer a;\n    initial begin\n        fork\n            a = 1;\n            begin\n                a = 2;\n            end\n        join\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

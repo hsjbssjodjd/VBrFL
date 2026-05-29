@@ -1,0 +1,11 @@
+{
+  "Summary": "Verilator incorrectly treats a generated localparam as unsigned during generate-for unrolling, leading to a false INFINITELOOP warning on a signed for-loop comparison.",
+  "Description": "1. Observed Behavior:\n   - Running Verilator on the provided design emits:\n     - Warning-UNSIGNED: Comparison is constant due to unsigned arithmetic.\n     - Warning-INFINITELOOP: Infinite loop (condition always true).\n   - The warnings occur specifically in an instance produced by a generate-for loop and cause Verilator to exit, even though the SystemVerilog for-loop should terminate normally.\n   - The infinite loop warning is a false positive caused by incorrect signedness propagation.\n\n2. Verilog Feature:\n   - Generate-for loop with genvar.\n   - localparam defined inside the generate block and passed as a module parameter.\n   - for-loop with a signed int loop variable compared against a parameter (>=) and decremented (i--).\n   - Signed/unsigned arithmetic and comparison semantics.\n\n3. Phase Analysis:\n   - Elaboration: The issue most likely arises during generate unrolling and parameter value propagation (e.g., V3Unroll), where the localparam is marked unsigned, leading to incorrect comparison analysis and the false infinite loop detection.\n\n4. You do not need to include reproduction steps.",
+  "Testcase (Verilog)": "module top #(parameter PIPE = 4) ();\n    genvar gi;\n    generate\n        for (gi = 0; gi < PIPE; gi++) begin : G\n            localparam P_START = gi + 1;\n            localparam P_STOP  = gi;\n            sub #(.P_STOP(P_STOP)) u();  // P_START uses default 1\n        end\n    endgenerate\nendmodule\n\nmodule sub #(\n    parameter P_START = 1,\n    parameter P_STOP  = 0\n) ();\n    always @* begin\n        for (int i = P_START; i >= P_STOP; i--) begin\n            // Empty body; loop termination should be based on signed compare\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Unroll.cpp",
+    "V3Simulate.h"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "2095",
+  "url": "https://github.com/verilator/verilator/issues/2095",
+  "title": "Should report error about missing cell before a dot error",
+  "body": "I had strange error report, where I had a dotted reference to a internal signal of an instance.\r\nThe tool complained that couldn't find this signal, while the problem was that the module definition file was missing ...\r\n\r\nOnly when I removed the \"dotted\" references the tool reported the module definition was missing!"
+}

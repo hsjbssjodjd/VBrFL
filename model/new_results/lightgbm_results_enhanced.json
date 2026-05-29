@@ -1,0 +1,7 @@
+{
+  "model_name": "LightGBM",
+  "ndcg_score": 0.7923713649289834,
+  "feature_count": 11,
+  "structural_features": 6,
+  "basic_features": 5
+}

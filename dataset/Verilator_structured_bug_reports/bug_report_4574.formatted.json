@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator’s --waiver-output generates waiver entries for warnings already silenced by inline “verilator lint_off” comments, instead of only including warnings actually emitted in the current run.",
+  "Description": "1. Observed Behavior: When generating a waiver file with --waiver-output, Verilator includes entries for UNUSEDSIGNAL warnings that were already suppressed by inline lint_off comments. These warnings were not printed during the run, yet they appear in the waiver output, causing permanently ignored lints to be added to the waiver file.\n2. Verilog Feature: Unused signal declarations (wire/reg) combined with Verilator-specific inline waiver comments (“verilator lint_off” / “lint_on”).\n3. Phase Analysis: Elaboration (front-end lint analysis and warning reporting during compilation).",
+  "Testcase (Verilog)": "module top;\n    // verilator lint_off UNUSEDSIGNAL\n    wire x0;  // Unused, warning suppressed inline\n    // verilator lint_on UNUSEDSIGNAL\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

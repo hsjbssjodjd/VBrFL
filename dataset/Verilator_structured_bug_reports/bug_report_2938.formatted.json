@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator 4.202 incorrectly emits a LATCH warning for a combinational always block where a for-loop with variable part-select fully assigns an output register.",
+  "Description": "1. Observed Behavior:\n- When running verilator --lint-only -Wall on the provided module, Verilator issues a Warning-LATCH stating that a latch is inferred for signal b because not all control paths of the combinational always assign a value. However, in the case item that triggers the warning, b is fully assigned via a for-loop using variable part-selects that cover all bits, so no latch should be inferred.\n\n2. Verilog Feature:\n- SystemVerilog variable part-select [i*2+:2] inside a for-loop.\n- Replication operator {2{...}}.\n- Combinational always block (always @*).\n- case statement.\n\n3. Phase Analysis:\n- The issue arises during Elaboration/static analysis (linting), after parsing but before simulation or code generation, where Verilator analyzes combinational assignments and incorrectly determines that b is not fully assigned in one case branch.",
+  "Testcase (Verilog)": "module top (\n    input  [2:0] a,\n    input  [3:0] c,\n    output reg [7:0] b\n);\n    integer i;\n    always @* begin\n        case (a)\n            3'b001: begin\n                for (i = 0; i < 4; i = i + 1)\n                    b[i*2 +: 2] = {2{c[i]}};\n            end\n            default: b = 8'h00;\n        endcase\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

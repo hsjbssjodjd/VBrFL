@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator versions 4.022 and 4.024 exhibit a significant performance regression compared to 4.020, likely due to changes in V3Case case-statement handling that cause excessive code generation.",
+  "Description": "1. Observed Behavior: Upgrading from Verilator 4.020 to 4.022/4.024 results in approximately 30x more C++ output bytes, 10x larger compiled object size, and a 5x increase in Verilator runtime.\n2. Verilog Feature: Case statements (likely including case/casez handling).\n3. Phase Analysis: RTL Optimization (code transformation of case statements, e.g., V3Case pass), leading to code bloat during compilation/code generation rather than at parse or runtime.",
+  "Testcase (Verilog)": "module top(\n    input  [3:0] sel,\n    input  [31:0] a, b, c, d,\n    output reg [31:0] y\n);\nalways @* begin\n    casez (sel)\n        4'b1???:  y = a;\n        4'b01??:  y = b;\n        4'b001?:  y = c;\n        4'b0001:  y = d;\n        default:  y = 32'h00000000;\n    endcase\nend\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

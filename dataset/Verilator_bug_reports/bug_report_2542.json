@@ -1,0 +1,6 @@
+{
+  "issue_id": "2542",
+  "url": "https://github.com/verilator/verilator/issues/2542",
+  "title": "Build breaks with -DVL_LEAK_CHECKS",
+  "body": "```\r\n../Verilator.cpp:586:14: error: no member named 'clear' in 'V3Global'\r\n    v3Global.clear();\r\n    ~~~~~~~~ ^\r\n```\r\n\r\nVersion: 4.040\r\nFreeBSD 12.2"
+}

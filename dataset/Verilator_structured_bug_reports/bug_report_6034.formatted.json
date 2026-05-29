@@ -1,0 +1,8 @@
+{
+  "Summary": "Compiling a SystemVerilog associative array keyed by an enum causes a Verilator compile-time error: \"Node has no type.\"",
+  "Description": "1. Observed Behavior: Verilator fails with a compilation error \"Node has no type\" when an associative array uses an enum type as its key and is accessed or initialized.\n2. Verilog Feature: SystemVerilog associative arrays with enum index types; also involves enum typedefs and string values.\n3. Phase Analysis: Elaboration/type-checking during compilation (before simulation), not runtime execution.",
+  "Testcase (Verilog)": "module top;\n  typedef enum int { INITIAL, RUNNING } state_t;\n\n  // Associative array keyed by enum type\n  string state_names[state_t] = '{\n      INITIAL: \"INITIAL\",\n      RUNNING: \"RUNNING\"\n  };\n\n  state_t s;\n\n  initial begin\n    s = INITIAL;\n    if (state_names[s] != \"INITIAL\") $fatal(1, \"Mismatch\");\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

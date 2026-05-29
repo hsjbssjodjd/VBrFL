@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator crashes with an internal error in V3DfgPeephole reporting “Mismatched RHS width” when compiling a SystemVerilog inside set comparison on a signed 64-bit value.",
+  "Description": "- Observed Behavior: The compiler terminates with an internal error: “Internal Error: V3DfgPeephole.cpp:843: Mismatched RHS width” when compiling an expression using the inside operator, specifically at “if (b inside {1, 2})”.\n- Verilog Feature: SystemVerilog inside operator (set membership) applied to a signed 64-bit logic value with unsized integer literals in the set.\n- Phase Analysis: RTL Optimization. The error originates from the DFG peephole optimization pass (V3DfgPeephole), which runs after parsing and elaboration.",
+  "Testcase (Verilog)": "module top(\n    input  logic signed [63:0] b,\n    output logic               res\n);\n    always_comb begin\n        res = '0;\n        if (b inside {1, 2}) begin\n            res = 1'b1;\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3DfgPeephole.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

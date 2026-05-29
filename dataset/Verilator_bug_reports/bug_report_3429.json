@@ -1,0 +1,6 @@
+{
+  "issue_id": "3429",
+  "url": "https://github.com/verilator/verilator/issues/3429",
+  "title": "Likely incorrect scheduling on v5 with DPI exports",
+  "body": "If we have a DPI export that sets a clock (or any variable that feeds into a clock), and this is called from a DPI import that is called from SystemVerilog, it is likely mis-ordered. This is due to the partitioning in V3SchedPartition not being aware that the DPI import might call the DPI export that might set the clock. This can be fixed, but unfortunately it requires that if there are any DPI exports that set clocks, then all DPI imports are treated like they set clocks, hence we should likely:\r\n- Add a warning if such thing happens as it might hurt performance badly if there are a lot of DPI imports.\r\n- Possibly add an escape hatch attribute that can be added to denote the DPI import is safe. (Also add run-time assertions to the DPI export that it's not called from dangerous DPI imports)"
+}

@@ -1,0 +1,8 @@
+{
+  "Summary": "In Verilator 4.030, runtime VCD waveform dumping stops working compared to 4.028.",
+  "Description": "1. Observed Behavior: After upgrading from Verilator 4.028 to 4.030, VCD files are no longer produced (waveform dumping ceases), while the same design and top-level C++ harness worked in 4.028. Rolling back to 4.028 restores VCD dumping.\n2. Verilog Feature: Run-time VCD tracing via Verilator’s C++ tracing infrastructure (VM_TRACE/VerilatedVcd), not a Verilog system task.\n3. Phase Analysis: VVP Runtime Execution (simulation/runtime tracing integration and control).",
+  "Testcase (Verilog)": "module top;\n    reg clk = 0;\n    reg [3:0] cnt = 0;\n\n    always #5 clk = ~clk;\n\n    always @(posedge clk) begin\n        cnt <= cnt + 1;\n    end\n\n    initial begin\n        repeat (16) @(posedge clk);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

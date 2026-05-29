@@ -1,0 +1,6 @@
+{
+  "issue_id": "5906",
+  "url": "https://github.com/verilator/verilator/issues/5906",
+  "title": "Fix fork coroutine heap-use-after-free",
+  "body": "I get a Segmentation fault when running the attached example:\n\n        verilator --binary --top-module uart_tb uart.v fifo.v uart_tb.v\n        ./obj_dir/Vuart_tb\n        idx           0\n        idx           1\n        Segmentation fault (core dumped)\n        \nCode runs okay with iverilog:\n  \n    iverilog -g2012 uart_tb.v uart.v  fifo.v\n    ./a.out\n    idx           0\n    idx           1\n    idx           2\n    idx           3\n    idx           4\n    idx           5\n    idx           6\n    idx           7\n    idx           8\n    idx           9\n    idx          10\n    idx          11\n    idx          12\n    idx          13\n    idx          14\n    uart_tb.v:219: $finish called at 5225251000 (1ps)\n    \n> What 'verilator --version' are you using?  Did you try it with the git master version?\n\nVerilator 5.020 2024-01-01 rev (Debian 5.020-1)\nVerilator 5.035 devel rev v5.034-93-ged1e3ec4a\n\n> What OS and distribution are you using?\n\nWSL2 Ubuntu 24.04\n\n\n[verilator_segfault.tar.gz](https://github.com/user-attachments/files/19532965/verilator_segfault.tar.gz)"
+}

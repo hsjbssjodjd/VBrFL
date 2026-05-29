@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog crashes with a segmentation fault when parsing a malformed gate primitive instantiation.",
+  "Description": "1. Observed Behavior:\n   - The compiler crashes with SIGSEGV (EXC_BAD_ACCESS at address 0x8) during compilation.\n   - Stack trace shows the crash in pform_makegates, called from VLparse and pform_parse within the ivl frontend.\n\n2. Verilog Feature:\n   - Gate primitive instantiation (nand) with incomplete/invalid syntax (missing operand after a comma, followed by another gate instantiation).\n\n3. Phase Analysis:\n   - Parsing: The failure occurs in the frontend parsing phase (functions VLparse and pform_parse), specifically while handling gate primitive creation (pform_makegates) in response to a syntax error.",
+  "Testcase (Verilog)": "module d();\n    nand n2(w1,\n    nand n1(w2);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

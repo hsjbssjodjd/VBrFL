@@ -1,0 +1,12 @@
+{
+  "Summary": "Enabling --debug on develop-v5 causes an Internal Error during Verilator compilation (verilation) when processing the BlackParrot design.",
+  "Description": "- Observed Behavior: When running Verilator with --debug (and --gdbbt), the tool aborts with an Internal Error: “V3OrderGraph.h:84: Must not be null” and prints a vertex pointer, then exits with “Internal Error: Aborting since under --debug.” Without --debug, the project builds and runs successfully.\n- Verilog Feature: Not tied to a single specific construct; the failure occurs in the internal order graph machinery likely related to combinational dependency ordering (e.g., always_comb and related combinational logic analysis). Triggered specifically by debug mode.\n- Phase Analysis: RTL Optimization (internal ordering/dependency analysis during compilation, not parsing, elaboration, or runtime execution).",
+  "Testcase (Verilog)": "module top;\n    function automatic [31:0] f(input [31:0] x);\n        f = x + 1;\n    endfunction\n    logic [31:0] a, b;\n    always_comb b = f(a);\n    always_comb a = b;  // Combinational dependency cycle to exercise order graph\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3OrderGraph.h",
+    "V3Ast.cpp",
+    "V3StatsReport.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

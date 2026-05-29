@@ -1,0 +1,57 @@
+{
+  "feature_names": [
+    "modification_count",
+    "tfidf_score",
+    "bge_similarity_max_chunk",
+    "bge_similarity_file_mean",
+    "stf_has_unary_op",
+    "stf_has_binary_op",
+    "stf_has_reduction_op",
+    "stf_has_parentheses",
+    "stf_has_nested_expr",
+    "stf_has_bit_select",
+    "stf_has_part_select",
+    "stf_has_zero_width",
+    "stf_has_signed",
+    "stf_has_cast",
+    "stf_has_assign",
+    "stf_has_always",
+    "stf_has_always_comb",
+    "stf_has_initial",
+    "stf_has_generate",
+    "stf_has_param",
+    "stf_has_function",
+    "stf_has_task",
+    "stf_expr_op_count",
+    "stf_testcase_lines",
+    "bge_combo"
+  ],
+  "total_features": 25,
+  "basic_features": 4,
+  "stf_features": 20,
+  "combo_features": 1,
+  "model_results": {
+    "xgboost_ranker": {
+      "hit_at_k": {
+        "1": 0.25,
+        "3": 0.6,
+        "5": 0.75,
+        "10": 1.0
+      },
+      "mrr": 0.4686111111111111,
+      "ndcg": 0.5770109421895946,
+      "total_bugs": 20
+    },
+    "lightgbm_ranker": {
+      "hit_at_k": {
+        "1": 0.35,
+        "3": 0.6,
+        "5": 0.85,
+        "10": 0.95
+      },
+      "mrr": 0.5312121212121211,
+      "ndcg": 0.6061993212548016,
+      "total_bugs": 20
+    }
+  }
+}

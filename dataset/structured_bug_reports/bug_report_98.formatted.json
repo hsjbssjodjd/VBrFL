@@ -1,0 +1,10 @@
+{
+  "Summary": "Compiling a SystemVerilog class that extends another class triggers an elaboration-time assertion failure, causing a core dump.",
+  "Description": "1. Observed Behavior: The compiler aborts with an assertion failure and core dump when elaborating a derived SystemVerilog class. The error reported is an assertion in elab_scope.cc at line 503 while scoping the derived class (“class test extends object;”).\n2. Verilog Feature: SystemVerilog class inheritance (extends), class constructors (new), and calls to super.new in the derived class.\n3. Phase Analysis: Elaboration. The failure occurs during scope resolution/elaboration of the derived class, not during parsing or runtime.",
+  "Testcase (Verilog)": "class Base;\n  function new();\n  endfunction\nendclass\n\nclass Derived extends Base;\n  function new();\n    super.new();\n  endfunction\nendclass\n\nmodule issue_98_tb;\n  Derived d;\n  initial begin\n    d = new();\n  end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "elab_scope.cc"
+  ],
+  "last_verilog_error": "Begin/End imbalance (1 vs 7).",
+  "testcase_valid": false
+}

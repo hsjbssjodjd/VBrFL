@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator incorrectly rejects using interface member dotted references inside a localparam constant expression (e.g., $bits of concatenated interface signals), reporting an error about parameter-resolved constants.",
+  "Description": "- Observed Behavior: Compilation fails with the error: \"Parameter-resolved constants must not use dotted references\" when a localparam uses $bits on a concatenation of interface signals accessed via dotted references (e.g., my_intf.signal1).\n- Verilog Feature: SystemVerilog interfaces with member access (dotted references) used within a constant expression for a localparam, involving the $bits system function and concatenation.\n- Phase Analysis: Elaboration (parameter resolution/constant evaluation) phase is where the restriction is enforced and the error is emitted.",
+  "Testcase (Verilog)": "interface intf;\n    logic [3:0] a;\n    logic [7:0] b;\nendinterface\n\nmodule m (intf my_intf);\n    localparam int MY_WIDTH = $bits({my_intf.a, my_intf.b});\nendmodule\n\nmodule top;\n    intf i();\n    m u(i);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

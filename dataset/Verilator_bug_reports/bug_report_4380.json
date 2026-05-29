@@ -1,0 +1,6 @@
+{
+  "issue_id": "4380",
+  "url": "https://github.com/verilator/verilator/issues/4380",
+  "title": "wrong config header in configure.ac",
+  "body": "When running `autoreconf`, `src/config_build.h.in` gets overwritten by `autoheader` with an unrelated config header, because `src/config_build.h` is in `AC_CONFIG_HEADERS`.\r\nFound while updating Nixpkgs (NixOS) package for v5.012.\r\n\r\nhttps://www.gnu.org/savannah-checkouts/gnu/autoconf/manual/autoconf-2.71/html_node/Configuration-Headers.html"
+}

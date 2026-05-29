@@ -1,0 +1,10 @@
+{
+  "Summary": "Passing a package-typed struct literal to a parameter causes an internal error during width elaboration.",
+  "Description": "1. Observed Behavior: Verilator emits an internal error “Adding to non-empty, non-list op1” at V3Ast.cpp:418 while processing a PATTERN node. This occurs in WidthVisitor::visit(AstPin*) during a call to patternp->childDTypep(setDtp), where the node already has an m_op1p (a REFDTYPE), leading to the assertion.\n2. Verilog Feature: SystemVerilog package typedef of a packed struct, with a struct literal cast (type’{ ... }) used in a named parameter connection (e.g., .struct_param(Some_pkg::struct_t'{ ... })).\n3. Phase Analysis: Elaboration phase (specifically width/type propagation via WidthVisitor), not parsing or runtime execution.",
+  "Testcase (Verilog)": "package Some_pkg;\n  typedef struct packed {\n    logic [3:0] a;\n    logic       b;\n  } struct_t;\nendpackage\n\nmodule child #(parameter Some_pkg::struct_t struct_param = '{a:4'h0, b:1'b0})();\nendmodule\n\nmodule top;\n  import Some_pkg::*;\n  child #(\n    .struct_param(Some_pkg::struct_t'{\n      a: 4'hA,\n      b: 1'b1\n    })\n  ) u ();\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Ast.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

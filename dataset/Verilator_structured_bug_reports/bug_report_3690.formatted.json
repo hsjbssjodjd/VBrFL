@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator’s VPI occasionally returns hierarchical scope names containing an unexpected “__PVT__” segment, causing mismatches with VCD signal paths.",
+  "Description": "1. Observed Behavior: When running Verilator with the --vpi option, some VPI-reported hierarchical names include an erroneous “__PVT__” in the middle of the scope path, which does not match the corresponding VCD signal name. Example mismatch: VCD path “V/laneVec_7/vrf/write_valid” vs VPI path “TOP.V.__PVT__laneVec_7.vrf.write_valid”.\n2. Verilog Feature: VPI hierarchical name resolution for modules and signals (nested module instances and internal signals).\n3. Phase Analysis: Elaboration/code emission phase (symbol naming during AST traversal for inlined nodes), specifically in the C++ emitter (V3EmitCSyms) where scope names are constructed; suspected incorrect use of scopep()->name() instead of scopep()->shortName().",
+  "Testcase (Verilog)": "module vrf;\n    localparam [0:0] begin0 = 1'b0;\n    reg write_valid;\n    initial write_valid = 1'b0;\n    initial #1 write_valid = 1'b1;\nendmodule\n\nmodule laneVec_mod;\n    localparam [0:0] begin1 = 1'b0;\n    vrf vrf();\nendmodule\n\nmodule V;\n    localparam [0:0] begin2 = 1'b0;\n    laneVec_mod laneVec_7();\nendmodule\n\nmodule TOP;\n    localparam [0:0] begin3 = 1'b0;\n    V V();\nendmodule\n\nmodule issue_3690_tb;\n    localparam [0:0] begin4 = 1'b0;\n    TOP TOP();\n    initial #2 $finish;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "src/V3EmitCSyms.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

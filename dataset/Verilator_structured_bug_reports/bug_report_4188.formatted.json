@@ -1,0 +1,15 @@
+{
+  "Summary": "Verilator’s code generation for struct-to-string (VL_TO_STRING) incorrectly calls VL_TO_STRING_W without the required width argument, causing a C++ compile error in the generated code.",
+  "Description": "- Observed Behavior: During host C++ compilation of Verilator-generated sources, g++ reports errors indicating an invalid conversion and too few arguments when calling VL_TO_STRING_W. The generated code calls VL_TO_STRING_W on a wide (VlWide<N>) field without passing the required width (words) parameter, e.g., VL_TO_STRING_W(obj.__PVT__next) instead of VL_TO_STRING_W(words, obj.__PVT__next). This yields errors such as “invalid user-defined conversion from 'const VlWide<8>' to 'int'” and “too few arguments to function 'std::string VL_TO_STRING_W(int, WDataInP)'”.\n- Verilog Feature: SystemVerilog unpacked structs (potentially nested) containing wide packed logic vectors; printing/formatting of aggregates (e.g., $display with %p) that triggers generation of a struct-to-string helper.\n- Phase Analysis: Elaboration (code generation/C++ emission). The issue manifests when compiling the generated C++ after Verilator produces incorrect calls, not at runtime.",
+  "Testcase (Verilog)": "module top;\n    typedef struct {\n        logic [255:0] next;  // Wide packed vector to trigger VL_TO_STRING_W\n    } inner_t;\n\n    typedef struct {\n        inner_t s;  // Nested struct member\n    } outer_t;\n\n    outer_t v;\n\n    initial begin\n        v.s.next = 256'h1;\n        // Printing a struct triggers generation of a to-string helper\n        $display(\"%p\", v);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vtop__ALL.cpp",
+    "Vtop_acrp__DepSet_h3e320eb0__0.cpp",
+    "Vtop.h",
+    "Vtop.cpp",
+    "/usr/local/share/verilator/include/verilated.h",
+    "/usr/local/share/verilator/include/verilated_types.h"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

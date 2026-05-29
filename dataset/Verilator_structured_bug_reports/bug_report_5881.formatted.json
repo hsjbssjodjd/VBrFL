@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator returns 0 instead of -1 when $fscanf attempts to read at end-of-file, causing incorrect EOF detection during simulation.",
+  "Description": "1. Observed Behavior: When reading past the end of a file using $fscanf, Verilator returns 0 rather than the expected -1 for EOF. This leads the testbench to report \"Not EOF\" and produce an error, whereas other simulators (e.g., VCS) return -1 and the test passes.\n2. Verilog Feature: SystemVerilog file I/O system tasks, specifically $fopen and $fscanf with \"%s\" and \"%d\" format specifiers, and EOF return semantics.\n3. Phase Analysis: VVP Runtime Execution",
+  "Testcase (Verilog)": "module top;\n    int fd, r, idx, cnt;\n    reg [8*8:1] fname;\n    initial begin\n        fd = $fopen(\"cfg.txt\", \"r\");\n        r = $fscanf(fd, \"%s\", fname);\n        r = $fscanf(fd, \"%d\", idx);\n        r = $fscanf(fd, \"%d\", cnt);\n        r = $fscanf(fd, \"%s\", fname);  // attempt read at EOF\n        if (r == -1) $display(\"EOF\"); else $error(\"Not EOF: r=%0d\", r);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,11 @@
+{
+  "Summary": "Verilator generates invalid C++ code when a packed signal is connected to an unpacked array port (or vice versa), causing the C++ compilation to fail with pointer vs. integer shift operator errors.",
+  "Description": "1. Observed Behavior:\n   - After Verilating the design, the C++ compilation fails with errors like “invalid operands to binary expression ('IData*' and 'unsigned int')” at shift operations (>> 7U) in generated files (e.g., Vfft.cpp). This indicates Verilator produced C++ code that attempts to shift a pointer instead of an integer due to a type mismatch.\n   - The issue appears after adding specific module instances that involve mismatched packed/unpacked port connections.\n\n2. Verilog Feature:\n   - SystemVerilog packed vs. unpacked arrays and port connections (assigning/connecting a packed vector to an unpacked array port or an unpacked array to a packed vector port).\n\n3. Phase Analysis:\n   - Elaboration: The bug manifests during Verilator’s elaboration/code generation phase, which emits incorrect C++ types; the failure is then caught by the downstream C++ compiler.",
+  "Testcase (Verilog)": "module child(input logic [31:0] a, output logic [31:0] y);\n    // Using 'a' in a shift makes the generated C++ expect a scalar (IData),\n    // but passing an unpacked array causes Verilator to generate a pointer.\n    assign y = a >> 7;\nendmodule\n\nmodule top;\n    // Unpacked array of 4 bytes (unpacked -> pointer in generated C++).\n    logic [7:0] arr [4];\n    logic [31:0] y;\n    // Mismatched connection: unpacked array connected to a packed scalar port.\n    // Verilator should reject this, but instead generates bad C++ (pointer >> 7).\n    child u(.a(arr), .y(y));\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vfft__ALLcls.cpp",
+    "Vfft.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

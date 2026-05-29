@@ -1,0 +1,6 @@
+{
+  "issue_id": "4636",
+  "url": "https://github.com/verilator/verilator/issues/4636",
+  "title": "Uninitialized used variables in V3Fork",
+  "body": "I think this is another one for you @kboronski-ant please. These variables are uninitialized but used:\r\nhttps://github.com/verilator/verilator/blob/a5951babfc2687b42c495406a8d2afe31eb84661/src/V3Fork.cpp#L273-L274\r\n\r\nOutput is still not deterministic because of these I think (see #4635 if it helps)"
+}

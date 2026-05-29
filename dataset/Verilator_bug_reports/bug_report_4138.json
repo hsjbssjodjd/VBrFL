@@ -1,0 +1,51 @@
+{
+  "issue_id": "4138",
+  "url": "https://github.com/verilator/verilator/issues/4138",
+  "title": "Support inside expressions with strings and doubles",
+  "body": "This issue can manifest in several ways. For example
+
+task foo(string s);
+  if (s inside {"RW", "WO"})
+    $display("string: %s", s);
+endtask
+
+module t();
+  foo("ABC");
+endmodule
+will compile, but the simulation output will be incorrect:
+
+string: ABC
+However, when the task is moved into a class, like so:
+
+class Bar;
+  task foo(string s);
+    if (s inside {"RW", "WO"})
+      $display("string: %s", s);
+  endtask
+endclass
+this will no longer compile, leaving a lengthy set of errors, starting with:
+
+Vt_inside_nonint___024unit__03a__03aBar__Vclpkg__DepSet_hdd08c3fc__0.cpp:13:33: error: no match for ‘operator==’ (operand types are ‘long long unsigned int’ and ‘std::string’ {aka ‘std::__cxx11::basic_string<char>’})
+   13 |     if (VL_UNLIKELY(((0x5257ULL == s) | (0x574fULL
+      |                       ~~~~~~~~~ ^~ ~
+      |                       |            |
+      |                       |            std::string {aka std::__cxx11::basic_string<char>}
+      |                       long long unsigned int
+It's even more straightforward with reals:
+
+task foo(real d);
+  if (d inside {0.0, 1.0})
+    $display("string: %f", d);
+endtask
+results in:
+
+%Warning-REALCVT: test_regress/t/t_inside_nonint.v:2:7: Implicit conversion of real to integer
+-node: VARREF 0x55e39fb81f90 {d2ah} @dt=0x55e39fba2880@(d)  d pkg=0x55e39fba37c0 [RV] <- VAR 0x55e39fba2950 {d1ap} @dt=0x55e39fba2880@(d)  d INPUT [FUNC] PORT
+    2 |   if (d inside {0.0, 1.0})
+      |       ^
+                  ... For warning description see https://verilator.org/warn/REALCVT?v=5.009
+                  ... Use "/* verilator lint_off REALCVT */" and lint_on around source to disable this message.
+After looking into the code, I found out that the logic for inside statement assumes that it is dealing with logic values. Interestingly enough, this doesn't always result in any reported error. The reason seems to be that string literals are treated as logic vectors which eventually get casted if there's a need to do so. I guess that in the first example, the s string got constified before it gets compared with the literals which ended up removing the type mismatch. It is puzzling however, that the expression evaluated to 1'b1, so I 'm not sure about this explanation.
+Verilator version: 84a4693
+OS: Gentoo Linux (x86_64)"
+}

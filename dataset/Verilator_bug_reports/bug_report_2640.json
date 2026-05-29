@@ -1,0 +1,6 @@
+{
+  "issue_id": "2640",
+  "url": "https://github.com/verilator/verilator/issues/2640",
+  "title": "Internal error from verilator using split_var",
+  "body": "bin/verilator --version\r\nVerilator 4.103 devel rev v4.102-73-g8664aac2\r\n\r\nbin/verilator --lint-only foo.sv\r\n%Error: Verilator internal fault, sorry. Suggest trying --debug --gdbbt\r\n%Error: Command Failed verilator_bin --lint-only foo.sv\r\n\r\nfoo.sv is attached.\r\n\r\nHappy to fix with assistance.\r\n\r\n\r\n\r\n"
+}

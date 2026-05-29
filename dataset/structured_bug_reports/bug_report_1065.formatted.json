@@ -1,0 +1,8 @@
+{
+  "Summary": "VVP runtime initializes undriven nets incorrectly at time zero, leading to wrong simulation values.",
+  "Description": "1. Observed Behavior: Undriven nets come up with incorrect initial values during simulation (e.g., appearing as 0 or x instead of z, and tri0/tri1 not honoring their default pull values), causing incorrect simulation results at time zero.\n2. Verilog Feature: Net initialization semantics for undriven nets (wire/tri default to z; tri0 defaults to 0; tri1 defaults to 1).\n3. Phase Analysis: VVP Runtime Execution.",
+  "Testcase (Verilog)": "module top;\n    wire w;   // undriven wire should be 'z'\n    tri0 t0;  // undriven tri0 should be '0'\n    tri1 t1;  // undriven tri1 should be '1'\n\n    initial begin\n        $display(\"w=%b t0=%b t1=%b\", w, t0, t1);\n        if (w !== 1'bz)  $display(\"BUG: w != z\");\n        if (t0 !== 1'b0) $display(\"BUG: t0 != 0\");\n        if (t1 !== 1'b1) $display(\"BUG: t1 != 1\");\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

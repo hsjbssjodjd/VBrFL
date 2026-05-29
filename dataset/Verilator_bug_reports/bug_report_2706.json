@@ -1,0 +1,6 @@
+{
+  "issue_id": "2706",
+  "url": "https://github.com/verilator/verilator/issues/2706",
+  "title": "VPI doesn't free handles by IEEE rules",
+  "body": "IEEE says that vpi_scan() releases iterator handles. There are also other release rules that probably aren't properly followed.\r\n\r\nFound by and blocks #2703.\r\n"
+}

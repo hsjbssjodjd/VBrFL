@@ -1,0 +1,10 @@
+{
+  "Summary": "Icarus Verilog crashes with an assertion failure during elaboration when applying a reduction OR to a field of a packed union inside a packed struct.",
+  "Description": "1. Observed Behavior: Compiling the provided SystemVerilog code with iverilog -g2012 aborts with an assertion failure: \"assert: elab_expr.cc:6330: failed assertion expr_type_ != IVL_VT_NO_TYPE\". The crash occurs when using a reduction OR operator on a selected field (inp.u.a) within a packed union nested inside a packed struct. Workarounds like \"| (inp.u.a | 0)\" or using a packed union without the enclosing packed struct do not trigger the crash.\n2. Verilog Feature: SystemVerilog packed struct containing a packed union, field selection, and the unary reduction OR operator applied to a packed logic vector.\n3. Phase Analysis: Elaboration phase (the assertion is in elab_expr.cc, indicating an internal type resolution/elaboration issue rather than parsing or runtime execution).",
+  "Testcase (Verilog)": "typedef struct packed {\n    union packed {\n        logic [2:0] a;\n        logic [2:0] b;\n    } u;\n} s1;\n\nmodule top(input s1 inp, output logic out);\n    assign out = | inp.u.a;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "elab_expr.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

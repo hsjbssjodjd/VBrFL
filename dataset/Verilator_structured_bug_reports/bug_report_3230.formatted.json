@@ -1,0 +1,8 @@
+{
+  "Summary": "Break inside a SystemVerilog foreach over a multidimensional array does not exit the entire foreach loop, leading to incorrect iteration behavior.",
+  "Description": "1. Observed Behavior: When using break within a foreach(a[i,j]) loop over a two-dimensional array, the simulator prints multiple iterations (e.g., \"0,0 1,0 2,0\") instead of stopping after the first iteration (\"0,0\"). This indicates that break only exits the innermost dimension’s iteration rather than the entire foreach loop.\n2. Verilog Feature: SystemVerilog foreach loop over multidimensional arrays and the break statement within the foreach block.\n3. Phase Analysis: VVP Runtime Execution",
+  "Testcase (Verilog)": "module top;\n  int a[3][2];\n  initial begin\n    foreach (a[i, j]) begin\n      $display(\"%0d,%0d\", i, j);\n      break;\n    end\n    $finish;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

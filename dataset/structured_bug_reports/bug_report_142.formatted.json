@@ -1,0 +1,10 @@
+{
+  "Summary": "Icarus Verilog crashes with an assertion when a parameter initialized via a ternary expression references an undefined parameter, instead of reporting a proper binding error.",
+  "Description": "1. Observed Behavior:\n   - Compiling a module where a parameter is defined using a ternary expression that references an undefined parameter causes an assertion failure and abort:\n     - Error: \"t.v:8: assert: elab_expr.cc:5688: failed assertion tru_type == fal_type\"\n     - The compiler aborts instead of emitting a clear diagnostic about the undefined parameter.\n   - When the same undefined parameter is used without a ternary expression (e.g., parameter x = b;), a clear error is emitted: \"Unable to bind parameter `b' in `test'\".\n\n2. Verilog Feature:\n   - Parameter declaration and initialization using a constant expression.\n   - Conditional (ternary) operator ? : within a parameter expression.\n   - Handling of undefined parameter references.\n\n3. Phase Analysis:\n   - Elaboration: The failure occurs during expression elaboration/type resolution for the ternary operator in parameter initialization, as indicated by the assertion in elab_expr.cc and the nature of parameter binding.",
+  "Testcase (Verilog)": "module top;\n    parameter y = 1;\n    parameter a = 0;\n    //parameter b = 1; // intentionally undefined\n    parameter x = y ? a : b;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "elab_expr.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

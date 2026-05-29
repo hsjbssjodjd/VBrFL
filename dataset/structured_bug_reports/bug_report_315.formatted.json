@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog ignores specify path delays when the destination net is driven by a conditional (ternary) continuous assignment, resulting in instantaneous signal changes instead of the specified delays.",
+  "Description": "1. Observed Behavior: Path delays defined in a specify block are applied correctly for direct assignments (e.g., assign C = A), but are ignored when the destination is driven via a conditional (ternary) operator in a continuous assignment (e.g., assign B = nOE ? ... : dir ? A : ...). As a result, signals propagate with 0 delay instead of the specified delay values, even though other simulators honor these delays.\n\n2. Verilog Feature: The issue involves specify path delays (module path declarations in a specify/endspecify block) interacting with conditional (ternary) operators in continuous assignments, often with tri-state ('z') behavior on inout/tri nets.\n\n3. Phase Analysis: Elaboration — the compilation phase likely fails to attach or translate the specify path delays to the generated netlist for conditional continuous assignments, leading to the runtime ignoring those paths.",
+  "Testcase (Verilog)": "`timescale 1ns/1ns\n\nmodule dut(input a, input en, output y);\n  specify\n    (a *> y) = 10;\n  endspecify\n  assign y = en ? a : 1'bz;  // Conditional continuous assignment\nendmodule\n\nmodule tb;\n  reg a, en;\n  wire y;\n  dut u(.a(a), .en(en), .y(y));\n  integer t;\n  initial begin\n    en = 1;\n    a  = 0;\n    #1;\n    t = $time;\n    a = 1;\n    wait (y === 1'b1);\n    $display(\"delta=%0d\", $time - t); // Expected >=10ns, observed 0ns\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "4418",
+  "url": "https://github.com/verilator/verilator/issues/4418",
+  "title": "Vfork duplicate functions",
+  "body": "Debugging #4416 lead me to add an assertion to V3Broken to look for duplicate functions.\r\n\r\nIn master, turn this on by removing this if statement in V3Broken.cpp:\r\n\r\n        if (false) { // bug4118\r\n\r\nThen running regressions:\r\n\r\n    t/t_timing_sched.v:10:19: ../V3Broken.cpp:288: Duplicate cfunc name: '__Vfork_1__0'\r\n\r\nAs #4416 noticed this may go unnoticed unless using cmake (unless the above assertion is on), so this is a real potential problem not just an assertion issue.\r\n\r\n@RRozak I think you were last in there for #4295, mind taking a look when get a chance?\r\n\r\n"
+}

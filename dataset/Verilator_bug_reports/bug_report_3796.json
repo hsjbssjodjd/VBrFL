@@ -1,0 +1,6 @@
+{
+  "issue_id": "3796",
+  "url": "https://github.com/verilator/verilator/issues/3796",
+  "title": "lint_off -rule EOFNEWLINE doesen't work in .vlt files",
+  "body": "Test case here: https://github.com/verilator/verilator/pull/3794\r\n\r\nAdding lint_off -rule EOFNEWLINE doesn't actually turn this warning off"
+}

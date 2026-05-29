@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator 4.200 crashes with an internal error “Only true is set in Xor tree” during coverage-enabled compilation when optimizing a reduction XOR on a small vector extracted from a concatenation and packed array slice.",
+  "Description": "1. Observed Behavior: Compilation with --coverage fails with an internal error: “Only true is set in Xor tree,” pointing to V3Const.cpp:116, when processing a module that performs a reduction XOR (^grp) updated via a nonblocking assignment inside an always_ff block.\n2. Verilog Feature: SystemVerilog reduction XOR operator applied to a 4-bit vector built from selected bits of a 33-bit input; the 33-bit input itself is constructed via concatenation of a constant bit with a slice from a 2D packed array.\n3. Phase Analysis: RTL Optimization phase (bit operation tree/constant folding), triggered during coverage instrumentation and expression optimization, leads to the internal error.",
+  "Testcase (Verilog)": "module ecc_check_pipe (\n    input  logic        clk,\n    input  logic        bank_rd_m3,\n    input  logic [32:0] data_i,\n    output logic        ecc_err_o\n);\n    logic [3:0] grp;\n    always_comb grp = {data_i[0], data_i[2], data_i[4], data_i[7]};\n    always_ff @(posedge clk) if (bank_rd_m3) ecc_err_o <= ^grp;\nendmodule\n\nmodule twocounter (\n    input  logic               clk,\n    input  logic               bank_rd_vec_m3,\n    input  logic [1:0][38:0]   bank_rdata_synd_vec_m3\n);\n    logic bank_ecc_err_vec_m4;\n    ecc_check_pipe u_bank_data_ecc_check(\n        .clk       (clk),\n        .bank_rd_m3(bank_rd_vec_m3),\n        .data_i    ({1'b0, bank_rdata_synd_vec_m3[0][31:0]}),\n        .ecc_err_o (bank_ecc_err_vec_m4)\n    );\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Const.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

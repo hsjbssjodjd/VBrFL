@@ -1,0 +1,6 @@
+{
+  "issue_id": "2662",
+  "url": "https://github.com/verilator/verilator/issues/2662",
+  "title": "Support hashing signals to establish initial values",
+  "body": "Thought this was the cause of confusion in #2661 but was not.\r\n\r\nCurrently for initial randomization Verilator repeatedly calls the random number generator to determine the initial values of signals.  If that signal list changes due to optimization or a design change this will introduce large disruptions in all of the random values.\r\n\r\nWe should instead use the hierarchical name of the signal to create a hashed value, then randomize the signal based on that hash off from a single whole-design seed.  This way each signal will be randomized consistently based on itself and adding/removing/renaming signals will only change randomization of those signals.\r\n\r\nTo give credit, this technique was invented and patented by IBM, but has long since expired."
+}

@@ -1,0 +1,6 @@
+{
+  "issue_id": "346",
+  "url": "https://github.com/steveicarus/iverilog/issues/346",
+  "title": "Buffer overflow in ivl",
+  "body": "There are many buffer overflows in the stack in the IVL binary. \r\nFor example:\r\n\r\ndraw_vpi.c:492\r\n\r\n\t    char call_string[1024];\r\n\t    sprintf(call_string, \"    %s %u %u \\\"%s\\\"\", comma ....);\r\n\r\nThis will overflow the stack with a task name if the name is over 1024 bytes.\r\nThere are many more bugs like this in that source file as sprintf() should be replaced with snprintf() and many buffer lengths are unchecked. A malicious user could get code execution in the context of the compiler using a malicious verilog file.\r\n"
+}

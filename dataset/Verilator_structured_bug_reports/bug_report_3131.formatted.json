@@ -1,0 +1,10 @@
+{
+  "Summary": "An optimization removes a side-effecting $value$plusargs call when used as the condition of an empty if statement, causing incorrect simulation output.",
+  "Description": "1. Observed Behavior:\n   - Running the design with +kuku=5 prints kuku=0 instead of 5.\n   - When the if condition is followed by an empty statement (a bare semicolon), Verilator appears to eliminate the $value$plusargs call, so the variable 'kuku' is never updated.\n   - If the if condition is followed by a non-empty statement (e.g., $display), the value is correctly picked up.\n\n2. Verilog Feature:\n   - Use of the system function $value$plusargs(\"kuku=%d\", kuku) inside an if condition, specifically with an empty if body.\n   - Reliance on side effects (writing to 'kuku') of $value$plusargs.\n\n3. Phase Analysis:\n   - RTL Optimization: The issue most likely arises during optimization (dead code elimination or conditional simplification), where the condition expression of an empty if is treated as having no side effects and is removed, incorrectly dropping the call to $value$plusargs.\n\n4. Additional Context:\n   - Reported with Verilator version 4.110.",
+  "Testcase (Verilog)": "module top;\n    int kuku;\n    initial begin\n        if ($value$plusargs(\"kuku=%d\", kuku));\n        $display(\"kuku=%0d\", kuku);\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "sim_main.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

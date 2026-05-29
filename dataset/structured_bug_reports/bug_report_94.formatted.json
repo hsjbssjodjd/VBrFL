@@ -1,0 +1,8 @@
+{
+  "Summary": "The compiler reports a syntax error when using a parameter to specify a size cast in an assignment (WIDTH'(expr)), even though the same cast with a numeric constant (e.g., 32'(expr)) is accepted.",
+  "Description": "1. Observed Behavior:\n   - Compiling a module that uses a parameter in a size cast on the right-hand side of an assignment (WIDTH'(din + 1)) produces a syntax error and a malformed statement error at that line.\n   - Replacing the parameter with a numeric constant (e.g., 32'(din + 1)) compiles without error.\n\n2. Verilog Feature:\n   - SystemVerilog size/type casting of an expression using the quote syntax on the RHS of an assignment, specifically attempting to use a parameter as the size specifier (WIDTH'(expr)).\n\n3. Phase Analysis:\n   - Parsing. The error is a syntax error reported at the source line containing the cast, indicating the parser rejects the parameter in this cast context.",
+  "Testcase (Verilog)": "module top;\n  parameter WIDTH = 32;\n  wire  [WIDTH-1:0] din;\n  reg   [WIDTH-1:0] dout;\n  always @* begin\n    dout = WIDTH'(din + 1);\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

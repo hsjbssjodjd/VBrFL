@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator crashes with an internal error when compiling a replication operator that uses a negative count, indicating an uninitialized numeric type access.",
+  "Description": "1. Observed Behavior: The compiler terminates with “Internal Error: ../V3Number.h:196: ‘num’ member accessed when data type is UNINITIALIZED”.\n2. Verilog Feature: The replication operator (concatenation replication) with a negative count (e.g., {-1{...}}), evaluated as a constant expression.\n3. Phase Analysis: Elaboration (constant folding and width evaluation during compile-time).",
+  "Testcase (Verilog)": "module top;\n    wire [7:0] y;\n    assign y = {-1{1'b1}};\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Number.h"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

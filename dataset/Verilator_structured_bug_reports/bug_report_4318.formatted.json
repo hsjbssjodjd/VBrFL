@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator generates C++ with a duplicate variable declaration when a SystemVerilog class task contains multiple posedge event controls on a virtual interface signal, causing a C++ compilation error.",
+  "Description": "1. Observed Behavior: The generated C++ code fails to compile with “redeclaration of ‘CData __Vtrigprevexpr_...’” in the function emitted for the class task, triggered by having two identical event controls “@(posedge vif.clk)” in the same task.\n2. Verilog Feature: SystemVerilog class with a virtual interface field and event controls using posedge on an interface signal.\n3. Phase Analysis: Elaboration/Code Generation (the error arises in the C++ emitted by Verilator, during the host compiler step rather than during parsing or runtime execution).",
+  "Testcase (Verilog)": "interface if_1;\n  bit clk;\nendinterface\n\nclass drv_c;\n  virtual if_1 vif;\n  task run();\n    @(posedge vif.clk);\n    @(posedge vif.clk);\n  endtask\nendclass\n\nmodule issue_4318_tb;\n  if_1 u_if_1();\n  drv_c d_0;\n  initial begin\n    u_if_1.clk = 0;\n    d_0 = new();\n    d_0.vif = u_if_1;\n    d_0.run();\n  end\n  always #1 u_if_1.clk = ~u_if_1.clk;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "Vclk_blk___024unit__03a__03adrv_c__Vclpkg__DepSet_h69446cda__0.cpp"
+  ],
+  "last_verilog_error": "Begin/End imbalance (1 vs 5).",
+  "testcase_valid": false
+}

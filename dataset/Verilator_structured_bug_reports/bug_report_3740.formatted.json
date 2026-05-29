@@ -1,0 +1,12 @@
+{
+  "Summary": "Verilator crashes with an internal fault during lint when a variable is both procedurally and continuously assigned.",
+  "Description": "1. Observed Behavior: Running verilator --lint-only on the provided SystemVerilog code causes an internal fault, reporting “Broken link in node” and aborting, rather than producing a normal diagnostic.\n2. Verilog Feature: A logic variable is assigned in a procedural initial block and also driven by a continuous assign (illegal multiple drivers on the same variable).\n3. Phase Analysis: RTL Optimization. The debug output indicates the failure occurs during the DFG optimization and subsequent broken-link checking (V3Ast/V3Broken passes), not during parsing or elaboration.",
+  "Testcase (Verilog)": "module top;\n    logic a, b;\n    initial a = 1'b0;\n    assign a = b;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Ast.cpp",
+    "V3Broken.cpp",
+    "V3AstNodes.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

@@ -1,0 +1,10 @@
+{
+  "Summary": "Icarus Verilog crashes with an assertion failure when using an indexed part-select ([base+:width]) on a 2D packed array.",
+  "Description": "- Observed Behavior: Compilation aborts with an assertion failure: \"netlist.cc:822: failed assertion indices.size()+1 == packed_dims().size()\".\n- Verilog Feature: SystemVerilog 2D packed arrays combined with indexed part-select syntax ([base+:width]), e.g., arr[2+:2].\n- Phase Analysis: Elaboration phase (netlist construction), as indicated by the assertion originating from netlist.cc.",
+  "Testcase (Verilog)": "module top;\n    wire [3:0][2:0] arr;\n    assign arr[2+:2] = 1;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "netlist.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

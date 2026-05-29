@@ -1,0 +1,14 @@
+{
+  "Summary": "Verilator crashes with an internal error when compiling a SystemVerilog class constructor that calls super.new, due to a missing data type on a NEW node.",
+  "Description": "1. Observed Behavior:\n   - Compilation intermittently aborts with an internal error:\n     \"V3Broken.cpp:186: No dtype on node with hasDType(): NEW 'new'\", pointing to a super.new(name) call in a class constructor.\n   - The logs show activity in width and constant folding passes (V3Width::widthCommit, V3Const::constifyAllLive) before the crash, and the tool aborts under --debug.\n\n2. Verilog Feature:\n   - SystemVerilog class-based OOP:\n     - Class inheritance\n     - Constructor methods (new)\n     - Calling the base class constructor via super.new\n     - Code organized within a package\n\n3. Phase Analysis:\n   - RTL Optimization: The error occurs after parsing, during internal optimization/analysis passes (width computation and constant propagation), as indicated by V3Width and V3Const logging, and V3Broken reporting the missing dtype on a NEW AST node.\n\n4. You do not need to include reproduction steps.",
+  "Testcase (Verilog)": "package p;\n  class base;\n    function new(string name = \"\");\n    endfunction\n  endclass\n\n  class child extends base;\n    function new(string name = \"\");\n      super.new(name);\n    endfunction\n  endclass\nendpackage\n\nmodule issue_4147_tb;\n  import p::*;\n  child c = new(\"test\");\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Ast.cpp",
+    "V3Width.cpp",
+    "V3Const.cpp",
+    "V3Broken.cpp",
+    "V3StatsReport.cpp"
+  ],
+  "last_verilog_error": "Begin/End imbalance (0 vs 7).",
+  "testcase_valid": false
+}

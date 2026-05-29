@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator 4.035 crashes with a segmentation fault and emits compile errors when processing SystemVerilog pre/post increment/decrement (++/--) constructs used in the Ariane project.",
+  "Description": "1. Observed Behavior:\n   - During make verilate on the Ariane project, Verilator terminates with “Segmentation fault (core dumped) %Error: Command Failed”.\n   - Numerous warnings appear prior to the crash, but the critical failure is a segmentation fault during compilation.\n   - The issue title indicates the crash is associated with the use of increment/decrement operators (++ and --), leading to both a segmentation fault and compile errors.\n\n2. Verilog Feature:\n   - SystemVerilog pre-increment and post-increment/decrement operators (++ and --), particularly when applied to variables and array indices/elements.\n\n3. Phase Analysis:\n   - The failure occurs during Verilator’s compile flow (not at runtime), most likely in the Elaboration phase (front-end AST processing or transformation of ++/-- operations), after successful parsing of SystemVerilog syntax and before code generation/simulation.",
+  "Testcase (Verilog)": "module top;\n    logic [7:0] mem [0:3];\n    int idx;\n    initial begin\n        idx = 0;\n        mem[0] = 8'h11;\n        mem[1] = 8'h22;\n        mem[2] = 8'h33;\n        mem[3] = 8'h44;\n        mem[idx++] = mem[++idx];  // Mix of post-increment and pre-increment on same variable\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

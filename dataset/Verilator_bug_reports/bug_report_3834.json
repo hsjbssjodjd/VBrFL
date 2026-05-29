@@ -1,0 +1,6 @@
+{
+  "issue_id": "3834",
+  "url": "https://github.com/verilator/verilator/issues/3834",
+  "title": "Memory leak in V3Sched __VactTriggered",
+  "body": "@gezalore if you get a chance.\r\n\r\nRunning with VL_LEAK_CHECKS (comment in line in src/Makefile_obj) the t/t_EXAMPLE.pl test and most others fail with\r\n\r\n    - V3Ast.cpp:1123:     Dumping obj_vlt/t_EXAMPLE/Vt_EXAMPLE_058_sched.tree\r\n    %Error: LeakedNode: VARREF 0x555556e0a900 <e3553> {d19ai} @dt=0x555556e1da00@(w1)  __VactTriggered\r\n\r\nThis varref was created in V3Sched.cpp:1156:\r\n\r\n        AstCFunc* const dumpp = actTrig.m_dumpp->cloneTree(false);\r\n\r\nNote there are other leaks still present, but this one is hitting most tests.\r\n"
+}

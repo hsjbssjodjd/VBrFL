@@ -1,0 +1,10 @@
+{
+  "Summary": "Icarus Verilog crashes during compilation when using a SystemVerilog variable part-select (with width operator) on an element of a packed array.",
+  "Description": "1. Observed Behavior: Compiling the code triggers an assertion failure: \"assert: netlist.cc:2508: failed assertion packed.size() == 1\", causing the compiler to abort.\n2. Verilog Feature: SystemVerilog packed arrays with nested indexing and a variable part-select using the width operator ([-:]) on a slice, e.g., t[2][9 -: 8].\n3. Phase Analysis: The failure occurs during Elaboration/Netlist generation (RTL Optimization), as indicated by the assertion in netlist.cc.",
+  "Testcase (Verilog)": "module top;\n    wire [3:0][9:0] t;\n    wire [7:0] y;\n    assign t = 40'h0;\n    assign y = t[2][9 -: 8];\nendmodule",
+  "Affected_Files (C/C++)": [
+    "netlist.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

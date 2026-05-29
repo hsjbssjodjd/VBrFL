@@ -1,0 +1,10 @@
+{
+  "Summary": "vvp crashes with an assertion failure in array.cc: compile_array_alias when handling a single-element unpacked array element used in a concatenation.",
+  "Description": "- Observed Behavior: Running the simulation with vvp aborts with the message: \"vvp: array.cc:1561: void compile_array_alias(char*, char*, char*): Assertion `mem' failed.\"\n- Verilog Feature: SystemVerilog-style unpacked array of packed vectors, assignment to an unpacked array element, and use of an indexed array element inside a single-element concatenation.\n- Phase Analysis: VVP Runtime Execution (the failure occurs in vvp during runtime/bytecode handling, not during iverilog compile, parsing, or elaboration).",
+  "Testcase (Verilog)": "module top(\n  input  wire [48:0] x1,\n  output wire [48:0] out\n);\n  wire [48:0] x17[0:0];\n  assign x17[0] = x1;\n  assign out = {x17[0]};\nendmodule",
+  "Affected_Files (C/C++)": [
+    "array.cc"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

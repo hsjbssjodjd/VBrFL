@@ -1,0 +1,6 @@
+{
+  "issue_id": "4690",
+  "url": "https://github.com/verilator/verilator/issues/4690",
+  "title": "V3Fork is still nondeterministic",
+  "body": "Still iterating over a map (`m_frames`) indexed by pointers. (or maybe some other issue...)"
+}

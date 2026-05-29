@@ -1,0 +1,68 @@
+{
+  "classification": {
+    "logistic_regression": {
+      "auc": 0.7641289437585734,
+      "ap": 0.49924926158723193
+    },
+    "random_forest": {
+      "auc": 0.7953703703703705,
+      "ap": 0.5298848399663318
+    },
+    "xgboost": {
+      "auc": 0.7637174211248284,
+      "ap": 0.4812792060224791
+    },
+    "svm": {
+      "auc": 0.6573388203017834,
+      "ap": 0.42061283907326663
+    }
+  },
+  "ranking": {
+    "logistic_regression": {
+      "hit_at_k": {
+        "1": 0.75,
+        "3": 0.95,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "mrr": 0.8516666666666666,
+      "total_bugs": 20
+    },
+    "random_forest": {
+      "hit_at_k": {
+        "1": 0.55,
+        "3": 0.9,
+        "5": 0.95,
+        "10": 1.0
+      },
+      "mrr": 0.7291666666666666,
+      "total_bugs": 20
+    },
+    "xgboost": {
+      "hit_at_k": {
+        "1": 0.5,
+        "3": 0.8,
+        "5": 0.95,
+        "10": 1.0
+      },
+      "mrr": 0.6741666666666666,
+      "total_bugs": 20
+    },
+    "svm": {
+      "hit_at_k": {
+        "1": 0.6,
+        "3": 0.8,
+        "5": 0.9,
+        "10": 1.0
+      },
+      "mrr": 0.7083333333333333,
+      "total_bugs": 20
+    }
+  },
+  "feature_names": [
+    "modification_count",
+    "tfidf_score",
+    "bge_similarity_max_chunk",
+    "bge_similarity_file_mean"
+  ]
+}

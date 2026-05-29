@@ -1,0 +1,8 @@
+{
+  "Summary": "Icarus Verilog crashes with a segmentation fault during elaboration when evaluating a constant function that performs out-of-bounds array indexing.",
+  "Description": "1. Observed Behavior: Compiling the provided design consistently results in a segmentation fault. The crash occurs when the compiler evaluates a constant function that writes to an array using negative indices, leading to out-of-bounds access and a missing bounds check.\n2. Verilog Feature: Constant function evaluation in a localparam initialization; array indexing in a function; reg array with negative index accessed inside a for loop.\n3. Phase Analysis: Elaboration. The failure happens while evaluating a constant function used to initialize a localparam, prior to simulation or runtime.",
+  "Testcase (Verilog)": "module test;\n\nfunction func;\n    input x;\n    integer i;\n    reg [5 - 1:0] c[1:0];\n    begin\n        for (i = 0; i < 10; i = i + 1)\n            c[-i] = 123;\n        func = 0;\n    end\nendfunction\n\nlocalparam X = func(0);\n\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

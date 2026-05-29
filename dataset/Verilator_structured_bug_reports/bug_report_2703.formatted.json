@@ -1,0 +1,8 @@
+{
+  "Summary": "Enabling the --sanitize (AddressSanitizer) option causes multiple tests to fail due to memory leaks and heap buffer overflows, blocking ASan in CI.",
+  "Description": "1. Observed Behavior: When running with the new --sanitize (ASan) option, numerous tests (initially 37) fail. AddressSanitizer reports primarily memory leaks and some heap buffer overflows across various test domains (DPI, VPI, and tracing).\n2. Verilog Feature: The failures involve runtime features exercised by tests using VPI (callbacks, time, get, memory/module/var access), DPI imports, and waveform tracing (FST, public signals/functions, reopen/renew scenarios).\n3. Phase Analysis: VVP Runtime Execution — the issues arise during simulation runtime (executing generated C++/runtime libraries), not during parsing or elaboration.",
+  "Testcase (Verilog)": "module top;\n    reg clk;\n    initial begin\n        $dumpfile(\"asan_trace.fst\");\n        $dumpvars(0, top);\n        clk = 0;\n        repeat (4) begin\n            #1 clk = ~clk;\n        end\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

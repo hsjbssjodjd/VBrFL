@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator produces incorrect simulation results that are only corrected when both -fno-expand and -fno-const-bit-op-tree optimizations are disabled.",
+  "Description": "1. Observed Behavior: A simple design yields an incorrect runtime value when simulated with default Verilator optimizations; enabling tracing does not change the incorrect result. Disabling the expand and constant bit-operation tree optimizations (-fno-expand and -fno-const-bit-op-tree) corrects the output.\n\n2. Verilog Feature: The issue involves expression trees with bitwise operations on vectors using constant masks, concatenation, and bit/part-selects (possibly including shifts), where optimization passes perform constant folding and expression expansion.\n\n3. Phase Analysis: RTL Optimization. The problem is tied to mid-end optimization passes (expression expansion and constant bit-operation folding), rather than parsing, elaboration, or runtime execution.\n\n4. Notes: Reported on Verilator 5.021 devel rev v5.020-31-g54922c036; behavior persists with tracing enabled.",
+  "Testcase (Verilog)": "module top;\n    reg [4:0] a;\n    wire [7:0] t = ({3'b101, a} ^ 8'hA5) & 8'h7F;\n    wire y = t[5];\n\n    initial begin\n        a = 5'b10011;\n        #1 $display(\"y=%0d\", y);\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

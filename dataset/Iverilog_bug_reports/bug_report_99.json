@@ -1,0 +1,6 @@
+{
+  "issue_id": "99",
+  "url": "https://github.com/steveicarus/iverilog/issues/99",
+  "title": "Run time error? internal error",
+  "body": "Hi,\n\nHuge fan of the tool, use it every day!\n\nI write a lot of parametrized modules and sometimes I make vector sizing mistakes that only get caught at runtime.  Any workaround, compiler switch to give more insight? I tried -Wall, but doesn't seem to provide the anything missing. Verilator runs through clean.  Currently I have to resort to divide and conquer and code review to find these bugs. (very painful!)\n\nVersion: 10.1\n\nError: \"internal error: 10vvp_cmp_eq: recv_vec4_pv(6'b000000, 0, 6, 10) not implemented\"\n"
+}

@@ -1,0 +1,10 @@
+{
+  "Summary": "When the Verilator-specific \"forceable\" attribute is used on a signal, the generated __VForceRd helper signal is not marked as public in the C++ output, preventing external access.",
+  "Description": "1. Observed Behavior: In the generated C++ model, the __VForceRd signal created for forceable variables is sometimes not declared public, which blocks external mechanisms (e.g., signal_deposit) from reading it and correctly implementing forced value semantics.\n2. Verilog Feature: Verilator-specific attribute for external forcing of signals (e.g., “verilator forceable”).\n3. Phase Analysis: RTL Optimization (code-generation/transform pass, specifically V3Force, during compilation).",
+  "Testcase (Verilog)": "module top(input logic clk, input logic rst, input logic en, output logic [7:0] y);\n    (* verilator forceable *)\n    logic [7:0] a;\n    always_ff @(posedge clk) begin\n        if (rst) a <= 8'h00;\n        else if (en) a <= a + 1;\n    end\n    assign y = a;\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3Force.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

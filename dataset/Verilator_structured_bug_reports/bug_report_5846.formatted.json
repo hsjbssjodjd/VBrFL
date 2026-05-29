@@ -1,0 +1,10 @@
+{
+  "Summary": "Verilator crashes during elaboration when processing a SystemVerilog interface instantiation, with an internal error stating that an interface scope name must contain a dot.",
+  "Description": "- Observed Behavior: The compiler aborts with an internal error: \"Expected an interface scope name to have at least one dot,\" originating from V3TraceDecl.cpp:439, and mentions a dynamic scope instance like 'jtag_master::__VDynScope_76'. The error is triggered at the line instantiating an interface: \"jtag_master jtag ();\".\n- Verilog Feature: SystemVerilog interface instantiation.\n- Phase Analysis: Elaboration phase (post-parsing internal pass related to trace declaration handling), not parsing or runtime.",
+  "Testcase (Verilog)": "interface jtag_master;\n    logic tck;\nendinterface\n\nmodule top;\n    jtag_master jtag();\nendmodule",
+  "Affected_Files (C/C++)": [
+    "V3TraceDecl.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

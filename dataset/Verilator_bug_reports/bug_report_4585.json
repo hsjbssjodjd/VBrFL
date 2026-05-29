@@ -1,0 +1,6 @@
+{
+  "issue_id": "4585",
+  "url": "https://github.com/verilator/verilator/issues/4585",
+  "title": "Values displayed in wrong order",
+  "body": "I defined a function with a static integer that gets incremented and returned on every call.\r\nDisplaying its value twice produces:\r\n```\r\n          2\r\n          1\r\n```\r\n\r\nThe test is [here](https://github.com/verilator/verilator/files/13043780/t_display_impure.zip).\r\n\r\nTested on the recent master. Fedora, Linux 6.3.11\r\n"
+}

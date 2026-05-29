@@ -1,0 +1,8 @@
+{
+  "Summary": "Incorrect simulation of multi-dimensional array indexing: the most significant bit of a variable index is ignored, causing aliasing between addresses.",
+  "Description": "1. Observed Behavior:\n   - When indexing a two-dimensional unpacked reg array with a 4-bit variable (e.g., a = 4'd7 and a = 4'd15), Icarus Verilog treats these distinct indices as the same location. Reads and writes to mem[a][b] with a=15 alias to the location for a=7, as if the MSB of the index were dropped. This results in incorrect “old” values being read and unexpected overwriting between addresses that should be distinct.\n\n2. Verilog Feature:\n   - Unpacked multi-dimensional arrays (e.g., reg [3:0] mem [0:15][0:15]) indexed by variable-width vectors.\n\n3. Phase Analysis:\n   - Elaboration: The bug most likely occurs during elaboration/code generation of indexing expressions for multi-dimensional arrays, where the computed index width for the first dimension is incorrectly truncated (dropping the MSB). Parsing is fine, and runtime simply follows the generated indexing behavior.",
+  "Testcase (Verilog)": "module top;\n    reg [3:0] mem [0:15][0:15];\n    reg [3:0] a;\n\n    initial begin\n        a = 4'd7;   mem[a][0] = 4'd1;\n        a = 4'd15;  mem[a][0] = 4'd2;\n\n        a = 4'd7;   $display(\"mem[7][0]=%0d\",  mem[a][0]);   // Expected: 1\n        a = 4'd15;  $display(\"mem[15][0]=%0d\", mem[a][0]);   // Expected: 2\n    end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

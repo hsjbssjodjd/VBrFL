@@ -1,0 +1,13 @@
+{
+  "Summary": "C++ compilation of the Verilator-generated harness fails on macOS due to a missing Verilated::flushCall() method in the Verilator runtime API.",
+  "Description": "1. Observed Behavior: When building the Verilator-generated simulation with clang++ on macOS, compilation fails with the error: “no member named 'flushCall' in 'Verilated'” at a call site in SoC-harness.cpp. The failure is caused by the removal of Verilated::flushCall() from the Verilator headers, while the harness code still calls it.\n2. Verilog Feature: N/A (issue is due to a C++ API mismatch in the Verilator runtime, not a specific Verilog construct).\n3. Phase Analysis: Elaboration (generated C++ harness compilation stage).",
+  "Testcase (Verilog)": "module top;\n    initial begin\n        $display(\"Hello\");\n        $finish;\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "SoC-harness.cpp",
+    "VSoC__ALL.cpp",
+    "VSoC.h",
+    "include/verilated.h"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

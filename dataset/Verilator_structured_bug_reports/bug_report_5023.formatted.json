@@ -1,0 +1,8 @@
+{
+  "Summary": "Verilator mishandles invalid SystemVerilog array assignment patterns: it silently ignores named keys in dynamic array patterns and crashes with an internal fault on positional patterns for associative arrays.",
+  "Description": "1. Observed Behavior:\n   - For a dynamic array assignment using named keys (e.g., '{\"foo\": 5, \"bar\": 10}'), Verilator compiles and runs, ignoring the keys and treating the values as if they were positional elements. This can hide user mistakes without any diagnostics.\n   - For an associative array assignment using positional elements (e.g., '{5, 10}'), Verilator emits an internal fault during compilation instead of reporting a user-facing error about the invalid pattern.\n2. Verilog Feature:\n   - SystemVerilog assignment patterns for arrays, specifically incorrect use of:\n     - Named key/value pairs in dynamic array patterns.\n     - Positional items in associative array patterns (which require key/value pairs).\n3. Phase Analysis:\n   - Elaboration: The issues occur during Verilator’s frontend semantic analysis/elaboration phase. The syntax parses, but semantic validation either incorrectly accepts the dynamic array pattern or triggers an internal fault when handling the associative array pattern.",
+  "Testcase (Verilog)": "module top;\n  initial begin\n    int arr[] = '{\"foo\": 5, \"bar\": 10}; // invalid: named keys in dynamic array pattern\n    int dict[string] = '{5, 10};        // invalid: positional items for associative array\n    $finish;\n  end\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

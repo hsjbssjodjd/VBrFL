@@ -1,0 +1,15 @@
+{
+  "Summary": "Verilator simulates SystemVerilog queue operations incorrectly, returning the wrong value from pop_back when the queue is otherwise unused.",
+  "Description": "1. Observed Behavior: During simulation, q.pop_back() returns an incorrect value (not 1'b1) even though a 1'b1 was previously pushed into the queue, causing the test to print \"Failed\" and abort via $fatal. The behavior suggests the queue contents or method side-effects are mishandled, particularly when the queue has no other uses.\n2. Verilog Feature: SystemVerilog dynamic queues ([$]) and their methods push_front and pop_back, used across concurrent always blocks with a non-blocking assignment to a cycle counter.\n3. Phase Analysis: RTL Optimization. The symptom and the “otherwise unused” hint suggest an optimization incorrectly removes or reorders queue operations, ignoring side effects of push/pop, rather than a parser or elaboration issue.",
+  "Testcase (Verilog)": "module tb_top(input logic clk);\n    logic q[$];\n    int cycle = 0;\n\n    always @(posedge clk) begin\n        q.push_front(1'b1);\n        cycle <= cycle + 1;\n    end\n\n    always @(posedge clk) begin\n        if (cycle == 1) begin\n            if (q.pop_back() == 1'b1) $display(\"Passed\");\n            else begin\n                $display(\"Failed\");\n                $fatal;\n            end\n        end\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "main.cpp",
+    "verilated.cpp",
+    "Vtb_top.cpp",
+    "Vtb_top__Slow.cpp",
+    "Vtb_top__Syms.cpp",
+    "Vtb_top__ALL.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

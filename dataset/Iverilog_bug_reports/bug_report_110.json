@@ -1,0 +1,6 @@
+{
+  "issue_id": "110",
+  "url": "https://github.com/steveicarus/iverilog/issues/110",
+  "title": "Inverted directions for ranges in parse_misc.cc",
+  "body": "I happened to notice a bug in parse_misc.cc at [line](https://github.com/steveicarus/iverilog/blob/master/vhdlpp/parse_misc.cc#L124) 124.\n\n``` c++\n      if (ranges->size() == 1) {\n        ExpRange*tmpr = ranges->front();\n        Expression*lef = tmpr->left();\n        Expression*rig = tmpr->right();\n        return calculate_subtype_array(loc, base_name, scope,\n                       lef, tmpr->direction(), rig);\n```\n\nSince `tmpr->direction()` is of type `ExpRange::range_dir_t::DOWNTO`, but\nthe type of the formal parameter of the other overload of `calculate_subtype_array(...)`\nis `bool`, this is erroneous.\n\nA similar bug is located at [vtype.cc](https://github.com/steveicarus/iverilog/blob/master/vhdlpp/vtype.cc#L122) in line 122.\n"
+}

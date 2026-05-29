@@ -1,0 +1,10 @@
+{
+  "Summary": "Compiling Verilator --protect_lib generated SystemVerilog in Cadence Xcelium fails with a parsing error due to use of the unsupported \"edge(...)\" event in an always block sensitivity list.",
+  "Description": "1. Observed Behavior: Cadence Xcelium's xmvlog reports \"*E,NSEDGE: Edge event 'edge' is not supported currently\" when compiling generated code that contains \"always @(edge(clk), edge(resetn))\".\n2. Verilog Feature: SystemVerilog always block event control sensitivity list using the generic \"edge(signal)\" event; the simulator expects explicit \"posedge\" or \"negedge\".\n3. Phase Analysis: Parsing. The error is emitted by the simulator during the parsing/lexing of the SystemVerilog source produced by Verilator's --protect_lib feature.",
+  "Testcase (Verilog)": "module top(input logic clk, input logic resetn);\n    always @(edge(clk), edge(resetn)) begin\n        // body intentionally empty\n    end\nendmodule",
+  "Affected_Files (C/C++)": [
+    "src/V3ProtectLib.cpp"
+  ],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}

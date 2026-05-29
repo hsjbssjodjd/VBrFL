@@ -1,0 +1,6 @@
+{
+  "issue_id": "5284",
+  "url": "https://github.com/verilator/verilator/issues/5284",
+  "title": "Incorrect  %Warning-WIDTHEXPAND for shift operator (<<)",
+  "body": "@gtaylormb, while linting OPL3 RTL using Verilator, Slang, and Verible, found that the former was incorrectly reporting width mismatches for logical shift operation. Arithmetic shift may have the same problem. Consequently, the OPL3 project has disabled all of Verilator `WIDTH*` warnings, which we see as a loss for everyone. \r\n\r\nThere is detailed discussion on this issue [here](https://github.com/chili-chips-ba/openCologne/issues/16#issuecomment-2234972728) and [here](https://github.com/verilator/verilator/issues/5275). \r\n\r\nGreg has also found that, on the opposite side of the coin, Verilator was not reporting the width mismatch (\"_loss of precision_\") in the context of shift operator, where there was one. \r\n\r\nWe are looking for updates of Verilator linting rules to address these problems."
+}

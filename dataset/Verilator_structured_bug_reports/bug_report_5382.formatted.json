@@ -1,0 +1,8 @@
+{
+  "Summary": "Parsing error occurs when indexing into a two-dimensional unpacked array returned by a function call.",
+  "Description": "1. Observed Behavior:\n   - Indexing the result of a function call that returns a two-dimensional unpacked array (e.g., f1(0)[0][0]) triggers a syntax error: the parser expects a ')' or ',' and rejects the '[' following the function call.\n   - Additionally, indexing a no-argument function name without parentheses (e.g., f2[0][0]) is misinterpreted as indexing a variable, producing errors about a variable/function name conflict.\n2. Verilog Feature:\n   - SystemVerilog functions returning unpacked arrays (typedef’d two-dimensional array) and indexing the returned value.\n   - Use of array assignment pattern literals in function return.\n3. Phase Analysis:\n   - Parsing: The errors are syntax and name-resolution related during parsing of expressions (postfix indexing after a function call and interpretation of function identifiers).",
+  "Testcase (Verilog)": "module m;\n  typedef byte o_t[1][1];\n  function o_t f1(input byte i);\n    return '{'{1}};\n  endfunction\n\n  initial $display(f1(0)[0][0]);\nendmodule",
+  "Affected_Files (C/C++)": [],
+  "last_verilog_error": "Structural validation passed without modification.",
+  "testcase_valid": true
+}
